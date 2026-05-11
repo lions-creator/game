@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Changer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080a12;--bg2:#0d1020;--bg3:#141728;--bg4:#1b1f35;--bg5:#22274a;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);--border3:rgba(255,255,255,0.22);
+  --gold:#f5c842;--gold2:#e8a820;--gold3:#ffd700;
+  --xp:#5b9cf6;--xp2:#3a7de0;--xp3:#7ab8ff;
+  --green:#34d399;--green2:#10b981;
+  --red:#f87171;--red2:#ef4444;
+  --purple:#a78bfa;--purple2:#7c3aed;
+  --orange:#fb923c;--pink:#f472b6;--cyan:#22d3ee;--teal:#2dd4bf;
+  --text:#e2e8f6;--text2:#7b87a8;--text3:#3d4a6a;
+  --r:12px;--rsm:8px;--rxs:5px;
+  font-size:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;}
+body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
+
+.sb{width:220px;min-width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto;overflow-x:hidden;flex-shrink:0;}
+.sb::-webkit-scrollbar{width:3px;}.sb::-webkit-scrollbar-thumb{background:var(--border2);}
+.sb-logo{padding:20px 18px 14px;border-bottom:1px solid var(--border);}
+.sb-logo h1{font-family:'Cinzel',serif;font-size:15px;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--xp));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;}
+.sb-logo p{font-size:9px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:1px;}
+.sb-av{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:8px;}
+.av-ring-wrap{position:relative;cursor:pointer;width:72px;height:72px;}
+.av-ring-spin{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--xp),var(--purple),var(--pink),var(--gold));animation:spin 4s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.av-ring-inner{position:absolute;inset:-1px;border-radius:50%;background:var(--bg2);}
+.av-canvas-sb{position:absolute;inset:0;border-radius:50%;width:72px;height:72px;}
+.sb-name{font-size:12.5px;font-weight:700;color:var(--text);cursor:pointer;text-align:center;}
+.sb-name:hover{color:var(--gold);}
+.sb-rank{font-size:9px;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;text-align:center;}
+.lv-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);border-radius:20px;padding:2px 9px;font-size:10px;font-weight:700;color:var(--gold);}
+.xp-mini{width:100%;}
+.xp-mini-lbl{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-bottom:3px;}
+.xp-mini-track{height:3px;background:var(--bg4);border-radius:3px;overflow:hidden;}
+.xp-mini-fill{height:100%;background:linear-gradient(90deg,var(--xp2),var(--xp));border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+.nav{padding:8px;flex:1;}
+.nav-sect{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);padding:10px 10px 5px;font-weight:700;}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--rsm);cursor:pointer;font-size:12px;color:var(--text2);font-weight:500;transition:all .15s;position:relative;white-space:nowrap;user-select:none;}
+.ni:hover{background:var(--bg3);color:var(--text);}
+.ni.active{background:rgba(91,156,246,.1);color:var(--xp);}
+.ni.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:55%;background:var(--xp);border-radius:0 3px 3px 0;}
+.ni-ico{font-size:13px;width:16px;text-align:center;flex-shrink:0;}
+.ni-badge{margin-left:auto;background:var(--red2);color:#fff;font-size:9px;font-weight:700;border-radius:10px;padding:1px 5px;}
+.sb-bot{padding:12px 18px;border-top:1px solid var(--border);}
+.streak-row{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--orange);font-weight:600;}
+
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.main-scroll{flex:1;overflow-y:auto;padding:24px 28px;}
+.main-scroll::-webkit-scrollbar{width:4px;}
+.main-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+.page{display:none;}.page.active{display:block;}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.ph-left h2{font-family:'Cinzel',serif;font-size:20px;font-weight:600;line-height:1.2;}
+.ph-left p{font-size:11px;color:var(--text2);margin-top:3px;}
+
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+.card-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.card-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.dash-cols{display:grid;grid-template-columns:1fr 300px;gap:16px;}
+.dash-l{display:flex;flex-direction:column;gap:14px;}
+.dash-r{display:flex;flex-direction:column;gap:14px;}
+
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:all .2s;}
+.sc:hover{border-color:var(--border2);transform:translateY(-2px);}
+.sc-ico{font-size:18px;margin-bottom:7px;}
+.sc-val{font-size:24px;font-weight:700;line-height:1;}
+.sc-lbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.7px;margin-top:3px;}
+.sc-sub{font-size:9.5px;color:var(--text3);margin-top:4px;}
+.sc.gold{border-color:rgba(245,200,66,.2);}.sc.gold .sc-val{color:var(--gold);}
+.sc.blue{border-color:rgba(91,156,246,.2);}.sc.blue .sc-val{color:var(--xp);}
+.sc.orange{border-color:rgba(251,146,60,.2);}.sc.orange .sc-val{color:var(--orange);}
+.sc.green{border-color:rgba(52,211,153,.2);}.sc.green .sc-val{color:var(--green);}
+
+.xp-sec{background:var(--bg2);border:1px solid rgba(91,156,246,.15);border-radius:var(--r);padding:14px 18px;}
+.xp-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.xp-lv{font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--xp);}
+.xp-nx{font-size:10px;color:var(--text3);}
+.xp-bar-t{height:7px;background:var(--bg4);border-radius:7px;overflow:hidden;margin-bottom:5px;}
+.xp-bar-f{height:100%;background:linear-gradient(90deg,var(--xp2),var(--xp));border-radius:7px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+.xp-nums{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);}
+
+.wchart{display:flex;align-items:flex-end;gap:5px;height:65px;}
+.wday{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;}
+.wday-t{flex:1;width:100%;background:var(--bg4);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;}
+.wday-f{width:100%;border-radius:3px;transition:height .6s cubic-bezier(.4,0,.2,1);}
+.wday-l{font-size:9px;color:var(--text3);font-weight:600;text-transform:uppercase;}
+.wday-l.td{color:var(--gold);}
+
+.btn{padding:8px 16px;border-radius:var(--rsm);border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;transition:all .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.btn-primary{background:linear-gradient(135deg,var(--xp2),var(--xp));color:#fff;}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px);}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1a1000;}
+.btn-gold:hover{opacity:.9;transform:translateY(-1px);}
+.btn-sec{background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.btn-sec:hover{background:var(--bg4);color:var(--text);}
+.btn-danger{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2);}
+.btn-danger:hover{background:rgba(248,113,113,.2);}
+.btn-green{background:linear-gradient(135deg,var(--green2),var(--green));color:#0a2018;}
+.btn-sm{padding:5px 11px;font-size:11px;}
+.btn-xs{padding:3px 8px;font-size:10px;}
+.add-btn{width:100%;padding:9px;background:transparent;border:1px dashed var(--border2);border-radius:var(--rsm);color:var(--text3);font-size:11.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;}
+.add-btn:hover{border-color:var(--xp);color:var(--xp);background:rgba(91,156,246,.05);}
+.icon-btn{width:24px;height:24px;border-radius:5px;border:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--text2);transition:all .15s;flex-shrink:0;}
+.icon-btn:hover{background:var(--bg4);color:var(--text);border-color:var(--border2);}
+.icon-btn.d:hover{background:rgba(248,113,113,.1);color:var(--red);border-color:rgba(248,113,113,.25);}
+
+.hi{display:flex;align-items:center;gap:11px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:6px;cursor:pointer;transition:all .2s;}
+.hi:hover{border-color:var(--border2);}
+.hi.done{opacity:.52;border-color:rgba(52,211,153,.15);background:rgba(52,211,153,.03);}
+.hi-check{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;font-size:11px;}
+.hi.done .hi-check{background:var(--green);border-color:var(--green);color:#fff;}
+.hi-info{flex:1;min-width:0;}
+.hi-name{font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hi.done .hi-name{text-decoration:line-through;color:var(--text3);}
+.hi-meta{font-size:10px;color:var(--text3);margin-top:1px;display:flex;gap:7px;}
+.hi-xp{font-size:10.5px;font-weight:700;color:var(--xp);background:rgba(91,156,246,.1);border-radius:4px;padding:1px 6px;white-space:nowrap;}
+.hi-acts{display:flex;gap:4px;opacity:0;transition:opacity .15s;}
+.hi:hover .hi-acts{opacity:1;}
+.skill-pill{font-size:9.5px;padding:1px 6px;border-radius:10px;background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.2);}
+
+.obj-full{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:11px;transition:border-color .2s;}
+.obj-full:hover{border-color:var(--border2);}
+.obj-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.obj-title-row{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;flex:1;flex-wrap:wrap;}
+.obj-cat{font-size:9.5px;padding:2px 7px;border-radius:20px;font-weight:700;white-space:nowrap;}
+.cat-sante{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.18);}
+.cat-mental{background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.18);}
+.cat-finance{background:rgba(245,200,66,.1);color:var(--gold);border:1px solid rgba(245,200,66,.18);}
+.cat-career{background:rgba(91,156,246,.1);color:var(--xp);border:1px solid rgba(91,156,246,.18);}
+.cat-social{background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.18);}
+.obj-bar-w{height:6px;background:var(--bg4);border-radius:6px;overflow:hidden;margin-bottom:7px;}
+.obj-bar-f{height:100%;border-radius:6px;transition:width .6s;}
+.obj-cd{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.obj-cd.ok{background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.2);}
+.obj-cd.urgent{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2);}
+.obj-cd.done-d{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.2);}
+
+.step-item{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:5px;background:var(--bg4);margin-bottom:4px;font-size:11.5px;}
+.step-chk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s;font-size:10px;}
+.step-chk.done{background:var(--green);border-color:var(--green);color:#fff;}
+.step-txt{flex:1;color:var(--text2);font-size:11.5px;}
+.step-txt.done-t{text-decoration:line-through;color:var(--text3);}
+
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;transition:all .2s;}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.skill-bar{height:5px;background:var(--bg4);border-radius:5px;overflow:hidden;}
+.skill-bar-f{height:100%;border-radius:5px;transition:width .6s;}
+.skill-stats{display:flex;justify-content:space-between;margin-top:5px;font-size:9.5px;color:var(--text3);}
+.locked-note{font-size:9.5px;color:var(--text3);text-align:center;margin-top:5px;font-style:italic;}
+
+.fg{margin-bottom:14px;}
+.fl{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--text2);margin-bottom:5px;}
+.fi{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:8px 11px;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;outline:none;transition:border-color .15s;}
+.fi:focus{border-color:var(--xp);}
+.fi-sel{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237b87a8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;}
+.fi-ta{resize:vertical;min-height:80px;line-height:1.6;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;}
+.faction{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);}
+
+.ep-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-height:110px;overflow-y:auto;padding:5px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);}
+.ep-item{font-size:17px;padding:3px;text-align:center;cursor:pointer;border-radius:4px;transition:background .1s;}
+.ep-item:hover{background:var(--bg4);}
+.ep-item.sel{background:rgba(91,156,246,.15);}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(6px);}
+.overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:26px;width:500px;max-width:96vw;max-height:92vh;overflow-y:auto;position:relative;animation:mIn .22s cubic-bezier(.4,0,.2,1);}
+.modal.w600{width:600px;}.modal.w700{width:700px;}
+@keyframes mIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.modal h3{font-family:'Cinzel',serif;font-size:15px;font-weight:600;margin-bottom:18px;}
+.mclose{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:13px;transition:all .15s;}
+.mclose:hover{background:var(--bg4);color:var(--text);}
+
+.toast-wrap{position:fixed;bottom:18px;right:18px;z-index:2000;display:flex;flex-direction:column;gap:7px;pointer-events:none;}
+.toast{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;min-width:250px;animation:tIn .28s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 24px rgba(0,0,0,.4);transition:opacity .4s,transform .4s;}
+@keyframes tIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+
+.xp-float{position:fixed;font-size:15px;font-weight:700;color:var(--gold);pointer-events:none;z-index:3000;animation:floatUp 1.4s ease-out forwards;}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(1)}60%{opacity:1;transform:translateY(-36px) scale(1.1)}100%{opacity:0;transform:translateY(-70px) scale(.9)}}
+
+.lu-overlay{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.85);animation:fadeIn .3s;cursor:pointer;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lu-card{text-align:center;animation:popIn .4s cubic-bezier(.4,0,.2,1);}
+@keyframes popIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.lu-ring{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold3));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:'Cinzel',serif;font-size:34px;font-weight:700;color:#1a1000;animation:gpulse 1s infinite alternate;}
+@keyframes gpulse{from{box-shadow:0 0 40px rgba(245,200,66,.4)}to{box-shadow:0 0 80px rgba(245,200,66,.75)}}
+.lu-title{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:var(--gold);margin-bottom:5px;letter-spacing:2px;}
+.lu-sub{font-size:13px;color:var(--text2);}
+
+.note-cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
+.note-cat-btn{padding:4px 11px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.note-cat-btn.active{background:rgba(91,156,246,.1);color:var(--xp);border-color:rgba(91,156,246,.25);}
+.note-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:12px 14px;margin-bottom:7px;cursor:pointer;transition:all .2s;}
+.note-item:hover{border-color:var(--border2);}
+.note-item-title{font-size:12.5px;font-weight:600;margin-bottom:3px;}
+.note-item-preview{font-size:11px;color:var(--text3);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.note-item-meta{display:flex;gap:7px;align-items:center;margin-top:5px;font-size:9.5px;color:var(--text3);}
+
+.pvb{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.pvb.active{background:rgba(91,156,246,.12);color:var(--xp);border-color:rgba(91,156,246,.25);}
+.task-item{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:5px;transition:all .2s;}
+.task-item:hover{border-color:var(--border2);}
+.task-item.done-t{opacity:.45;}
+.task-chk{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:10px;transition:all .2s;}
+.task-chk.done{background:var(--xp);border-color:var(--xp);color:#fff;}
+.task-name{flex:1;font-size:12px;font-weight:500;}
+.task-item.done-t .task-name{text-decoration:line-through;color:var(--text3);}
+.task-time{font-size:10px;color:var(--text3);}
+.task-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;}
+.week-col{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:9px;min-height:110px;}
+.week-col-hdr{font-size:9.5px;font-weight:700;text-transform:uppercase;color:var(--text3);margin-bottom:7px;text-align:center;}
+.week-col-hdr.td{color:var(--xp);}
+.week-task-chip{font-size:9.5px;padding:2px 6px;border-radius:4px;margin-bottom:3px;cursor:pointer;background:var(--bg4);color:var(--text2);}
+.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.month-day{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:5px;min-height:65px;cursor:pointer;}
+.month-day.td-month{border-color:var(--xp);}
+.month-day-num{font-size:10.5px;font-weight:600;color:var(--text2);margin-bottom:3px;}
+.month-day.td-month .month-day-num{color:var(--xp);}
+.mtask-dot{width:4px;height:4px;border-radius:50%;background:var(--xp);display:inline-block;margin:1px;}
+
+.fin-balance{text-align:center;padding:22px;background:linear-gradient(135deg,rgba(52,211,153,.07),rgba(91,156,246,.07));border:1px solid rgba(52,211,153,.14);border-radius:var(--r);margin-bottom:16px;}
+.fin-amt{font-size:40px;font-weight:700;font-family:'Cinzel',serif;line-height:1;}
+.tx-item{display:flex;align-items:center;gap:11px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:6px;}
+.tx-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.tx-info{flex:1;}
+.tx-name{font-size:12.5px;font-weight:500;}
+.tx-date{font-size:9.5px;color:var(--text3);margin-top:1px;}
+.tx-amt{font-size:13px;font-weight:700;}
+.tx-amt.plus{color:var(--green);}
+.tx-amt.minus{color:var(--red);}
+
+/* ===== FLASHCARD — BUG CORRIGÉ : pas de CSS 3D, juste opacity swap ===== */
+.fc-card{width:100%;max-width:540px;margin:0 auto 14px;cursor:pointer;position:relative;height:180px;}
+.fc-side{position:absolute;inset:0;border-radius:var(--r);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:8px;transition:opacity .3s ease,transform .3s ease;}
+.fc-side.front{background:var(--bg3);border:1px solid var(--border);opacity:1;transform:scale(1);}
+.fc-side.back{background:linear-gradient(135deg,rgba(91,156,246,.08),rgba(167,139,250,.08));border:1px solid rgba(91,156,246,.25);opacity:0;transform:scale(.97);pointer-events:none;}
+.fc-card.flipped .fc-side.front{opacity:0;transform:scale(.97);pointer-events:none;}
+.fc-card.flipped .fc-side.back{opacity:1;transform:scale(1);pointer-events:auto;}
+.fc-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700;}
+.fc-lbl.back-lbl{color:var(--xp);}
+.fc-main-txt{font-size:20px;font-weight:700;line-height:1.3;}
+.fc-back-txt{font-size:15px;color:var(--text2);line-height:1.6;}
+.fc-tag{font-size:9.5px;color:var(--text3);background:var(--bg4);padding:2px 8px;border-radius:10px;}
+.fc-hint{text-align:center;font-size:10.5px;color:var(--text3);margin-bottom:10px;}
+.fc-btns{display:flex;gap:10px;justify-content:center;margin-top:12px;}
+
+.deck-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:9px;transition:all .2s;}
+.deck-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.deck-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.mode-btn{flex:1;min-width:80px;padding:7px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;text-align:center;}
+.mode-btn:hover{border-color:var(--border2);color:var(--text);}
+.mode-btn.fc{border-color:rgba(91,156,246,.3);color:var(--xp);background:rgba(91,156,246,.06);}
+.mode-btn.qz{border-color:rgba(52,211,153,.3);color:var(--green);background:rgba(52,211,153,.06);}
+.mode-btn.in{border-color:rgba(245,200,66,.3);color:var(--gold);background:rgba(245,200,66,.06);}
+.xp-banner{display:flex;align-items:center;gap:9px;padding:9px 12px;background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.18);border-radius:var(--rsm);margin-bottom:10px;}
+.quiz-opt{width:100%;padding:11px 14px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--bg3);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;cursor:pointer;transition:all .18s;text-align:left;margin-bottom:7px;}
+.quiz-opt:hover:not(:disabled){border-color:var(--xp);background:rgba(91,156,246,.07);}
+.quiz-opt.correct{border-color:var(--green);background:rgba(52,211,153,.1);color:var(--green);}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(248,113,113,.1);color:var(--red);}
+.study-hdr{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.progress-bar-sm{flex:1;min-width:60px;height:4px;background:var(--bg4);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--xp2),var(--xp));transition:width .4s;}
+.card-list-item{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:5px;}
+
+.ach-tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;}
+.ach-tab{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .15s;}
+.ach-tab.active{background:rgba(245,200,66,.1);color:var(--gold);border-color:rgba(245,200,66,.25);}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.ach-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;transition:all .2s;position:relative;}
+.ach-card:hover{transform:translateY(-3px);border-color:var(--border2);}
+.ach-card.locked{opacity:.32;filter:grayscale(1);}
+.ach-card.unlocked{border-color:rgba(245,200,66,.24);}
+.ach-card.obj-done{border-color:rgba(52,211,153,.24);}
+.ach-card.custom-a{border-color:rgba(167,139,250,.24);}
+.ach-ico{font-size:32px;margin-bottom:7px;}
+.ach-name{font-size:11.5px;font-weight:700;margin-bottom:3px;}
+.ach-desc{font-size:10px;color:var(--text3);}
+.ach-badge{position:absolute;top:6px;right:6px;font-size:8.5px;padding:1px 5px;border-radius:10px;font-weight:700;}
+.ach-badge.u{background:rgba(245,200,66,.15);color:var(--gold);border:1px solid rgba(245,200,66,.3);}
+.ach-badge.g{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3);}
+.ach-badge.cu{background:rgba(167,139,250,.15);color:var(--purple);border:1px solid rgba(167,139,250,.3);}
+
+.av-preview-wrap{display:flex;justify-content:center;margin-bottom:18px;}
+.av-preview-ring{position:relative;width:130px;height:130px;}
+.av-preview-spin{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--xp),var(--purple),var(--pink),var(--teal),var(--gold));animation:spin 3s linear infinite;}
+.av-preview-mask{position:absolute;inset:-2px;border-radius:50%;background:var(--bg2);}
+.av-preview-canvas{position:absolute;inset:0;border-radius:50%;width:130px;height:130px;}
+.av-section{margin-bottom:14px;}
+.av-section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:8px;}
+.av-options{display:flex;gap:7px;flex-wrap:wrap;}
+.av-swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);cursor:pointer;transition:all .15s;}
+.av-swatch.sel{border-color:var(--xp);transform:scale(1.15);box-shadow:0 0 0 2px rgba(91,156,246,.3);}
+.av-chip{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);cursor:pointer;font-size:11px;font-weight:500;color:var(--text2);transition:all .15s;background:var(--bg3);}
+.av-chip.sel{border-color:var(--xp);color:var(--xp);background:rgba(91,156,246,.1);}
+.av-acc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.av-acc-card{border:1.5px solid var(--border);border-radius:var(--rsm);padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg3);transition:all .15s;}
+.av-acc-card.sel{border-color:var(--xp);background:rgba(91,156,246,.08);}
+.av-acc-ico{font-size:20px;}
+.av-acc-lbl{font-size:9.5px;color:var(--text2);}
+.av-acc-card.sel .av-acc-lbl{color:var(--xp);}
+
+.verse-card{background:linear-gradient(135deg,rgba(245,200,66,.05),rgba(167,139,250,.05));border:1px solid rgba(245,200,66,.14);border-radius:var(--r);padding:16px;text-align:center;}
+.verse-text{font-size:12.5px;color:var(--text);line-height:1.8;font-style:italic;margin-bottom:8px;}
+.verse-ref{font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+
+.heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:9px;}
+.hm-cell{aspect-ratio:1;border-radius:3px;background:var(--bg4);}
+.hm-cell.l1{background:rgba(91,156,246,.18);}
+.hm-cell.l2{background:rgba(91,156,246,.42);}
+.hm-cell.l3{background:rgba(91,156,246,.68);}
+.hm-cell.l4{background:var(--xp);}
+
+.reward-wrap{text-align:center;padding:24px;}
+.reward-ico{font-size:64px;margin-bottom:14px;animation:spinIn .5s;}
+@keyframes spinIn{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+.reward-title{font-family:'Cinzel',serif;font-size:20px;color:var(--gold);margin-bottom:7px;}
+.reward-desc{font-size:13px;color:var(--text2);}
+
+.char-ring-big{position:relative;width:170px;height:170px;}
+.char-ring-big-spin{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),var(--xp),var(--purple),var(--pink),var(--teal),var(--gold));animation:spin 5s linear infinite;}
+.char-ring-big-mask{position:absolute;inset:-3px;border-radius:50%;background:var(--bg2);}
+.char-big-canvas{position:absolute;inset:0;border-radius:50%;width:170px;height:170px;}
+
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);}
+.set-row:last-child{border:none;}
+.set-info h4{font-size:12.5px;font-weight:500;}
+.set-info p{font-size:10px;color:var(--text3);margin-top:1px;}
+.sep{width:100%;height:1px;background:var(--border);margin:12px 0;}
+
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.name-inline{background:transparent;border:none;border-bottom:1px solid var(--xp);color:var(--text);font-size:12.5px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;outline:none;width:110px;padding:1px 3px;}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="sb-logo">
+    <h1>GAME CHANGER</h1>
+    <p>Maîtrise ta vie</p>
+  </div>
+  <div class="sb-av">
+    <div class="av-ring-wrap" onclick="openModal('avatarModal')" title="Personnaliser">
+      <div class="av-ring-spin"></div>
+      <div class="av-ring-inner"></div>
+      <canvas class="av-canvas-sb" id="sbAvatarCanvas" width="72" height="72"></canvas>
+    </div>
+    <div style="text-align:center;width:100%">
+      <div class="sb-name" id="sbName" onclick="editName()">Joueur</div>
+      <div class="sb-rank" id="sbRank">Novice Éveillé</div>
+      <div class="lv-pill" style="margin-top:4px">⚔ Niv. <span id="sbLv">1</span></div>
+      <div class="xp-mini" style="margin-top:7px">
+        <div class="xp-mini-lbl"><span>XP</span><span id="sbXPtxt">0/150</span></div>
+        <div class="xp-mini-track"><div class="xp-mini-fill" id="sbXPfill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-sect">Principal</div>
+    <div class="ni active" onclick="sp('dashboard')"><span class="ni-ico">⚡</span>Tableau de bord</div>
+    <div class="ni" onclick="sp('habitudes')"><span class="ni-ico">🎯</span>Habitudes<span class="ni-badge" id="habitBadge">0</span></div>
+    <div class="ni" onclick="sp('objectifs')"><span class="ni-ico">🏆</span>Objectifs</div>
+    <div class="ni" onclick="sp('planning')"><span class="ni-ico">📅</span>Planning</div>
+    <div class="ni" onclick="sp('competences')"><span class="ni-ico">⚙️</span>Compétences</div>
+    <div class="nav-sect">Outils</div>
+    <div class="ni" onclick="sp('notes')"><span class="ni-ico">📝</span>Notes</div>
+    <div class="ni" onclick="sp('finance')"><span class="ni-ico">💰</span>Finance</div>
+    <div class="ni" onclick="sp('apprentissage')"><span class="ni-ico">🎓</span>Apprentissage</div>
+    <div class="nav-sect">Progression</div>
+    <div class="ni" onclick="sp('statistiques')"><span class="ni-ico">📊</span>Statistiques</div>
+    <div class="ni" onclick="sp('succes')"><span class="ni-ico">🎖️</span>Succès</div>
+    <div class="ni" onclick="sp('personnage')"><span class="ni-ico">🧙</span>Personnage</div>
+    <div class="nav-sect">Système</div>
+    <div class="ni" onclick="sp('parametres')"><span class="ni-ico">⚙</span>Paramètres</div>
+  </nav>
+  <div class="sb-bot">
+    <div class="streak-row">🔥 <span id="sbStreak">0</span> jours de suite</div>
+  </div>
+</aside>
+
+<div class="main">
+<div class="main-scroll">
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="ph">
+    <div class="ph-left"><h2>Tableau de Bord</h2><p id="dashDate">Chargement...</p></div>
+    <button class="btn btn-gold" onclick="openModal('addHabitModal')">+ Habitude</button>
+  </div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="sc gold"><div class="sc-ico">👑</div><div class="sc-val" id="dLv">1</div><div class="sc-lbl">Niveau</div><div class="sc-sub" id="dRank">Novice Éveillé</div></div>
+    <div class="sc blue"><div class="sc-ico">⚡</div><div class="sc-val" id="dXP">0</div><div class="sc-lbl">XP Total</div><div class="sc-sub" id="dXPt">+0 auj.</div></div>
+    <div class="sc orange"><div class="sc-ico">🔥</div><div class="sc-val" id="dStr">0</div><div class="sc-lbl">Streak</div><div class="sc-sub" id="dBest">Rec: 0</div></div>
+    <div class="sc green"><div class="sc-ico">✅</div><div class="sc-val" id="dDone">0/0</div><div class="sc-lbl">Habitudes</div><div class="sc-sub" id="dRate">0%</div></div>
+  </div>
+  <div class="xp-sec" style="margin-bottom:16px">
+    <div class="xp-hdr"><span class="xp-lv">Niveau <span id="xLv">1</span> — <span id="xRnk">Novice Éveillé</span></span><span class="xp-nx">Prochain: <span id="xNext">150</span> XP</span></div>
+    <div class="xp-bar-t"><div class="xp-bar-f" id="mainXPBar" style="width:0%"></div></div>
+    <div class="xp-nums"><span><span id="xCur">0</span> XP</span><span><span id="xMax">150</span> XP requis</span></div>
+  </div>
+  <div class="dash-cols">
+    <div class="dash-l">
+      <div class="card"><div class="card-title">🌅 Habitudes du jour</div><div id="dashHabits"></div><button class="add-btn" onclick="openModal('addHabitModal')">+ Nouvelle habitude</button></div>
+      <div class="card"><div class="card-title" style="justify-content:space-between">🏆 Objectifs <button class="btn btn-sec btn-xs" onclick="sp('objectifs')">Voir tout →</button></div><div id="dashObjs"></div></div>
+      <div class="card"><div class="card-title" style="justify-content:space-between">📅 Tâches du jour <button class="btn btn-sec btn-xs" onclick="sp('planning')">Planning →</button></div><div id="dashTasks"></div></div>
+    </div>
+    <div class="dash-r">
+      <div class="card"><div class="card-title">📈 XP cette semaine</div><div class="wchart" id="weekChart"></div></div>
+      <div class="card"><div class="card-title" style="justify-content:space-between">⚙️ Compétences <button class="btn btn-sec btn-xs" onclick="sp('competences')">→</button></div><div id="dashSkills"></div></div>
+      <div class="verse-card">
+        <div class="card-title" style="justify-content:center;text-align:center;font-size:10px">✝ Verset du Jour</div>
+        <div class="verse-text" id="verseText">Chargement du verset...</div>
+        <div class="verse-ref" id="verseRef"></div>
+      </div>
+      <div class="card" style="border-color:rgba(245,200,66,.1)">
+        <div class="card-title">💬 Citation</div>
+        <p style="font-size:12px;color:var(--text2);line-height:1.75;font-style:italic" id="quoteText">Chargement de la citation...</p>
+        <p style="font-size:9.5px;color:var(--text3);margin-top:5px" id="quoteAuth"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HABITUDES -->
+<div class="page" id="page-habitudes">
+  <div class="ph"><div class="ph-left"><h2>Habitudes</h2><p>Tes rituels quotidiens</p></div><button class="btn btn-primary" onclick="openModal('addHabitModal')">+ Nouvelle</button></div>
+  <div id="habitsList"></div>
+</div>
+
+<!-- OBJECTIFS -->
+<div class="page" id="page-objectifs">
+  <div class="ph"><div class="ph-left"><h2>Objectifs</h2><p>Tes grands défis</p></div><button class="btn btn-primary" onclick="openModal('addObjModal')">+ Nouvel objectif</button></div>
+  <div id="objList"></div>
+</div>
+
+<!-- PLANNING -->
+<div class="page" id="page-planning">
+  <div class="ph">
+    <div class="ph-left"><h2>Planning</h2><p id="planHdrDate">Aujourd'hui</p></div>
+    <button class="btn btn-primary" onclick="openModal('addTaskModal')">+ Tâche</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+    <div style="display:flex;gap:5px">
+      <button class="pvb active" id="pvDay" onclick="setPlanView('day')">Jour</button>
+      <button class="pvb" id="pvWeek" onclick="setPlanView('week')">Semaine</button>
+      <button class="pvb" id="pvMonth" onclick="setPlanView('month')">Mois</button>
+    </div>
+    <div style="display:flex;gap:5px;margin-left:auto">
+      <button class="btn btn-sec btn-sm" onclick="planNav(-1)">← Préc.</button>
+      <button class="btn btn-sec btn-sm" onclick="planGoToday()">Aujourd'hui</button>
+      <button class="btn btn-sec btn-sm" onclick="planNav(1)">Suiv. →</button>
+    </div>
+  </div>
+  <div id="planContent"></div>
+</div>
+
+<!-- COMPÉTENCES -->
+<div class="page" id="page-competences">
+  <div class="ph"><div class="ph-left"><h2>Compétences</h2><p>Via habitudes et objectifs uniquement</p></div><button class="btn btn-primary" onclick="openModal('addSkillModal')">+ Compétence</button></div>
+  <div style="background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.2);border-radius:var(--rsm);padding:10px 14px;margin-bottom:18px;font-size:11.5px;color:var(--orange);">⚠️ Les compétences ne progressent qu'en liant tes habitudes et objectifs. L'XP ne se modifie pas lors d'une édition.</div>
+  <div class="g2" id="skillsGrid"></div>
+</div>
+
+<!-- NOTES -->
+<div class="page" id="page-notes">
+  <div class="ph">
+    <div class="ph-left"><h2>Notes</h2><p>Leçons, idées, décisions</p></div>
+    <div style="display:flex;gap:7px">
+      <button class="btn btn-sec" onclick="openModal('manageFoldersModal')">📁 Dossiers</button>
+      <button class="btn btn-primary" onclick="openNewNote()">+ Note</button>
+    </div>
+  </div>
+  <div class="note-cats" id="noteCatFilter"></div>
+  <div id="notesList"></div>
+</div>
+
+<!-- FINANCE -->
+<div class="page" id="page-finance">
+  <div class="ph"><div class="ph-left"><h2>Finance</h2><p>Suivi de ton argent</p></div><button class="btn btn-primary" onclick="openNewTx()">+ Transaction</button></div>
+  <div class="fin-balance">
+    <div class="fin-amt" id="finBalance">0,00 €</div>
+    <div style="font-size:10px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:.7px">Solde actuel</div>
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:12px">
+      <div><div style="font-size:16px;font-weight:700;color:var(--green)" id="finIn">0,00 €</div><div style="font-size:9.5px;color:var(--text3);text-transform:uppercase">Revenus</div></div>
+      <div style="width:1px;background:var(--border)"></div>
+      <div><div style="font-size:16px;font-weight:700;color:var(--red)" id="finOut">0,00 €</div><div style="font-size:9.5px;color:var(--text3);text-transform:uppercase">Dépenses</div></div>
+    </div>
+  </div>
+  <div class="card-title">Transactions récentes</div>
+  <div id="txList"></div>
+</div>
+
+<!-- APPRENTISSAGE -->
+<div class="page" id="page-apprentissage">
+  <div class="ph"><div class="ph-left"><h2>Apprentissage</h2><p>Flashcards, quiz, interros — ton Quizlet personnel</p></div><button class="btn btn-primary" onclick="openModal('addDeckModal')">+ Nouveau deck</button></div>
+  <div id="learnDeckList"></div>
+  <div id="learnStudyView" style="display:none"></div>
+</div>
+
+<!-- STATISTIQUES -->
+<div class="page" id="page-statistiques">
+  <div class="ph"><div class="ph-left"><h2>Statistiques</h2><p>Ta progression dans le temps</p></div></div>
+  <div class="g4" style="margin-bottom:16px">
+    <div class="sc"><div class="sc-ico">📅</div><div class="sc-val" id="stDays">0</div><div class="sc-lbl">Jours actifs</div></div>
+    <div class="sc blue"><div class="sc-ico">⚡</div><div class="sc-val" id="stXP">0</div><div class="sc-lbl">XP total</div></div>
+    <div class="sc green"><div class="sc-ico">✅</div><div class="sc-val" id="stHabs">0</div><div class="sc-lbl">Hab. complétées</div></div>
+    <div class="sc orange"><div class="sc-ico">🏆</div><div class="sc-val" id="stBest">0</div><div class="sc-lbl">Meilleur streak</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="card-title">🗓️ Activité (28 jours)</div><div class="heatmap" id="heatmap"></div><div style="display:flex;gap:5px;align-items:center;margin-top:8px;font-size:9.5px;color:var(--text3)"><span>Moins</span><div style="width:10px;height:10px;border-radius:2px;background:var(--bg4)"></div><div style="width:10px;height:10px;border-radius:2px;background:rgba(91,156,246,.18)"></div><div style="width:10px;height:10px;border-radius:2px;background:rgba(91,156,246,.5)"></div><div style="width:10px;height:10px;border-radius:2px;background:var(--xp)"></div><span>Plus</span></div></div>
+    <div class="card"><div class="card-title">💪 Taux par habitude</div><div id="habComp"></div></div>
+    <div class="card"><div class="card-title">📊 XP 8 dernières semaines</div><div id="weekBars"></div></div>
+    <div class="card"><div class="card-title">⚙️ Compétences</div><div id="skillSt"></div></div>
+  </div>
+</div>
+
+<!-- SUCCÈS -->
+<div class="page" id="page-succes">
+  <div class="ph"><div class="ph-left"><h2>Succès</h2><p>Tes accomplissements</p></div><button class="btn btn-primary" onclick="openModal('addCustomAchModal')">+ Succès personnalisé</button></div>
+  <div class="ach-tabs">
+    <button class="ach-tab active" onclick="setAchTab('all',this)">🏆 Tous</button>
+    <button class="ach-tab" onclick="setAchTab('objectives',this)">✅ Objectifs terminés</button>
+    <button class="ach-tab" onclick="setAchTab('system',this)">⚡ Système</button>
+    <button class="ach-tab" onclick="setAchTab('custom',this)">🎖️ Personnalisés</button>
+  </div>
+  <div class="ach-grid" id="achGrid"></div>
+</div>
+
+<!-- PERSONNAGE -->
+<div class="page" id="page-personnage">
+  <div class="ph"><div class="ph-left"><h2>Mon Personnage</h2><p>Ton alter ego dans Game Changer</p></div><button class="btn btn-gold" onclick="openModal('avatarModal')">✨ Personnaliser</button></div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Apparence</div>
+      <div style="display:flex;justify-content:center;margin-bottom:16px">
+        <div class="char-ring-big">
+          <div class="char-ring-big-spin"></div>
+          <div class="char-ring-big-mask"></div>
+          <canvas id="charBigCanvas" class="char-big-canvas" width="170" height="170"></canvas>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--gold)" id="charName">Joueur</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:3px" id="charRankBig">Novice Éveillé</div>
+        <div class="lv-pill" style="margin-top:6px;justify-content:center">⚔ Niveau <span id="charLvBig">1</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Statistiques</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px" id="charStatsGrid"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-title">Compétences</div>
+    <div id="charSkillsBars"></div>
+  </div>
+</div>
+
+<!-- PARAMÈTRES -->
+<div class="page" id="page-parametres">
+  <div class="ph"><div class="ph-left"><h2>Paramètres</h2><p>Personnalise ton expérience</p></div></div>
+  <div class="card" style="max-width:560px">
+    <div class="card-title">Profil</div>
+    <div class="set-row"><div class="set-info"><h4>Nom</h4><p>Affiché dans l'app</p></div><div style="display:flex;gap:7px"><input class="fi" style="width:140px;padding:7px 10px;font-size:12px" id="settName" placeholder="Ton nom"><button class="btn btn-primary btn-sm" onclick="saveName()">Sauver</button></div></div>
+    <div class="sep"></div>
+    <div class="card-title">XP par défaut</div>
+    <div class="set-row"><div class="set-info"><h4>XP par habitude</h4><p>Valeur par défaut</p></div><div style="display:flex;gap:7px"><input class="fi" type="number" style="width:80px;padding:7px 10px;font-size:12px" id="settXP" value="25" min="1" max="999"><button class="btn btn-primary btn-sm" onclick="saveXPSett()">Sauver</button></div></div>
+    <div class="sep"></div>
+    <div class="card-title">Données</div>
+    <div class="set-row"><div class="set-info"><h4>Exporter</h4><p>Backup JSON complet</p></div><button class="btn btn-sec" onclick="exportData()">📤 Exporter</button></div>
+    <div class="set-row"><div class="set-info"><h4>Importer</h4><p>Restaurer depuis un fichier</p></div><button class="btn btn-sec" onclick="document.getElementById('importFile').click()">📥 Importer</button></div>
+    <div class="set-row"><div class="set-info"><h4>Réinitialiser</h4><p>Supprime tout (irréversible)</p></div><button class="btn btn-danger" onclick="resetAll()">🗑️ Reset</button></div>
+  </div>
+</div>
+
+</div><!-- main-scroll -->
+</div><!-- main -->
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- ADD HABIT -->
+<div class="overlay" id="addHabitModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addHabitModal')">✕</span>
+  <h3 id="habitModalT">✨ Nouvelle Habitude</h3>
+  <input type="hidden" id="eHabitId">
+  <div class="fg"><label class="fl">Nom</label><input class="fi" id="hName" placeholder="Ex: Méditation, Sport, Lecture..."></div>
+  <div class="fg"><label class="fl">Icône</label><div class="ep-grid" id="hEGrid"></div><input class="fi" id="hEmoji" placeholder="Emoji" style="margin-top:6px"></div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Catégorie</label><select class="fi fi-sel" id="hCat"><option value="sante">🌿 Santé</option><option value="mental">🧠 Mental</option><option value="career">💻 Carrière</option><option value="finance">💰 Finance</option><option value="social">🤝 Social</option></select></div>
+    <div class="fg"><label class="fl">XP</label><input class="fi" type="number" id="hXP" value="25" min="1" max="999"></div>
+  </div>
+  <div class="fg"><label class="fl">Lier à une compétence</label><select class="fi fi-sel" id="hSkillLink"><option value="">— Aucune —</option></select></div>
+  <div class="fg"><label class="fl">XP compétence par complétion</label><input class="fi" type="number" id="hSkillXP" value="10" min="0" max="500"></div>
+  <div class="fg"><label class="fl">Description</label><input class="fi" id="hDesc" placeholder="Pourquoi cette habitude..."></div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addHabitModal')">Annuler</button><button class="btn btn-primary" onclick="saveHabit()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- ADD OBJECTIVE -->
+<div class="overlay" id="addObjModal">
+<div class="modal w700">
+  <span class="mclose" onclick="closeModal('addObjModal')">✕</span>
+  <h3 id="objModalT">🏆 Nouvel Objectif</h3>
+  <input type="hidden" id="eObjId">
+  <div class="fg"><label class="fl">Titre</label><input class="fi" id="oName" placeholder="Ex: Courir 5km, Lire 12 livres..."></div>
+  <div class="fg"><label class="fl">Icône</label><div class="ep-grid" id="oEGrid"></div><input class="fi" id="oEmoji" placeholder="Emoji" style="margin-top:6px"></div>
+  <div class="frow3">
+    <div class="fg"><label class="fl">Catégorie</label><select class="fi fi-sel" id="oCat"><option value="sante">🌿 Santé</option><option value="mental">🧠 Mental</option><option value="career">💻 Carrière</option><option value="finance">💰 Finance</option><option value="social">🤝 Social</option></select></div>
+    <div class="fg"><label class="fl">Couleur</label><select class="fi fi-sel" id="oColor"><option value="#34d399">Vert</option><option value="#5b9cf6">Bleu</option><option value="#f5c842">Or</option><option value="#a78bfa">Violet</option><option value="#fb923c">Orange</option><option value="#f87171">Rouge</option></select></div>
+    <div class="fg"><label class="fl">Date limite</label><input class="fi" type="date" id="oDeadline"></div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Lier à une compétence</label><select class="fi fi-sel" id="oSkillLink"><option value="">— Aucune —</option></select></div>
+    <div class="fg"><label class="fl">XP total de l'objectif</label><input class="fi" type="number" id="oXPLimit" value="200" min="0" max="9999"></div>
+  </div>
+  <div class="fg"><label class="fl">Récompense</label><select class="fi fi-sel" id="oRewardType" onchange="toggleRewardUI(this.value)"><option value="none">Aucune</option><option value="xp">⚡ XP bonus</option><option value="random">🎲 Aléatoire</option><option value="custom">🎁 Personnalisée</option></select></div>
+  <div id="oRewardXPArea" style="display:none" class="fg"><label class="fl">XP Bonus</label><input class="fi" type="number" id="oRewardXP" value="200"></div>
+  <div id="oRewardCustomArea" style="display:none" class="fg"><label class="fl">Description récompense</label><input class="fi" id="oRewardCustom" placeholder="Ex: Soirée ciné..."></div>
+  <div id="oRewardRandomArea" style="display:none"><div style="font-size:11px;color:var(--text2);margin-bottom:7px">Récompenses possibles (tirée au sort)</div><div id="rrOpts"></div><button class="add-btn" style="margin-top:5px" onclick="addRROpt()">+ Récompense possible</button></div>
+  <div class="fg"><label class="fl">Description</label><textarea class="fi fi-ta" id="oDesc" placeholder="Décris ton objectif..."></textarea></div>
+  <div class="fg">
+    <label class="fl">Étapes <span style="font-weight:400;color:var(--text3)">(chaque étape = 1 progression)</span></label>
+    <div id="oStepsEdit" style="margin-bottom:7px"></div>
+    <button class="add-btn" onclick="addObjStepInput()">+ Ajouter une étape</button>
+  </div>
+  <div class="fg"><label class="fl">Si pas d'étapes — Points à atteindre</label><input class="fi" type="number" id="oTotal" value="10" min="1"></div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addObjModal')">Annuler</button><button class="btn btn-primary" onclick="saveObjective()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- ADD SKILL -->
+<div class="overlay" id="addSkillModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addSkillModal')">✕</span>
+  <h3 id="skillModalT">⚙️ Nouvelle Compétence</h3>
+  <input type="hidden" id="eSkillId">
+  <div class="fg"><label class="fl">Nom</label><input class="fi" id="sName" placeholder="Ex: Fitness, Productivité, Coding..."></div>
+  <div class="fg"><label class="fl">Icône</label><div class="ep-grid" id="sEGrid"></div><input class="fi" id="sEmoji" placeholder="Emoji" style="margin-top:6px"></div>
+  <div class="fg"><label class="fl">Couleur</label><select class="fi fi-sel" id="sColor"><option value="#34d399">Vert</option><option value="#5b9cf6">Bleu</option><option value="#f5c842">Or</option><option value="#a78bfa">Violet</option><option value="#fb923c">Orange</option><option value="#f87171">Rouge</option><option value="#22d3ee">Cyan</option><option value="#f472b6">Rose</option><option value="#2dd4bf">Teal</option><option value="#818cf8">Indigo</option></select></div>
+  <div style="background:rgba(251,146,60,.07);border:1px solid rgba(251,146,60,.2);border-radius:6px;padding:9px 12px;font-size:11px;color:var(--orange);margin-bottom:12px">⚠️ Modifier une compétence ne remet pas son XP à zéro.</div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addSkillModal')">Annuler</button><button class="btn btn-primary" onclick="saveSkill()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- ADD TASK -->
+<div class="overlay" id="addTaskModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addTaskModal')">✕</span>
+  <h3 id="taskModalT">📅 Nouvelle Tâche</h3>
+  <input type="hidden" id="eTaskId">
+  <div class="fg"><label class="fl">Titre</label><input class="fi" id="tName" placeholder="Ex: Préparer réunion..."></div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Date</label><input class="fi" type="date" id="tDate"></div>
+    <div class="fg"><label class="fl">Heure</label><input class="fi" type="time" id="tTime"></div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Priorité</label><select class="fi fi-sel" id="tPrio"><option value="low">🟢 Basse</option><option value="mid" selected>🟡 Moyenne</option><option value="high">🔴 Haute</option></select></div>
+    <div class="fg"><label class="fl">Catégorie</label><select class="fi fi-sel" id="tCat"><option value="perso">Perso</option><option value="travail">Travail</option><option value="sante">Santé</option><option value="apprentissage">Apprentissage</option></select></div>
+  </div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addTaskModal')">Annuler</button><button class="btn btn-primary" onclick="saveTask()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- ADD NOTE -->
+<div class="overlay" id="addNoteModal">
+<div class="modal w600">
+  <span class="mclose" onclick="closeModal('addNoteModal')">✕</span>
+  <h3 id="noteModalT">📝 Nouvelle Note</h3>
+  <input type="hidden" id="eNoteId">
+  <div class="fg"><label class="fl">Titre</label><input class="fi" id="nTitle" placeholder="Titre de ta note..."></div>
+  <div class="fg"><label class="fl">Dossier</label><select class="fi fi-sel" id="nFolder"></select></div>
+  <div class="fg"><label class="fl">Contenu</label><textarea class="fi fi-ta" id="nContent" style="min-height:200px" placeholder="Écris ta note ici..."></textarea></div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addNoteModal')">Annuler</button><button class="btn btn-primary" onclick="saveNote()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- VIEW NOTE -->
+<div class="overlay" id="viewNoteModal">
+<div class="modal w600">
+  <span class="mclose" onclick="closeModal('viewNoteModal')">✕</span>
+  <div id="viewNoteContent"></div>
+  <div class="faction">
+    <button class="btn btn-danger btn-sm" id="delNoteBtn">🗑️ Supprimer</button>
+    <button class="btn btn-sec btn-sm" id="editNoteBtn">✎ Modifier</button>
+    <button class="btn btn-sec" onclick="closeModal('viewNoteModal')">Fermer</button>
+  </div>
+</div></div>
+
+<!-- MANAGE FOLDERS -->
+<div class="overlay" id="manageFoldersModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('manageFoldersModal')">✕</span>
+  <h3>📁 Gérer les dossiers</h3>
+  <div id="foldersList" style="margin-bottom:14px"></div>
+  <div style="display:flex;gap:8px">
+    <input class="fi" id="newFolderName" placeholder="Nouveau dossier..." style="flex:1">
+    <input class="fi" id="newFolderIcon" placeholder="📁" style="width:60px;text-align:center">
+    <button class="btn btn-primary" onclick="addFolder()">+ Ajouter</button>
+  </div>
+</div></div>
+
+<!-- ADD TRANSACTION -->
+<div class="overlay" id="addTxModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addTxModal')">✕</span>
+  <h3 id="txModalT">💰 Transaction</h3>
+  <input type="hidden" id="eTxId">
+  <div class="fg"><label class="fl">Description</label><input class="fi" id="txName" placeholder="Ex: Salaire, Courses, Loyer..."></div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Montant (€)</label><input class="fi" type="number" id="txAmount" placeholder="0.00" step="0.01" min="0.01"></div>
+    <div class="fg"><label class="fl">Type</label><select class="fi fi-sel" id="txType"><option value="income">+ Revenu</option><option value="expense">− Dépense</option></select></div>
+  </div>
+  <div class="frow">
+    <div class="fg"><label class="fl">Date</label><input class="fi" type="date" id="txDate"></div>
+    <div class="fg"><label class="fl">Catégorie</label><select class="fi fi-sel" id="txCat"><option value="salaire">💼 Salaire</option><option value="alimentation">🍔 Alimentation</option><option value="logement">🏠 Logement</option><option value="transport">🚗 Transport</option><option value="loisirs">🎮 Loisirs</option><option value="sante">💊 Santé</option><option value="education">📚 Éducation</option><option value="autre">📌 Autre</option></select></div>
+  </div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addTxModal')">Annuler</button><button class="btn btn-primary" onclick="saveTx()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- ADD DECK -->
+<div class="overlay" id="addDeckModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addDeckModal')">✕</span>
+  <h3 id="deckModalT">🎓 Nouveau Deck</h3>
+  <input type="hidden" id="eDeckId">
+  <div class="fg"><label class="fl">Nom du deck</label><input class="fi" id="dkName" placeholder="Ex: Anglais, Histoire, Chimie..."></div>
+  <div class="fg"><label class="fl">Icône</label><div class="ep-grid" id="dkEGrid"></div><input class="fi" id="dkEmoji" placeholder="Emoji" style="margin-top:6px"></div>
+  <div class="fg"><label class="fl">Lier à une compétence (XP auto)</label><select class="fi fi-sel" id="dkSkillLink"><option value="">— Aucune —</option></select></div>
+  <div class="fg"><label class="fl">XP par bonne réponse</label><input class="fi" type="number" id="dkXPPerCard" value="8" min="1" max="100"></div>
+  <div class="fg"><label class="fl">Description</label><input class="fi" id="dkDesc" placeholder="Sujet ou objectif..."></div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addDeckModal')">Annuler</button><button class="btn btn-primary" onclick="saveDeck()">💾 Créer</button></div>
+</div></div>
+
+<!-- ADD CARD -->
+<div class="overlay" id="addCardModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addCardModal')">✕</span>
+  <h3 id="cardModalT">➕ Nouvelle Carte</h3>
+  <input type="hidden" id="eCardDeckId">
+  <input type="hidden" id="eCardIdx">
+  <div class="fg"><label class="fl">Recto — Question / Terme</label><textarea class="fi fi-ta" id="cardFront" style="min-height:90px" placeholder="Question, mot, concept..."></textarea></div>
+  <div class="fg"><label class="fl">Verso — Réponse / Définition</label><textarea class="fi fi-ta" id="cardBack" style="min-height:90px" placeholder="Réponse, définition..."></textarea></div>
+  <div class="fg"><label class="fl">Étiquette (optionnel)</label><input class="fi" id="cardTag" placeholder="Ex: Chapitre 1, Verbes..."></div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addCardModal')">Annuler</button><button class="btn btn-primary" onclick="saveCard()">💾 Sauvegarder</button></div>
+</div></div>
+
+<!-- BULK IMPORT -->
+<div class="overlay" id="bulkImportModal">
+<div class="modal w600">
+  <span class="mclose" onclick="closeModal('bulkImportModal')">✕</span>
+  <h3>📋 Import rapide</h3>
+  <p style="font-size:12px;color:var(--text2);margin-bottom:14px">Format : <code style="background:var(--bg4);padding:2px 5px;border-radius:4px">Question ; Réponse</code> (une par ligne)</p>
+  <div class="fg"><label class="fl">Mode</label><select class="fi fi-sel" id="importMode"><option value="pairs">Paires (Q ; R)</option><option value="vocab">Vocabulaire (Mot : Définition)</option><option value="auto">Auto depuis texte libre</option></select></div>
+  <div class="fg"><textarea class="fi fi-ta" id="bulkText" style="min-height:180px;font-size:12px;font-family:monospace" placeholder="Colle ton texte ici..."></textarea></div>
+  <div id="importPreview" style="display:none;margin-bottom:12px"><div class="card-title">Aperçu</div><div id="importPreviewList" style="max-height:130px;overflow-y:auto"></div></div>
+  <div class="faction"><button class="btn btn-sec" onclick="previewImport()">👁 Aperçu</button><button class="btn btn-primary" onclick="confirmImport()">✅ Importer</button></div>
+</div></div>
+
+<!-- ADD CUSTOM ACHIEVEMENT -->
+<div class="overlay" id="addCustomAchModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('addCustomAchModal')">✕</span>
+  <h3>🎖️ Succès Personnalisé</h3>
+  <div class="fg"><label class="fl">Nom</label><input class="fi" id="achName" placeholder="Ex: Premier marathon..."></div>
+  <div class="fg"><label class="fl">Icône</label><div class="ep-grid" id="achEGrid"></div><input class="fi" id="achEmoji" placeholder="Emoji" style="margin-top:6px"></div>
+  <div class="fg"><label class="fl">Description</label><input class="fi" id="achDesc" placeholder="Ce que tu as accompli..."></div>
+  <div class="fg"><label class="fl">Date</label><input class="fi" type="date" id="achDate"></div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('addCustomAchModal')">Annuler</button><button class="btn btn-gold" onclick="saveCustomAch()">🏆 Graver ce succès</button></div>
+</div></div>
+
+<!-- AVATAR BUILDER -->
+<div class="overlay" id="avatarModal">
+<div class="modal w700">
+  <span class="mclose" onclick="closeModal('avatarModal')">✕</span>
+  <h3>🧙 Personnaliser l'Avatar</h3>
+  <div class="av-preview-wrap">
+    <div class="av-preview-ring">
+      <div class="av-preview-spin"></div>
+      <div class="av-preview-mask"></div>
+      <canvas id="avPreviewCanvas" class="av-preview-canvas" width="130" height="130"></canvas>
+    </div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="av-section"><div class="av-section-title">🎨 Couleur de peau</div><div class="av-options" id="avSkins"></div></div>
+      <div class="av-section"><div class="av-section-title">👤 Silhouette</div><div class="av-options" id="avGenders"></div></div>
+      <div class="av-section"><div class="av-section-title">💇 Coiffure</div><div class="av-options" id="avHairs"></div></div>
+      <div class="av-section"><div class="av-section-title">🎨 Couleur cheveux</div><div class="av-options" id="avHairColors"></div></div>
+    </div>
+    <div>
+      <div class="av-section"><div class="av-section-title">👀 Yeux</div><div class="av-options" id="avEyes"></div></div>
+      <div class="av-section"><div class="av-section-title">😊 Expression</div><div class="av-options" id="avMouths"></div></div>
+      <div class="av-section"><div class="av-section-title">👕 Tenue</div><div class="av-options" id="avOutfits"></div></div>
+      <div class="av-section"><div class="av-section-title">🌈 Fond</div><div class="av-options" id="avBgs"></div></div>
+    </div>
+  </div>
+  <div class="av-section">
+    <div class="av-section-title">✨ Accessoires</div>
+    <div class="av-acc-grid" id="avAccessories"></div>
+    <div style="margin-top:10px" id="avAccColorArea"></div>
+  </div>
+  <div class="faction"><button class="btn btn-sec" onclick="closeModal('avatarModal')">Annuler</button><button class="btn btn-gold" onclick="saveAvatar()">✨ Sauvegarder</button></div>
+</div></div>
+
+<!-- REWARD -->
+<div class="overlay" id="rewardModal">
+<div class="modal">
+  <span class="mclose" onclick="closeModal('rewardModal')">✕</span>
+  <div class="reward-wrap" id="rewardContent"></div>
+  <div class="faction"><button class="btn btn-gold" onclick="closeModal('rewardModal')">🎉 Récupérer !</button></div>
+</div></div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+
+<script>
+// ================================================================
+// CONSTANTS
+// ================================================================
+const STORAGE_KEY = 'gc_v4';
+
+const EMOJIS = ['🎯','💪','🧘','📚','💻','🏃','🍎','💤','🧠','🎨','🎵','✍️','🌿','💰','🤝','🔥','⚡','🏋️','🚴','🧗','📝','🌅','🌙','☕','🏆','❤️','🌱','🎸','🎤','🎓','📖','💡','🛡️','⚔️','🏊','🚀','🦋','🌍','🧬','🎭','🃏','🌺','🦅','💎','🏔️','✈️','🎪','🌊','🧩','🎲','🔬','📐','⭐','🌟','🏅','🥇','🦁','🌈','🔑','👑'];
+
+const LEVELS = [
+  {l:1,t:'Novice Éveillé',xp:0},
+  {l:2,t:'Apprenti Déterminé',xp:150},
+  {l:3,t:'Guerrier en Herbe',xp:350},
+  {l:4,t:'Explorateur Courageux',xp:650},
+  {l:5,t:'Maître de la Discipline',xp:1050},
+  {l:6,t:'Chevalier du Quotidien',xp:1550},
+  {l:7,t:'Stratège de Vie',xp:2200},
+  {l:8,t:'Élite Mental',xp:3000},
+  {l:9,t:'Gardien de la Croissance',xp:4000},
+  {l:10,t:'Légende Vivante',xp:5200},
+  {l:11,t:'Titan de la Volonté',xp:6600},
+  {l:12,t:'Ascendant Suprême',xp:8200}
+];
+
+const QUOTES = [
+  {t:"La discipline est le pont entre les objectifs et les accomplissements.",a:"Jim Rohn"},
+  {t:"Chaque action est un vote pour la personne que tu veux devenir.",a:"James Clear"},
+  {t:"Le succès n'est pas final, l'échec n'est pas fatal : c'est le courage de continuer qui compte.",a:"Winston Churchill"},
+  {t:"On ne bâtit pas sur de grands rêves, mais sur de petites victoires quotidiennes.",a:"Anonyme"},
+  {t:"La motivation te pousse à démarrer, l'habitude te garde en mouvement.",a:"Jim Ryun"},
+  {t:"L'homme qui déplace une montagne commence par enlever de petites pierres.",a:"Confucius"},
+  {t:"Sois la version de toi-même que tu admires.",a:"Anonyme"},
+  {t:"Personne ne se souvient de tes excuses. Tout le monde se souvient de tes résultats.",a:"Anonyme"},
+  {t:"Tu ne perdras jamais si tu n'abandonnes pas.",a:"Anonyme"},
+  {t:"Le secret du changement : concentre ton énergie à construire le nouveau, pas à combattre l'ancien.",a:"Socrate"},
+  {t:"Ce que tu fais chaque jour importe plus que ce que tu fais de temps en temps.",a:"Gretchen Rubin"},
+  {t:"La clé n'est pas la priorité de ce qui est dans ton agenda, mais l'agenda de tes priorités.",a:"Stephen Covey"},
+  {t:"Un objectif sans plan n'est qu'un vœu.",a:"Antoine de Saint-Exupéry"},
+  {t:"La seule façon de faire du bon travail est d'aimer ce que tu fais.",a:"Steve Jobs"},
+  {t:"Ce n'est pas parce que les choses sont difficiles qu'on n'ose pas ; c'est parce qu'on n'ose pas qu'elles sont difficiles.",a:"Sénèque"}
+];
+
+const VERSES = [
+  {t:"Je puis tout par celui qui me fortifie.",r:"Philippiens 4:13"},
+  {t:"Car je connais les projets que j'ai formés sur vous — projets de paix et non de malheur, pour vous donner un avenir et de l'espérance.",r:"Jérémie 29:11"},
+  {t:"Fortifie-toi et prends courage ! Ne t'effraie pas, car l'Éternel, ton Dieu, est avec toi dans tout ce que tu entreprendras.",r:"Josué 1:9"},
+  {t:"Confie-toi en l'Éternel de tout ton cœur ; reconnais-le dans toutes tes voies, et il aplanira tes sentiers.",r:"Proverbes 3:5-6"},
+  {t:"Cherchez premièrement le royaume de Dieu et sa justice, et toutes ces choses vous seront données par-dessus.",r:"Matthieu 6:33"},
+  {t:"L'Éternel est mon berger : je ne manquerai de rien.",r:"Psaume 23:1"},
+  {t:"Toutes choses concourent au bien de ceux qui aiment Dieu.",r:"Romains 8:28"},
+  {t:"Il donne de la force à celui qui est fatigué, et il augmente la vigueur de celui qui tombe en défaillance.",r:"Ésaïe 40:29"},
+  {t:"Ne te lasse pas de faire le bien ; car nous moissonnerons au temps convenable, si nous ne nous relâchons pas.",r:"Galates 6:9"},
+  {t:"Heureux l'homme qui endure la tentation ; car, après avoir été éprouvé, il recevra la couronne de vie.",r:"Jacques 1:12"},
+  {t:"Celui qui garde son cœur garde sa vie.",r:"Proverbes 4:23"},
+  {t:"L'amour est patient, il est plein de bonté ; l'amour ne cherche pas son intérêt.",r:"1 Corinthiens 13:4"},
+  {t:"L'Éternel est ma force et mon bouclier ; en lui mon cœur se confie, je suis secouru.",r:"Psaume 28:7"},
+  {t:"Cherche sa volonté dans tout ce que tu fais, et il dirigera tes pas.",r:"Proverbes 3:6"},
+  {t:"Le Seigneur est ma lumière et mon salut ; de qui aurais-je crainte ?",r:"Psaume 27:1"}
+];
+
+const SYS_ACHS = [
+  {id:'first_habit',icon:'🌱',name:'Premier Pas',desc:'Complète ta première habitude',cat:'system',cond:s=>s.totalHabsDone>=1},
+  {id:'week_streak',icon:'🔥',name:'En Feu',desc:'7 jours de streak',cat:'system',cond:s=>s.bestStreak>=7},
+  {id:'lv5',icon:'⚔️',name:'Guerrier',desc:'Niveau 5 atteint',cat:'system',cond:s=>getLv(s.totalXP).l>=5},
+  {id:'xp500',icon:'⚡',name:'Accumulateur',desc:'500 XP gagnés',cat:'system',cond:s=>s.totalXP>=500},
+  {id:'xp1000',icon:'🌟',name:'Millionnaire XP',desc:'1000 XP total',cat:'system',cond:s=>s.totalXP>=1000},
+  {id:'habs50',icon:'🏅',name:'Habituiste',desc:'50 habitudes complétées',cat:'system',cond:s=>s.totalHabsDone>=50},
+  {id:'streak30',icon:'💎',name:'Diamant',desc:'30 jours de streak',cat:'system',cond:s=>s.bestStreak>=30},
+  {id:'lv10',icon:'👑',name:'Roi de la Discipline',desc:'Niveau 10',cat:'system',cond:s=>getLv(s.totalXP).l>=10},
+  {id:'objs3',icon:'🏆',name:'Ambitieux',desc:'3 objectifs créés',cat:'system',cond:s=>s.objectives.length>=3},
+  {id:'skills5',icon:'🎓',name:'Polyvalent',desc:'5 compétences créées',cat:'system',cond:s=>s.skills.length>=5},
+  {id:'notes10',icon:'📝',name:'Chroniqueur',desc:'10 notes rédigées',cat:'system',cond:s=>s.notes.length>=10},
+  {id:'habs100',icon:'🦾',name:'Machine',desc:'100 habitudes complétées',cat:'system',cond:s=>s.totalHabsDone>=100},
+  {id:'xp5000',icon:'🚀',name:'Astronaute',desc:'5000 XP total',cat:'system',cond:s=>s.totalXP>=5000},
+  {id:'decks3',icon:'🃏',name:'Savant',desc:'3 decks créés',cat:'system',cond:s=>s.decks.length>=3},
+  {id:'cards50',icon:'📚',name:'Érudit',desc:'50 cartes étudiées',cat:'system',cond:s=>(s.totalCardsStudied||0)>=50}
+];
+
+const TX_CAT_COLORS = {salaire:'#34d399',alimentation:'#fb923c',logement:'#5b9cf6',transport:'#a78bfa',loisirs:'#f5c842',sante:'#f472b6',education:'#5b9cf6',autre:'#7b87a8'};
+
+const DEFAULT_FOLDERS = [
+  {id:'lecons',icon:'📖',name:'Leçons de vie'},
+  {id:'relations',icon:'🤝',name:'Relations'},
+  {id:'decisions',icon:'⚖️',name:'Décisions'},
+  {id:'apprentissage',icon:'🎓',name:'Apprentissage'},
+  {id:'idees',icon:'💡',name:'Idées'},
+  {id:'gratitude',icon:'🙏',name:'Gratitude'},
+  {id:'autre',icon:'📌',name:'Autre'}
+];
+
+// ================================================================
+// STATE
+// ================================================================
+let S = {
+  playerName:'Joueur', totalXP:0, todayXP:0, streak:0, bestStreak:0,
+  lastActive:null, totalHabsDone:0, totalCardsStudied:0,
+  habits:[], objectives:[], skills:[], tasks:[], notes:[], transactions:[], decks:[],
+  folders: JSON.parse(JSON.stringify(DEFAULT_FOLDERS)),
+  completedToday:{}, history:{}, customAchievements:[],
+  avatar:{skin:'#f5c5a3',gender:0,hair:2,hairColor:'#3d2b1f',eyes:0,mouth:0,outfit:0,accessory:0,accColor:'#4a6a9a',bg:'#1b2040'},
+  settings:{defaultXP:25},
+  _streakToday:false
+};
+
+const unlockedAchs = new Set();
+let activeAchTab = 'all';
+let activeNoteFolder = 'all';
+let planView = 'day';
+let planDate = new Date();
+let studyDeckId=null,studyMode=null,studyIdx=0,studyCards=[],quizScore=0,quizTotal=0,importedCards=[];
+
+// ================================================================
+// CORE UTILS
+// ================================================================
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }
+  catch(e){ console.warn('Erreur de sauvegarde:', e); }
+}
+function load(){
+  // Migration depuis anciennes clés
+  const d = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gc_v3') || localStorage.getItem('gc_v2');
+  if(d){
+    try{
+      const p = JSON.parse(d);
+      S = {...S, ...p};
+      if(!S.folders||!S.folders.length) S.folders = JSON.parse(JSON.stringify(DEFAULT_FOLDERS));
+      if(!S.customAchievements) S.customAchievements = [];
+      if(!S.blocks) S.blocks = [];
+    } catch(e){ console.warn('Erreur de chargement:', e); }
+  }
+}
+function today(){ return new Date().toISOString().split('T')[0]; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+function getLv(xp){
+  let c = LEVELS[0];
+  for(const l of LEVELS){ if(xp >= l.xp) c = l; }
+  const i = LEVELS.indexOf(c); const n = LEVELS[i+1];
+  return {...c, next: n ? n.xp : c.xp+2000};
+}
+function getCatClass(c){ return ({sante:'cat-sante',mental:'cat-mental',finance:'cat-finance',career:'cat-career',social:'cat-social'}[c])||'cat-sante'; }
+function getCatLabel(c){ return ({sante:'🌿 Santé',mental:'🧠 Mental',finance:'💰 Finance',career:'💻 Carrière',social:'🤝 Social'}[c])||c; }
+function tx(id,v){ const el=document.getElementById(id); if(el) el.textContent=v; }
+function st(id,p,v){ const el=document.getElementById(id); if(el) el.style[p]=v; }
+function fmt(n){ return n.toFixed(2).replace('.',','); }
+function sH(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ================================================================
+// DAILY RESET
+// ================================================================
+function checkDailyReset(){
+  const t = today();
+  if(S.lastActive && S.lastActive !== t){
+    if(!S.history[S.lastActive]) S.history[S.lastActive] = 0;
+    const yday = new Date(); yday.setDate(yday.getDate()-1);
+    const ydayStr = yday.toISOString().split('T')[0];
+    const total = S.habits.filter(h=>!h.disabled).length;
+    const done = Object.keys(S.completedToday).length;
+    if(S.lastActive===ydayStr && total>0 && done>=total){ S.streak++; if(S.streak>S.bestStreak) S.bestStreak=S.streak; }
+    else if(S.lastActive!==ydayStr){ S.streak=0; }
+    S.todayXP=0; S.completedToday={}; S._streakToday=false;
+  }
+  S.lastActive = t;
+  save();
+}
+function checkStreak(){
+  const total = S.habits.filter(h=>!h.disabled).length;
+  const done = Object.keys(S.completedToday).length;
+  if(total>0 && done>=total && !S._streakToday){
+    S._streakToday=true; S.streak++; if(S.streak>S.bestStreak) S.bestStreak=S.streak; save();
+  }
+}
+
+// ================================================================
+// XP
+// ================================================================
+function addXP(amt, skillId, skillAmt){
+  const bef = getLv(S.totalXP).l;
+  S.totalXP += amt; S.todayXP = (S.todayXP||0) + amt;
+  if(!S.history[today()]) S.history[today()] = 0;
+  S.history[today()] += amt;
+  if(skillId && skillAmt){
+    const sk = S.skills.find(s=>s.id===skillId);
+    if(sk) sk.xp = (sk.xp||0) + skillAmt;
+  }
+  save(); updateUI();
+  const aft = getLv(S.totalXP).l;
+  if(aft > bef) setTimeout(()=>showLevelUp(getLv(S.totalXP)), 300);
+}
+
+function showXPFloat(txt, el){
+  const r = el ? el.getBoundingClientRect() : {left:window.innerWidth/2-20,top:window.innerHeight/2};
+  const div = document.createElement('div');
+  div.className = 'xp-float'; div.textContent = txt;
+  div.style.left = (r.left + (r.width||0)/2 - 20) + 'px';
+  div.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(div);
+  setTimeout(()=>div.remove(), 1500);
+}
+
+// ================================================================
+// UPDATE UI
+// ================================================================
+function updateUI(){
+  const lv = getLv(S.totalXP);
+  const pct = S.totalXP>lv.xp ? Math.min(100,((S.totalXP-lv.xp)/(lv.next-lv.xp))*100) : 0;
+  const done = Object.keys(S.completedToday).length;
+  const total = S.habits.filter(h=>!h.disabled).length;
+
+  // Sidebar
+  tx('sbName', S.playerName); tx('sbRank', lv.t); tx('sbLv', lv.l); tx('sbStreak', S.streak);
+  tx('sbXPtxt', S.totalXP+'/'+lv.next); st('sbXPfill','width',pct+'%');
+  drawAvatar('sbAvatarCanvas', S.avatar, 72);
+
+  // Dashboard stats
+  tx('dLv',lv.l); tx('dRank',lv.t); tx('dXP',S.totalXP); tx('dXPt','+'+(S.todayXP||0)+' auj.');
+  tx('dStr',S.streak); tx('dBest','Rec: '+S.bestStreak);
+  tx('dDone',done+'/'+total); tx('dRate',total?Math.round(done/total*100)+'%':'0%');
+  tx('xLv',lv.l); tx('xRnk',lv.t); tx('xNext',lv.next);
+  st('mainXPBar','width',pct+'%');
+  tx('xCur',S.totalXP-lv.xp); tx('xMax',lv.next-lv.xp);
+
+  // Stats page
+  tx('stDays',Object.keys(S.history).length); tx('stXP',S.totalXP);
+  tx('stHabs',S.totalHabsDone); tx('stBest',S.bestStreak);
+
+  // Date
+  const ds = new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  tx('dashDate', ds.charAt(0).toUpperCase()+ds.slice(1));
+
+  // Nav badge
+  const undone = S.habits.filter(h=>!h.disabled&&!S.completedToday[h.id]).length;
+  tx('habitBadge', undone);
+
+  // Settings
+  const sn = document.getElementById('settName'); if(sn) sn.value = S.playerName;
+
+  // Personnage
+  drawAvatar('charBigCanvas', S.avatar, 170);
+  tx('charName', S.playerName); tx('charRankBig', lv.t); tx('charLvBig', lv.l);
+  renderCharStats();
+
+  // Verse & Quote — always refresh
+  renderVerseAndQuote();
+
+  // All sections
+  renderDashHabits(); renderHabitsList(); renderObjectives(); renderDashObjs();
+  renderSkills(); renderDashSkills(); renderWeekChart(); renderHeatmap();
+  renderWeekBars(); renderHabComp(); renderSkillSt(); renderAchs();
+  renderNotes(); renderFinance(); renderDecks(); renderDashTasks();
+  checkAchievements();
+}
+
+// ================================================================
+// VERSE & QUOTE — CORRIGÉ : robuste et fiable
+// ================================================================
+function renderVerseAndQuote(){
+  // Verse
+  const vt = document.getElementById('verseText');
+  const vr = document.getElementById('verseRef');
+  if(vt && VERSES && VERSES.length){
+    const i = ((new Date().getDate()) % VERSES.length + VERSES.length) % VERSES.length;
+    vt.textContent = '"' + VERSES[i].t + '"';
+    if(vr) vr.textContent = VERSES[i].r;
+  }
+  // Quote
+  const qt = document.getElementById('quoteText');
+  const qa = document.getElementById('quoteAuth');
+  if(qt && QUOTES && QUOTES.length){
+    const i = ((new Date().getDate()+7) % QUOTES.length + QUOTES.length) % QUOTES.length;
+    qt.textContent = '"' + QUOTES[i].t + '"';
+    if(qa) qa.textContent = '— ' + QUOTES[i].a;
+  }
+}
+
+// ================================================================
+// AVATAR CANVAS RENDERER — amélioré
+// ================================================================
+const AV_SKINS = ['#fddbb4','#f5c5a3','#e8a87c','#d4845a','#c06030','#8d5524','#6b3a20','#4a2012'];
+const AV_HAIR_COLORS = ['#1a1008','#3d2b1f','#6b3a2a','#c08030','#f0c840','#f0e8e0','#c03020','#602090','#205080','#008050'];
+const AV_BGS = ['#1b2040','#0f1a2a','#1a2a1a','#2a1a2a','#2a1814','#0f1020','#1a1a10','#0a1a1a','#1a0a20','#202020'];
+
+const AV_HAIR_DEFS = [
+  {name:'Court', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.6,r*.85,r*.55,0,Math.PI,0);ctx.fill();}},
+  {name:'Ondulé', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.55,r*.9,r*.6,0,Math.PI,0);ctx.fill();ctx.beginPath();ctx.ellipse(cx-r*.75,cy,r*.22,r*.5,-.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(cx+r*.75,cy,r*.22,r*.5,.2,0,Math.PI*2);ctx.fill();}},
+  {name:'Long', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.55,r*.9,r*.6,0,Math.PI,0);ctx.fill();ctx.fillRect(cx-r*.85,cy-r*.2,r*.3,r*1.2);ctx.fillRect(cx+r*.55,cy-r*.2,r*.3,r*1.2);}},
+  {name:'Bouclé', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;for(let a=0;a<Math.PI;a+=.35){const bx=cx+Math.cos(Math.PI+a)*r*.82,by=cy+Math.sin(Math.PI+a)*r*.7-r*.1;ctx.beginPath();ctx.arc(bx,by,r*.22,0,Math.PI*2);ctx.fill();}}},
+  {name:'Attaché', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.55,r*.88,r*.55,0,Math.PI,0);ctx.fill();ctx.beginPath();ctx.arc(cx+r*.6,cy-r*.6,r*.2,0,Math.PI*2);ctx.fill();}},
+  {name:'Rasé', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.58,r*.85,r*.4,0,Math.PI,0);ctx.fill();}},
+  {name:'Tresse', draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.55,r*.9,r*.6,0,Math.PI,0);ctx.fill();for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(cx+r*.65,cy-r*.3+i*r*.25,r*.08,r*.12,0,0,Math.PI*2);ctx.fill();}}}
+];
+
+const AV_EYE_DEFS = [
+  {name:'Marron', draw:(ctx,cx,ey,r)=>{[-r*.38,r*.38].forEach(dx=>{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.13,r*.1,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a1010';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.08,r*.08,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(cx+dx+r*.04,ey-r*.03,r*.025,0,Math.PI*2);ctx.fill()});}},
+  {name:'Bleu', draw:(ctx,cx,ey,r)=>{[-r*.38,r*.38].forEach(dx=>{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.13,r*.1,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2a5fa0';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.085,r*.085,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(cx+dx+r*.04,ey-r*.03,r*.025,0,Math.PI*2);ctx.fill()});}},
+  {name:'Plissé', draw:(ctx,cx,ey,r)=>{ctx.strokeStyle='#2c1810';ctx.lineWidth=r*.04;ctx.lineCap='round';[-r*.38,r*.38].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,ey+r*.04,r*.1,Math.PI+.3,-.3);ctx.stroke()});}},
+  {name:'Vert', draw:(ctx,cx,ey,r)=>{[-r*.38,r*.38].forEach(dx=>{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.13,r*.1,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a7a30';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.085,r*.085,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(cx+dx+r*.04,ey-r*.03,r*.025,0,Math.PI*2);ctx.fill()});}},
+  {name:'Noisette', draw:(ctx,cx,ey,r)=>{[-r*.38,r*.38].forEach(dx=>{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.13,r*.1,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8a5020';ctx.beginPath();ctx.ellipse(cx+dx,ey,r*.085,r*.085,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.arc(cx+dx+r*.04,ey-r*.03,r*.025,0,Math.PI*2);ctx.fill();});}},
+];
+
+const AV_MOUTH_DEFS = [
+  {name:'Sourire', draw:(ctx,cx,my,r)=>{ctx.strokeStyle='#c06040';ctx.lineWidth=r*.05;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,my-r*.04,r*.2,0.2,Math.PI-.2);ctx.stroke();}},
+  {name:'Neutre', draw:(ctx,cx,my,r)=>{ctx.strokeStyle='#c06040';ctx.lineWidth=r*.04;ctx.beginPath();ctx.moveTo(cx-r*.15,my);ctx.lineTo(cx+r*.15,my);ctx.stroke();}},
+  {name:'Large', draw:(ctx,cx,my,r)=>{ctx.strokeStyle='#c06040';ctx.lineWidth=r*.05;ctx.fillStyle='rgba(180,80,60,.15)';ctx.beginPath();ctx.arc(cx,my-r*.06,r*.25,0.1,Math.PI-.1);ctx.stroke();ctx.fill();}},
+  {name:'Sérieux', draw:(ctx,cx,my,r)=>{ctx.strokeStyle='#c06040';ctx.lineWidth=r*.04;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx-r*.15,my+r*.02);ctx.quadraticCurveTo(cx,my-r*.03,cx+r*.15,my+r*.02);ctx.stroke();}},
+  {name:'Sourire dents', draw:(ctx,cx,my,r)=>{ctx.fillStyle='white';ctx.beginPath();ctx.arc(cx,my-r*.04,r*.2,0.2,Math.PI-.2);ctx.fill();ctx.strokeStyle='#c06040';ctx.lineWidth=r*.04;ctx.beginPath();ctx.arc(cx,my-r*.04,r*.2,0.2,Math.PI-.2);ctx.stroke();}},
+];
+
+const AV_OUTFIT_DEFS = [
+  {name:'Bleu',p:'#2a3a8a',s:'#1a2a6a'},{name:'Vert',p:'#1a4a20',s:'#0a3010'},
+  {name:'Rouge',p:'#7a1a1a',s:'#5a0a0a'},{name:'Noir',p:'#1a1a2a',s:'#0a0a1a'},
+  {name:'Or',p:'#6a4a10',s:'#4a3008'},{name:'Violet',p:'#4a1a7a',s:'#300a5a'},
+  {name:'Blanc',p:'#d0d8f0',s:'#b0b8e0'},{name:'Rose',p:'#7a2a5a',s:'#5a1a3a'},
+];
+
+const AV_ACC_DEFS = [
+  {name:'Aucun',icon:'🚫',draw:()=>{}},
+  {name:'Lunettes',icon:'👓',draw:(ctx,cx,ey,r,c)=>{ctx.strokeStyle=c;ctx.lineWidth=r*.04;[-r*.38,r*.38].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,ey,r*.16,0,Math.PI*2);ctx.stroke()});ctx.beginPath();ctx.moveTo(cx-r*.22,ey);ctx.lineTo(cx+r*.22,ey);ctx.stroke();ctx.moveTo(cx-r*.54,ey);ctx.lineTo(cx-r*.54,ey+r*.08);ctx.stroke();ctx.moveTo(cx+r*.54,ey);ctx.lineTo(cx+r*.54,ey+r*.08);ctx.stroke();}},
+  {name:'Casquette',icon:'🧢',draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(cx,cy-r*.72,r*.85,r*.35,0,Math.PI,0);ctx.fill();ctx.fillRect(cx-r*.85,cy-r*.8,r*1.7,r*.3);ctx.beginPath();ctx.rect(cx-r,cy-r*.84,r*.5,r*.22);ctx.fill();}},
+  {name:'Halo',icon:'😇',draw:(ctx,cx,cy,r,c)=>{ctx.strokeStyle=c;ctx.lineWidth=r*.06;ctx.shadowColor=c;ctx.shadowBlur=r*.3;ctx.beginPath();ctx.ellipse(cx,cy-r*1.08,r*.5,r*.14,0,0,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;}},
+  {name:'Bandeau',icon:'🎀',draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.rect(cx-r*.85,cy-r*.62,r*1.7,r*.18);ctx.fill();}},
+  {name:'Couronne',icon:'👑',draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(cx-r*.5,cy-r*.7);ctx.lineTo(cx-r*.5,cy-r*.95);ctx.lineTo(cx-r*.25,cy-r*.78);ctx.lineTo(cx,cy-r*1.0);ctx.lineTo(cx+r*.25,cy-r*.78);ctx.lineTo(cx+r*.5,cy-r*.95);ctx.lineTo(cx+r*.5,cy-r*.7);ctx.closePath();ctx.fill();}},
+  {name:'Masque',icon:'😷',draw:(ctx,cx,cy,r,c)=>{ctx.fillStyle=c;ctx.globalAlpha=.85;ctx.beginPath();ctx.roundRect?ctx.roundRect(cx-r*.52,cy-r*.04,r*1.04,r*.45,r*.12):ctx.rect(cx-r*.52,cy-r*.04,r*1.04,r*.45);ctx.fill();ctx.globalAlpha=1;}},
+  {name:'Cicatrice',icon:'⚡',draw:(ctx,cx,cy,r,c)=>{ctx.strokeStyle=c;ctx.lineWidth=r*.05;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx+r*.15,cy-r*.45);ctx.lineTo(cx+r*.05,cy-r*.25);ctx.lineTo(cx+r*.18,cy-r*.2);ctx.lineTo(cx+r*.06,cy);ctx.stroke();}},
+];
+
+const AV_ACC_COLORS = ['#4a6a9a','#c03020','#e0b820','#2a8a40','#8030c0','#d06020','#c0c0d0','#202060'];
+
+function drawAvatar(canvasId, av, size){
+  const canvas = document.getElementById(canvasId); if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const s = size||72; canvas.width=s; canvas.height=s;
+  const cx=s/2, cy=s/2, r=s/2;
+  const skin = av.skin||'#f5c5a3';
+  const hairC = av.hairColor||'#3d2b1f';
+  const bg = av.bg||'#1b2040';
+  const outfit = AV_OUTFIT_DEFS[av.outfit||0]||AV_OUTFIT_DEFS[0];
+  const accColor = av.accColor||'#4a6a9a';
+
+  // Background
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle=bg; ctx.fill();
+
+  // Body
+  ctx.fillStyle=outfit.p;
+  ctx.beginPath(); ctx.ellipse(cx,cy+r*.45,r*.7,r*.65,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=outfit.s;
+  ctx.beginPath();
+  ctx.moveTo(cx-r*.18,cy+r*.3); ctx.lineTo(cx,cy+r*.42); ctx.lineTo(cx+r*.18,cy+r*.3);
+  ctx.lineTo(cx+r*.28,cy+r*.35); ctx.lineTo(cx,cy+r*.5); ctx.lineTo(cx-r*.28,cy+r*.35);
+  ctx.fill();
+
+  // Head
+  const headCy = cy-r*.12;
+  ctx.fillStyle=skin;
+  ctx.beginPath(); ctx.ellipse(cx,headCy,r*.44,r*.5,0,0,Math.PI*2); ctx.fill();
+
+  // Hair back layer
+  ctx.save(); ctx.globalCompositeOperation='destination-over';
+  (AV_HAIR_DEFS[av.hair||0]||AV_HAIR_DEFS[0]).draw(ctx,cx,headCy,r*.5,hairC);
+  ctx.restore();
+
+  // Ears
+  ctx.fillStyle=skin;
+  [-r*.44,r*.44].forEach(dx=>{ ctx.beginPath(); ctx.ellipse(cx+dx,headCy,r*.09,r*.12,0,0,Math.PI*2); ctx.fill(); });
+
+  // Hair front
+  (AV_HAIR_DEFS[av.hair||0]||AV_HAIR_DEFS[0]).draw(ctx,cx,headCy,r*.5,hairC);
+
+  // Eyebrows
+  ctx.strokeStyle=hairC; ctx.lineWidth=r*.04; ctx.lineCap='round';
+  [-r*.38,r*.38].forEach(dx=>{ ctx.beginPath(); ctx.moveTo(cx+dx-r*.12,headCy-r*.22); ctx.quadraticCurveTo(cx+dx,headCy-r*.26,cx+dx+r*.12,headCy-r*.22); ctx.stroke(); });
+
+  // Eyes
+  const eyeY = headCy-r*.14;
+  (AV_EYE_DEFS[av.eyes||0]||AV_EYE_DEFS[0]).draw(ctx,cx,eyeY,r);
+
+  // Nose
+  ctx.strokeStyle='rgba(0,0,0,.1)'; ctx.lineWidth=r*.025;
+  ctx.beginPath(); ctx.moveTo(cx-r*.06,headCy+r*.05); ctx.quadraticCurveTo(cx-r*.1,headCy+r*.18,cx,headCy+r*.2); ctx.quadraticCurveTo(cx+r*.1,headCy+r*.18,cx+r*.06,headCy+r*.05); ctx.stroke();
+
+  // Mouth
+  (AV_MOUTH_DEFS[av.mouth||0]||AV_MOUTH_DEFS[0]).draw(ctx,cx,headCy+r*.32,r);
+
+  // Cheeks
+  ctx.fillStyle='rgba(255,150,140,.2)';
+  [-r*.3,r*.3].forEach(dx=>{ ctx.beginPath(); ctx.ellipse(cx+dx,headCy+r*.18,r*.12,r*.07,0,0,Math.PI*2); ctx.fill(); });
+
+  // Accessory
+  (AV_ACC_DEFS[av.accessory||0]||AV_ACC_DEFS[0]).draw(ctx,cx,headCy,r*.5,accColor);
+
+  // Clip to circle
+  ctx.save(); ctx.globalCompositeOperation='destination-in'; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill(); ctx.restore();
+}
+
+// ================================================================
+// AVATAR BUILDER
+// ================================================================
+let avTmp = {};
+
+function buildAvatarUI(){
+  avTmp = {...S.avatar};
+  const makeSw = (elId, items, prop) => {
+    const el = document.getElementById(elId); if(!el) return;
+    el.innerHTML = items.map((c,i)=>`<div class="av-swatch ${avTmp[prop]===c?'sel':''}" style="background:${c}" onclick="avSetC('${prop}','${c}','${elId}',this)"></div>`).join('');
+  };
+  const makeChip = (elId, items, prop) => {
+    const el = document.getElementById(elId); if(!el) return;
+    el.innerHTML = items.map((n,i)=>`<div class="av-chip ${avTmp[prop]===i?'sel':''}" onclick="avSetN('${prop}',${i},'${elId}',this)">${n}</div>`).join('');
+  };
+  makeSw('avSkins', AV_SKINS, 'skin');
+  makeChip('avGenders', ['Masculin','Féminin','Androgyne'], 'gender');
+  makeChip('avHairs', AV_HAIR_DEFS.map(h=>h.name), 'hair');
+  makeSw('avHairColors', AV_HAIR_COLORS, 'hairColor');
+  makeChip('avEyes', AV_EYE_DEFS.map(e=>e.name), 'eyes');
+  makeChip('avMouths', AV_MOUTH_DEFS.map(m=>m.name), 'mouth');
+  makeChip('avOutfits', AV_OUTFIT_DEFS.map(o=>o.name), 'outfit');
+  makeSw('avBgs', AV_BGS, 'bg');
+  const ac = document.getElementById('avAccessories');
+  if(ac) ac.innerHTML = AV_ACC_DEFS.map((a,i)=>`<div class="av-acc-card ${avTmp.accessory===i?'sel':''}" onclick="avSetN('accessory',${i},'avAccessories',this)"><div class="av-acc-ico">${a.icon}</div><div class="av-acc-lbl">${a.name}</div></div>`).join('');
+  renderAccColorPicker();
+  drawAvatar('avPreviewCanvas', avTmp, 130);
+}
+
+function renderAccColorPicker(){
+  const area = document.getElementById('avAccColorArea'); if(!area) return;
+  if(avTmp.accessory===0){ area.innerHTML=''; return; }
+  area.innerHTML = `<div class="av-section-title" style="margin-top:8px">🎨 Couleur accessoire</div><div class="av-options">${AV_ACC_COLORS.map((c,i)=>`<div class="av-swatch ${avTmp.accColor===c?'sel':''}" style="background:${c}" onclick="avSetC('accColor','${c}','accCR',this)"></div>`).join('')}</div>`;
+}
+
+function avSetC(prop, val, cont, el){
+  avTmp[prop]=val;
+  el.closest('.av-options,.modal')?.querySelectorAll(`[onclick*="${cont}"]`).forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  if(prop==='accColor') renderAccColorPicker();
+  drawAvatar('avPreviewCanvas', avTmp, 130);
+}
+function avSetN(prop, val, cont, el){
+  avTmp[prop]=val;
+  el.closest('.av-options,.modal,.av-acc-grid')?.querySelectorAll(`[onclick*="${cont}"]`).forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  if(prop==='accessory') renderAccColorPicker();
+  drawAvatar('avPreviewCanvas', avTmp, 130);
+}
+function saveAvatar(){ S.avatar={...avTmp}; save(); updateUI(); closeModal('avatarModal'); toast('✨','Avatar sauvegardé !'); }
+
+// ================================================================
+// HABITS
+// ================================================================
+function habitHTML(h){
+  const done = !!S.completedToday[h.id];
+  const sk = h.skillLink ? S.skills.find(s=>s.id===h.skillLink) : null;
+  return `<div class="hi ${done?'done':''}" onclick="toggleHabit('${h.id}',event)">
+    <div class="hi-check">${done?'✓':''}</div>
+    <div class="hi-info">
+      <div class="hi-name">${sH(h.emoji||'🎯')} ${sH(h.name)}${sk?`<span class="skill-pill" style="margin-left:7px">⚙ ${sH(sk.name)}</span>`:''}</div>
+      <div class="hi-meta"><span>${getCatLabel(h.category)}</span>${h.desc?`<span>${sH(h.desc)}</span>`:''}</div>
+    </div>
+    <span class="hi-xp">+${h.xp} XP</span>
+    <div class="hi-acts" onclick="event.stopPropagation()">
+      <div class="icon-btn" onclick="editHabit('${h.id}')">✎</div>
+      <div class="icon-btn d" onclick="deleteHabit('${h.id}')">✕</div>
+    </div>
+  </div>`;
+}
+function renderDashHabits(){ const el=document.getElementById('dashHabits'); if(!el)return; el.innerHTML=S.habits.length?S.habits.map(habitHTML).join(''):'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:14px 0">Aucune habitude. Commences par en créer une !</p>'; }
+function renderHabitsList(){ const el=document.getElementById('habitsList'); if(!el)return; el.innerHTML=(S.habits.length?S.habits.map(habitHTML).join(''):'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0">Aucune habitude.</p>')+`<button class="add-btn" style="margin-top:9px" onclick="openModal('addHabitModal')">+ Nouvelle habitude</button>`; }
+
+function toggleHabit(id, evt){
+  const h = S.habits.find(h=>h.id===id); if(!h) return;
+  if(S.completedToday[id]){
+    delete S.completedToday[id];
+    S.totalXP=Math.max(0,S.totalXP-h.xp); S.todayXP=Math.max(0,(S.todayXP||0)-h.xp);
+    S.totalHabsDone=Math.max(0,S.totalHabsDone-1);
+    S.history[today()]=Math.max(0,(S.history[today()]||0)-h.xp);
+    h.totalDone=Math.max(0,(h.totalDone||0)-1);
+    if(h.skillLink){ const sk=S.skills.find(s=>s.id===h.skillLink); if(sk) sk.xp=Math.max(0,(sk.xp||0)-(h.skillXP||10)); }
+  } else {
+    S.completedToday[id]=true; S.totalXP+=h.xp; S.todayXP=(S.todayXP||0)+h.xp;
+    S.totalHabsDone++; S.history[today()]=(S.history[today()]||0)+h.xp;
+    h.totalDone=(h.totalDone||0)+1; h.totalDays=(h.totalDays||0)+1;
+    if(h.skillLink){ const sk=S.skills.find(s=>s.id===h.skillLink); if(sk) sk.xp=(sk.xp||0)+(h.skillXP||10); }
+    if(evt) showXPFloat('+'+h.xp+' XP', evt.currentTarget);
+    const bef=getLv(S.totalXP-h.xp).l, aft=getLv(S.totalXP).l;
+    if(aft>bef) setTimeout(()=>showLevelUp(getLv(S.totalXP)),300);
+    toast('⚡',`+${h.xp} XP — ${h.name} ✓`);
+    checkStreak(); checkAchievements();
+  }
+  save(); updateUI();
+}
+
+// ================================================================
+// OBJECTIVES
+// ================================================================
+function objHTML(o){
+  const hasSteps = o.steps&&o.steps.length>0;
+  const stepsDone = hasSteps ? o.steps.filter(s=>s.done).length : 0;
+  const pct = hasSteps ? Math.round(stepsDone/o.steps.length*100) : Math.min(100,Math.round(((o.current||0)/(o.total||1))*100));
+  const sk = o.skillLink ? S.skills.find(s=>s.id===o.skillLink) : null;
+  let cdHtml = '';
+  if(o.deadline){ const ms=new Date(o.deadline)-new Date(); const days=Math.ceil(ms/86400000); if(days<0)cdHtml=`<span class="obj-cd done-d">Expiré</span>`; else if(days<=3)cdHtml=`<span class="obj-cd urgent">🚨 ${days}j</span>`; else cdHtml=`<span class="obj-cd ok">📅 ${days}j</span>`; }
+  return `<div class="obj-full">
+    <div class="obj-hdr">
+      <div class="obj-title-row"><span style="font-size:19px;flex-shrink:0">${o.emoji||'🏆'}</span><span>${sH(o.name)}</span><span class="obj-cat ${getCatClass(o.category)}">${getCatLabel(o.category)}</span>${sk?`<span class="skill-pill">⚙ ${sH(sk.name)}</span>`:''}</div>
+      <div style="display:flex;gap:5px;align-items:center;margin-left:8px;flex-shrink:0">${cdHtml}<div class="icon-btn" onclick="editObjective('${o.id}')">✎</div><div class="icon-btn d" onclick="deleteObjective('${o.id}')">✕</div></div>
+    </div>
+    ${o.desc?`<p style="font-size:11px;color:var(--text3);margin-bottom:9px">${sH(o.desc)}</p>`:''}
+    ${o.xpLimit?`<div style="font-size:10px;color:var(--xp);margin-bottom:5px">⚡ ${o.xpEarned||0}/${o.xpLimit} XP gagnés</div>`:''}
+    <div class="obj-bar-w"><div class="obj-bar-f" style="width:${pct}%;background:${o.color||'#5b9cf6'}"></div></div>
+    ${hasSteps?`<div style="margin-top:10px">${o.steps.map((step,i)=>`<div class="step-item"><div class="step-chk ${step.done?'done':''}" onclick="toggleStep('${o.id}',${i})">${step.done?'✓':''}</div><span class="step-txt ${step.done?'done-t':''}">${sH(step.text)}</span><div class="icon-btn d" onclick="removeStep('${o.id}',${i})" style="width:20px;height:20px;font-size:10px">✕</div></div>`).join('')}</div><div style="font-size:10.5px;color:var(--text3);margin-top:6px">${stepsDone}/${o.steps.length} étapes · ${pct}%</div>`
+    :`<div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--text3)"><span>${o.current||0}/${o.total} · ${pct}%</span><div style="display:flex;align-items:center;gap:6px"><button class="btn btn-sec btn-xs" onclick="stepObj('${o.id}',-1)">−</button><span style="font-size:12px;min-width:26px;text-align:center">${o.current||0}</span><button class="btn btn-sec btn-xs" onclick="stepObj('${o.id}',1)">+</button></div></div>`}
+  </div>`;
+}
+function renderObjectives(){ const el=document.getElementById('objList'); if(!el)return; el.innerHTML=S.objectives.length?S.objectives.map(objHTML).join(''):'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:36px 0">Aucun objectif. Définis ton prochain défi !</p>'; }
+function renderDashObjs(){ const el=document.getElementById('dashObjs'); if(!el)return; if(!S.objectives.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:10px 0">Aucun objectif.</p>';return;} el.innerHTML=S.objectives.slice(0,3).map(o=>{const hs=o.steps&&o.steps.length;const pct=hs?Math.round(o.steps.filter(s=>s.done).length/o.steps.length*100):Math.min(100,Math.round(((o.current||0)/(o.total||1))*100));return `<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px"><span style="font-size:17px">${o.emoji||'🏆'}</span><div style="flex:1"><div style="font-size:11.5px;font-weight:500;margin-bottom:3px">${sH(o.name)}</div><div style="height:3px;background:var(--bg4);border-radius:3px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${o.color||'#5b9cf6'};border-radius:3px"></div></div></div><span style="font-size:9.5px;color:var(--text3)">${pct}%</span></div>`;}).join(''); }
+
+function toggleStep(oid,idx){
+  const o=S.objectives.find(o=>o.id===oid); if(!o||!o.steps) return;
+  const step=o.steps[idx]; step.done=!step.done;
+  if(step.done){ const xpPer=o.xpLimit?Math.round(o.xpLimit/o.steps.length):15; o.xpEarned=(o.xpEarned||0)+xpPer; addXP(xpPer,o.skillLink,20); if(o.steps.every(s=>s.done)) completeObjective(o); }
+  else{ const xpPer=o.xpLimit?Math.round(o.xpLimit/o.steps.length):15; o.xpEarned=Math.max(0,(o.xpEarned||0)-xpPer); S.totalXP=Math.max(0,S.totalXP-xpPer); S.history[today()]=Math.max(0,(S.history[today()]||0)-xpPer); }
+  save(); updateUI();
+}
+function removeStep(oid,idx){ const o=S.objectives.find(o=>o.id===oid); if(o&&o.steps){o.steps.splice(idx,1);save();updateUI();} }
+function stepObj(id,d){
+  const o=S.objectives.find(o=>o.id===id); if(!o) return;
+  o.current=Math.max(0,Math.min(o.total,(o.current||0)+d));
+  if(d>0){ const xpPer=o.xpLimit?Math.round(o.xpLimit/o.total):10; o.xpEarned=(o.xpEarned||0)+xpPer; addXP(xpPer,o.skillLink,15); if(o.current>=o.total) completeObjective(o); }
+  save(); updateUI();
+}
+function completeObjective(o){
+  if(o._completed) return; o._completed=true;
+  toast('🏆',`Objectif "${o.name}" accompli !`);
+  if(o.rewardType==='xp') addXP(o.rewardXP||200);
+  else if(o.rewardType==='random'&&o.rewardOptions&&o.rewardOptions.length){ const r=o.rewardOptions[Math.floor(Math.random()*o.rewardOptions.length)]; showReward('🎲','Récompense aléatoire !',r); }
+  else if(o.rewardType==='custom'&&o.rewardCustom) showReward('🎁','Ta récompense !',o.rewardCustom);
+  if(!S.customAchievements.find(a=>a._fromObj===o.id)){
+    S.customAchievements.push({id:uid(),icon:o.emoji||'🏆',name:o.name,desc:`Objectif accompli : ${o.name}`,date:today(),_fromObj:o.id,_cat:'objectives'});
+  }
+  save(); renderAchs();
+}
+
+// ================================================================
+// SKILLS — XP préservé lors de l'édition
+// ================================================================
+function renderSkills(){
+  const el=document.getElementById('skillsGrid'); if(!el) return;
+  if(!S.skills.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0;grid-column:1/-1">Aucune compétence. Crée-en une et lie-la à tes habitudes !</p>';return;}
+  el.innerHTML=S.skills.map(s=>{
+    const lv=Math.floor((s.xp||0)/300)+1; const pct=((s.xp||0)%300)/300*100;
+    return `<div class="skill-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+        <span style="font-size:19px">${s.emoji||'⚙️'}</span>
+        <div style="flex:1"><div style="font-size:12.5px;font-weight:600">${sH(s.name)}</div><div style="font-size:9.5px;color:var(--text3)">Niveau ${lv}</div></div>
+        <div class="icon-btn" onclick="editSkill('${s.id}')">✎</div>
+        <div class="icon-btn d" onclick="deleteSkill('${s.id}')">✕</div>
+      </div>
+      <div class="skill-bar"><div class="skill-bar-f" style="width:${pct}%;background:${s.color||'#5b9cf6'}"></div></div>
+      <div class="skill-stats"><span>${s.xp||0} XP</span><span>${300-((s.xp||0)%300)} XP → Niv.${lv+1}</span></div>
+      <div class="locked-note">🔒 Via habitudes & objectifs liés uniquement</div>
+    </div>`;
+  }).join('');
+}
+function renderDashSkills(){ const el=document.getElementById('dashSkills'); if(!el)return; if(!S.skills.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:7px 0">Aucune compétence.</p>';return;} el.innerHTML=S.skills.slice(0,5).map(s=>{const lv=Math.floor((s.xp||0)/300)+1;const pct=((s.xp||0)%300)/300*100;return `<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px"><span style="font-size:15px">${s.emoji||'⚙️'}</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:3px"><span style="font-weight:500">${sH(s.name)}</span><span style="color:var(--text3)">Niv.${lv}</span></div><div class="skill-bar"><div class="skill-bar-f" style="width:${pct}%;background:${s.color||'#5b9cf6'}"></div></div></div></div>`;}).join(''); }
+
+// ================================================================
+// CHARACTER PAGE
+// ================================================================
+function renderCharStats(){
+  const el=document.getElementById('charStatsGrid'); if(!el) return;
+  const lv=getLv(S.totalXP);
+  const stats=[{i:'⚡',n:'XP Total',v:S.totalXP,c:'var(--xp)'},{i:'🔥',n:'Streak',v:S.streak+'j',c:'var(--orange)'},{i:'✅',n:'Habitudes',v:S.totalHabsDone,c:'var(--green)'},{i:'🏆',n:'Objectifs',v:S.objectives.length,c:'var(--gold)'},{i:'📝',n:'Notes',v:S.notes.length,c:'var(--purple)'},{i:'🎓',n:'Decks',v:S.decks.length,c:'var(--cyan)'}];
+  el.innerHTML=stats.map(s=>`<div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 12px;display:flex;align-items:center;gap:8px"><span style="font-size:18px">${s.i}</span><div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">${s.n}</div><div style="font-size:13px;font-weight:700;color:${s.c}">${s.v}</div></div></div>`).join('');
+  const sb=document.getElementById('charSkillsBars'); if(!sb) return;
+  if(!S.skills.length){sb.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:10px 0">Aucune compétence.</p>';return;}
+  sb.innerHTML=S.skills.map(s=>{const lv2=Math.floor((s.xp||0)/300)+1;const pct=((s.xp||0)%300)/300*100;return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:16px">${s.emoji||'⚙️'}</span><span style="font-size:11.5px;font-weight:600;flex:1">${sH(s.name)}</span><div style="width:120px;height:6px;background:var(--bg4);border-radius:5px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${s.color||'#5b9cf6'};border-radius:5px"></div></div><span style="font-size:10px;color:var(--text3);min-width:50px;text-align:right">Niv.${lv2}</span></div>`;}).join('');
+}
+
+// ================================================================
+// CHARTS
+// ================================================================
+function renderWeekChart(){ const el=document.getElementById('weekChart');if(!el)return;const days=['L','M','M','J','V','S','D'];const now=new Date();let data=[];let mx=0;for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=d.toISOString().split('T')[0];const xp=S.history[k]||0;if(xp>mx)mx=xp;data.push({xp,isToday:i===0,lbl:days[(d.getDay()+6)%7]});}const mxv=mx||100;el.innerHTML=data.map(d=>`<div class="wday"><div class="wday-t"><div class="wday-f" style="height:${Math.max(5,(d.xp/mxv)*100)}%;background:${d.isToday?'linear-gradient(180deg,var(--gold3),var(--gold2))':'linear-gradient(180deg,var(--xp3),var(--xp2))'}"></div></div><div class="wday-l ${d.isToday?'td':''}">${d.lbl}</div></div>`).join(''); }
+function renderHeatmap(){ const el=document.getElementById('heatmap');if(!el)return;const now=new Date();let html='';for(let i=27;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);const k=d.toISOString().split('T')[0];const xp=S.history[k]||0;let c='';if(xp>0)c='l1';if(xp>50)c='l2';if(xp>150)c='l3';if(xp>300)c='l4';html+=`<div class="hm-cell ${c}" title="${k}: ${xp} XP"></div>`;}el.innerHTML=html; }
+function renderWeekBars(){ const el=document.getElementById('weekBars');if(!el)return;let weeks=[];for(let w=7;w>=0;w--){let tot=0;const now=new Date();for(let d=6;d>=0;d--){const dt=new Date(now);dt.setDate(dt.getDate()-w*7-d);tot+=S.history[dt.toISOString().split('T')[0]]||0;}weeks.push({tot,w});}const mx=Math.max(...weeks.map(w=>w.tot))||100;el.innerHTML=weeks.map((w,i)=>`<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px"><span style="font-size:9.5px;color:var(--text3);min-width:22px">S-${w.w}</span><div style="flex:1;height:8px;background:var(--bg4);border-radius:4px;overflow:hidden"><div style="width:${(w.tot/mx)*100}%;height:100%;background:${i===7?'var(--gold)':'var(--xp2)'};border-radius:4px"></div></div><span style="font-size:9.5px;color:var(--text2);min-width:38px;text-align:right">${w.tot}</span></div>`).join(''); }
+function renderHabComp(){ const el=document.getElementById('habComp');if(!el)return;if(!S.habits.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px">Aucune habitude.</p>';return;}el.innerHTML=S.habits.map(h=>{const r=h.totalDays?Math.min(100,Math.round((h.totalDone||0)/(h.totalDays||1)*100)):0;return `<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px"><span style="font-size:13px">${h.emoji||'🎯'}</span><span style="font-size:10.5px;min-width:110px;font-weight:500">${sH(h.name)}</span><div style="flex:1;height:5px;background:var(--bg4);border-radius:4px;overflow:hidden"><div style="width:${r}%;height:100%;background:var(--green);border-radius:4px"></div></div><span style="font-size:9.5px;color:var(--text3);min-width:28px;text-align:right">${h.totalDone||0}x</span></div>`;}).join(''); }
+function renderSkillSt(){ const el=document.getElementById('skillSt');if(!el)return;if(!S.skills.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px">Aucune compétence.</p>';return;}el.innerHTML=S.skills.map(s=>{const lv=Math.floor((s.xp||0)/300)+1;const pct=((s.xp||0)%300)/300*100;return `<div style="display:flex;align-items:center;gap:7px;margin-bottom:7px"><span style="font-size:13px">${s.emoji||'⚙️'}</span><span style="font-size:10.5px;min-width:100px;font-weight:500">${sH(s.name)}</span><div style="flex:1;height:5px;background:var(--bg4);border-radius:4px;overflow:hidden"><div style="width:${pct}%;height:100%;background:${s.color||'#5b9cf6'};border-radius:4px"></div></div><span style="font-size:9.5px;color:var(--text3);min-width:38px;text-align:right">Niv.${lv}</span></div>`;}).join(''); }
+
+// ================================================================
+// PLANNING
+// ================================================================
+function setPlanView(v){ planView=v; ['Day','Week','Month'].forEach(n=>{const el=document.getElementById('pv'+n);if(el)el.classList.toggle('active',n.toLowerCase()===v);}); renderPlan(); }
+function planNav(d){ if(planView==='day')planDate=new Date(new Date(planDate).setDate(planDate.getDate()+d)); else if(planView==='week')planDate=new Date(new Date(planDate).setDate(planDate.getDate()+d*7)); else planDate=new Date(new Date(planDate).setMonth(planDate.getMonth()+d)); renderPlan(); }
+function planGoToday(){ planDate=new Date(); renderPlan(); }
+
+function renderPlan(){
+  const el=document.getElementById('planContent'); if(!el) return;
+  const ph=document.getElementById('planHdrDate');
+  const prio={high:'#f87171',mid:'#f5c842',low:'#34d399'};
+  if(planView==='day'){
+    const dk=planDate.toISOString().split('T')[0];
+    const tasks=S.tasks.filter(t=>t.date===dk).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+    if(ph) ph.textContent=planDate.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    el.innerHTML=`<div>${tasks.length?tasks.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}<div class="icon-btn d" onclick="deleteTask('${t.id}')">✕</div></div>`).join(''):'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0">Aucune tâche pour ce jour 🎉</p>'}</div><button class="add-btn" style="margin-top:9px" onclick="openAddTaskDate('${dk}')">+ Tâche pour ce jour</button>`;
+  } else if(planView==='week'){
+    const ws=new Date(planDate); ws.setDate(ws.getDate()-((ws.getDay()+6)%7));
+    const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+    if(ph) ph.textContent='Semaine du '+ws.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+    el.innerHTML=`<div class="week-grid">${days.map((day,i)=>{const d=new Date(ws);d.setDate(d.getDate()+i);const dk=d.toISOString().split('T')[0];const tasks=S.tasks.filter(t=>t.date===dk);const isT=dk===today();return `<div class="week-col" style="${isT?'border-color:var(--xp)':''}"><div class="week-col-hdr ${isT?'td':''}">${day} ${d.getDate()}</div>${tasks.map(t=>`<div class="week-task-chip" style="opacity:${t.done?.5:1}" onclick="toggleTask('${t.id}')">${sH(t.name)}</div>`).join('')}<div style="font-size:9px;color:var(--text3);cursor:pointer;margin-top:3px" onclick="openAddTaskDate('${dk}')">+ ajouter</div></div>`;}).join('')}</div>`;
+  } else {
+    const y=planDate.getFullYear(), m=planDate.getMonth();
+    const first=new Date(y,m,1); const last=new Date(y,m+1,0);
+    if(ph) ph.textContent=planDate.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+    const pad=(first.getDay()+6)%7; let cells=[];
+    for(let i=0;i<pad;i++) cells.push(null);
+    for(let d=1;d<=last.getDate();d++) cells.push(new Date(y,m,d));
+    const pm={high:'var(--red)',mid:'var(--gold)',low:'var(--green)'};
+    el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px">${['L','M','M','J','V','S','D'].map(d=>`<div style="text-align:center;font-size:9.5px;color:var(--text3);padding:3px">${d}</div>`).join('')}</div><div class="month-grid">${cells.map(d=>{if(!d)return `<div class="month-day" style="opacity:.15"></div>`;const dk=d.toISOString().split('T')[0];const tasks=S.tasks.filter(t=>t.date===dk);const isT=dk===today();return `<div class="month-day ${isT?'td-month':''}" onclick="openAddTaskDate('${dk}')"><div class="month-day-num">${d.getDate()}</div>${tasks.slice(0,4).map(t=>`<div class="mtask-dot" style="background:${t.done?'var(--text3)':pm[t.prio]||'var(--xp)'}"></div>`).join('')}</div>`;}).join('')}</div>`;
+  }
+}
+
+function renderDashTasks(){ const el=document.getElementById('dashTasks');if(!el)return;const tdk=today();const tasks=S.tasks.filter(t=>t.date===tdk).slice(0,5);const prio={high:'#f87171',mid:'#f5c842',low:'#34d399'};if(!tasks.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:9px 0">Aucune tâche aujourd\'hui.</p>';return;}el.innerHTML=tasks.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name" style="font-size:11.5px">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}</div>`).join(''); }
+
+function openAddTaskDate(dk){ const el=document.getElementById('tDate'); if(el) el.value=dk; openModal('addTaskModal'); }
+function toggleTask(id){ const t=S.tasks.find(t=>t.id===id); if(t){t.done=!t.done;if(t.done)addXP(10);save();updateUI();if(document.getElementById('page-planning').classList.contains('active'))renderPlan();} }
+function deleteTask(id){ S.tasks=S.tasks.filter(t=>t.id!==id); save(); updateUI(); if(document.getElementById('page-planning').classList.contains('active'))renderPlan(); }
+
+// ================================================================
+// NOTES — CORRIGÉ : save fiable avec validation
+// ================================================================
+function renderNoteFolderFilter(){
+  const el=document.getElementById('noteCatFilter'); if(!el) return;
+  el.innerHTML=`<button class="note-cat-btn ${activeNoteFolder==='all'?'active':''}" onclick="filterNotes('all')">📋 Toutes (${S.notes.length})</button>`
+    +S.folders.map(f=>{const cnt=S.notes.filter(n=>n.folderId===f.id).length;return `<button class="note-cat-btn ${activeNoteFolder===f.id?'active':''}" onclick="filterNotes('${f.id}')">${f.icon} ${f.name}${cnt?` (${cnt})`:''}</button>`;}).join('');
+}
+function renderNotesList(){
+  const el=document.getElementById('notesList'); if(!el) return;
+  const filtered = activeNoteFolder==='all' ? S.notes : S.notes.filter(n=>n.folderId===activeNoteFolder);
+  if(!filtered.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0">Aucune note dans ce dossier.</p>';return;}
+  el.innerHTML=[...filtered].reverse().map(n=>{
+    const f=S.folders.find(f=>f.id===n.folderId)||{icon:'📌',name:'Autre'};
+    return `<div class="note-item" onclick="viewNote('${n.id}')"><div class="note-item-title">${sH(n.title||'Sans titre')}</div><div class="note-item-preview">${sH((n.content||'').replace(/\n/g,' '))}</div><div class="note-item-meta"><span style="background:var(--bg4);color:var(--text2);padding:1px 6px;border-radius:10px;font-size:9.5px">${f.icon} ${f.name}</span><span>${n.date||''}</span></div></div>`;
+  }).join('');
+}
+function renderNotes(){ renderNoteFolderFilter(); renderNotesList(); }
+function filterNotes(cat){ activeNoteFolder=cat; renderNotesList(); }
+function renderFolderSelect(){
+  const el=document.getElementById('nFolder'); if(!el) return;
+  el.innerHTML=S.folders.map(f=>`<option value="${f.id}">${f.icon} ${f.name}</option>`).join('');
+}
+function renderFoldersList(){
+  const el=document.getElementById('foldersList'); if(!el) return;
+  el.innerHTML=S.folders.map(f=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:6px"><span style="font-size:16px">${f.icon}</span><span style="flex:1;font-size:12.5px;font-weight:500">${sH(f.name)}</span><div class="icon-btn" onclick="editFolderInline('${f.id}')">✎</div>${!DEFAULT_FOLDERS.find(d=>d.id===f.id)?`<div class="icon-btn d" onclick="deleteFolder('${f.id}')">✕</div>`:''}</div>`).join('');
+}
+function addFolder(){
+  const name=document.getElementById('newFolderName').value.trim();
+  const icon=document.getElementById('newFolderIcon').value||'📁';
+  if(!name) return;
+  S.folders.push({id:uid(),icon,name});
+  save(); renderFoldersList(); renderFolderSelect(); renderNotes();
+  document.getElementById('newFolderName').value='';
+  document.getElementById('newFolderIcon').value='';
+}
+function editFolderInline(id){
+  const f=S.folders.find(f=>f.id===id); if(!f) return;
+  const n=prompt('Nouveau nom du dossier :',f.name);
+  if(n&&n.trim()){ f.name=n.trim(); save(); renderFoldersList(); renderNotes(); }
+}
+function deleteFolder(id){
+  if(!confirm('Supprimer ce dossier ? Les notes seront déplacées dans "Autre".')) return;
+  S.notes.forEach(n=>{if(n.folderId===id) n.folderId='autre';});
+  S.folders=S.folders.filter(f=>f.id!==id); save(); renderFoldersList(); renderNotes();
+}
+function openNewNote(){
+  document.getElementById('eNoteId').value='';
+  document.getElementById('nTitle').value='';
+  document.getElementById('nContent').value='';
+  document.getElementById('noteModalT').textContent='📝 Nouvelle Note';
+  renderFolderSelect();
+  openModal('addNoteModal');
+}
+function viewNote(id){
+  const n=S.notes.find(n=>n.id===id); if(!n) return;
+  const f=S.folders.find(f=>f.id===n.folderId)||{icon:'📌',name:'Autre'};
+  const vc=document.getElementById('viewNoteContent');
+  if(vc) vc.innerHTML=`<div style="display:flex;align-items:center;gap:7px;margin-bottom:10px"><span style="font-size:18px">${f.icon}</span><span style="font-size:10.5px;color:var(--text3)">${f.name} · ${n.date||''}</span></div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;margin-bottom:10px">${sH(n.title||'Sans titre')}</h3><div style="font-size:12.5px;color:var(--text2);line-height:1.8;white-space:pre-wrap">${sH(n.content||'')}</div>`;
+  const db=document.getElementById('delNoteBtn');
+  if(db) db.onclick=()=>{if(confirm('Supprimer cette note ?')){S.notes=S.notes.filter(x=>x.id!==id);save();updateUI();closeModal('viewNoteModal');}};
+  const eb=document.getElementById('editNoteBtn');
+  if(eb) eb.onclick=()=>{ editNote(id); closeModal('viewNoteModal'); };
+  openModal('viewNoteModal');
+}
+function editNote(id){
+  const n=S.notes.find(n=>n.id===id); if(!n) return;
+  document.getElementById('eNoteId').value=id;
+  document.getElementById('nTitle').value=n.title||'';
+  document.getElementById('nContent').value=n.content||'';
+  document.getElementById('noteModalT').textContent='✎ Modifier la note';
+  renderFolderSelect();
+  setTimeout(()=>{ const sel=document.getElementById('nFolder'); if(sel) sel.value=n.folderId||'autre'; },10);
+  openModal('addNoteModal');
+}
+
+// ================================================================
+// FINANCE — CORRIGÉ : save fiable
+// ================================================================
+function renderFinance(){
+  let income=0, expense=0;
+  S.transactions.forEach(t=>{ if(t.type==='income') income+=t.amount; else expense+=t.amount; });
+  const bal=income-expense;
+  const el=document.getElementById('finBalance'); if(el) el.textContent=fmt(bal)+' €';
+  const ei=document.getElementById('finIn'); if(ei) ei.textContent='+'+fmt(income)+'€';
+  const eo=document.getElementById('finOut'); if(eo) eo.textContent='-'+fmt(expense)+'€';
+  const tl=document.getElementById('txList'); if(!tl) return;
+  if(!S.transactions.length){tl.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:18px 0">Aucune transaction.</p>';return;}
+  tl.innerHTML=[...S.transactions].reverse().slice(0,40).map(t=>`<div class="tx-item"><div class="tx-dot" style="background:${TX_CAT_COLORS[t.cat]||'#888'}"></div><div class="tx-info"><div class="tx-name">${sH(t.name)}</div><div class="tx-date">${t.date} · ${t.cat}</div></div><div class="tx-amt ${t.type==='income'?'plus':'minus'}">${t.type==='income'?'+':'-'}${fmt(t.amount)}€</div><div class="icon-btn d" onclick="deleteTx('${t.id}')">✕</div></div>`).join('');
+}
+function deleteTx(id){ if(!confirm('Supprimer cette transaction ?')) return; S.transactions=S.transactions.filter(t=>t.id!==id); save(); updateUI(); }
+function openNewTx(){
+  document.getElementById('eTxId').value='';
+  document.getElementById('txName').value='';
+  document.getElementById('txAmount').value='';
+  document.getElementById('txDate').value=today();
+  document.getElementById('txModalT').textContent='💰 Transaction';
+  openModal('addTxModal');
+}
+
+// ================================================================
+// LEARNING — FLASHCARD BUG CORRIGÉ + XP visible
+// ================================================================
+function renderDecks(){
+  const el=document.getElementById('learnDeckList'); if(!el) return;
+  if(!S.decks.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:40px 0">Aucun deck. Crée ton premier deck de flashcards !</p>';return;}
+  el.innerHTML=S.decks.map(dk=>{
+    const total=(dk.cards||[]).length;
+    const mastered=(dk.cards||[]).filter(c=>c.mastered).length;
+    const pct=total?Math.round(mastered/total*100):0;
+    const xpPerCard=dk.xpPerCard||8;
+    const sk=dk.skillLink?S.skills.find(s=>s.id===dk.skillLink):null;
+    return `<div class="deck-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+        <div style="display:flex;align-items:center;gap:9px">
+          <span style="font-size:22px">${dk.emoji||'🃏'}</span>
+          <div><div style="font-size:13.5px;font-weight:600">${sH(dk.name)}</div><div style="font-size:10px;color:var(--text3)">${total} carte${total!==1?'s':''} · ${mastered} maîtrisées${sk?` · ⚙ ${sH(sk.name)}`:''}</div></div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <div class="icon-btn" onclick="event.stopPropagation();openBulkImport('${dk.id}')">📋</div>
+          <div class="icon-btn" onclick="event.stopPropagation();openCardAdd('${dk.id}')">+</div>
+          <div class="icon-btn d" onclick="event.stopPropagation();deleteDeck('${dk.id}')">✕</div>
+        </div>
+      </div>
+      ${total>0?`<div style="height:4px;background:var(--bg4);border-radius:4px;overflow:hidden;margin-bottom:10px"><div style="width:${pct}%;height:100%;background:var(--green);border-radius:4px"></div></div>`:''}
+      <div class="xp-banner">
+        <span style="font-size:20px">⚡</span>
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--gold)">+${xpPerCard} XP par bonne réponse</div>
+          <div style="font-size:10px;color:var(--text3)">Session complète = jusqu'à +${xpPerCard*total} XP${sk?' · +'+Math.ceil(xpPerCard/2)+' XP/compétence':''}</div>
+        </div>
+      </div>
+      ${dk.desc?`<p style="font-size:11px;color:var(--text3);margin-bottom:10px">${sH(dk.desc)}</p>`:''}
+      <div class="deck-actions">
+        <button class="mode-btn fc" onclick="startStudy('${dk.id}','flashcard')">📚 Flashcards</button>
+        <button class="mode-btn qz" onclick="startStudy('${dk.id}','quiz')">✅ Quiz</button>
+        <button class="mode-btn in" onclick="startStudy('${dk.id}','interro')">✍️ Interro</button>
+        <button class="mode-btn" onclick="showDeckCards('${dk.id}')">👁 Voir cartes</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openCardAdd(deckId){ document.getElementById('eCardDeckId').value=deckId; document.getElementById('eCardIdx').value=''; document.getElementById('cardFront').value=''; document.getElementById('cardBack').value=''; document.getElementById('cardTag').value=''; document.getElementById('cardModalT').textContent='➕ Nouvelle Carte'; openModal('addCardModal'); }
+function openBulkImport(deckId){ document.getElementById('eCardDeckId').value=deckId; document.getElementById('bulkText').value=''; document.getElementById('importPreview').style.display='none'; importedCards=[]; openModal('bulkImportModal'); }
+
+function showDeckCards(deckId){
+  const dk=S.decks.find(d=>d.id===deckId); if(!dk) return;
+  studyDeckId=deckId;
+  const sv=document.getElementById('learnStudyView'); const dl=document.getElementById('learnDeckList');
+  if(sv) sv.style.display='block'; if(dl) dl.style.display='none';
+  sv.innerHTML=`<div class="study-hdr">
+    <button class="btn btn-sec btn-sm" onclick="closeDeck()">← Retour</button>
+    <span style="font-size:14px;font-weight:600">${dk.emoji||'🃏'} ${sH(dk.name)}</span>
+    <span style="font-size:10px;color:var(--text3)">${(dk.cards||[]).length} cartes</span>
+    <span style="font-size:10px;font-weight:700;color:var(--gold);margin-left:auto">⚡ +${dk.xpPerCard||8} XP/réponse</span>
+  </div>
+  <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="btn btn-primary btn-sm" onclick="startStudy('${dk.id}','flashcard')">📚 Flashcards</button>
+    <button class="btn btn-green btn-sm" onclick="startStudy('${dk.id}','quiz')">✅ Quiz</button>
+    <button class="btn btn-gold btn-sm" onclick="startStudy('${dk.id}','interro')">✍️ Interro</button>
+    <button class="btn btn-sec btn-sm" onclick="openCardAdd('${deckId}')">+ Carte</button>
+    <button class="btn btn-sec btn-sm" onclick="openBulkImport('${deckId}')">📋 Import</button>
+  </div>
+  <div id="studyContent">${(dk.cards||[]).length?
+    `<div class="card-title">${dk.cards.length} cartes</div>`
+    +dk.cards.map((c,i)=>`<div class="card-list-item">
+      <div style="flex:1;font-size:12px;font-weight:600">${sH(c.front)}</div>
+      <div style="flex:1;font-size:11.5px;color:var(--text3)">${sH(c.back)}</div>
+      ${c.tag?`<span style="font-size:9.5px;background:var(--bg4);color:var(--text3);padding:1px 6px;border-radius:10px">${sH(c.tag)}</span>`:''}
+      <div style="display:flex;gap:4px">
+        <div class="icon-btn ${c.mastered?'':'d'}" onclick="toggleMastered('${dk.id}',${i})">${c.mastered?'⭐':'○'}</div>
+        <div class="icon-btn" onclick="editCard('${dk.id}',${i})">✎</div>
+        <div class="icon-btn d" onclick="deleteCard('${dk.id}',${i})">✕</div>
+      </div>
+    </div>`).join('')
+    :'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0">Aucune carte. Ajoutes-en une !</p>'}
+  </div>`;
+}
+
+function toggleMastered(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(dk&&dk.cards[idx]){dk.cards[idx].mastered=!dk.cards[idx].mastered;save();showDeckCards(deckId);} }
+function editCard(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(!dk||!dk.cards[idx]) return; const c=dk.cards[idx]; document.getElementById('eCardDeckId').value=deckId; document.getElementById('eCardIdx').value=idx; document.getElementById('cardFront').value=c.front; document.getElementById('cardBack').value=c.back; document.getElementById('cardTag').value=c.tag||''; document.getElementById('cardModalT').textContent='✎ Modifier'; openModal('addCardModal'); }
+function deleteCard(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(dk&&dk.cards){dk.cards.splice(idx,1);save();showDeckCards(deckId);} }
+function deleteDeck(id){ if(!confirm('Supprimer ce deck et ses cartes ?')) return; S.decks=S.decks.filter(d=>d.id!==id); save(); closeDeck(); renderDecks(); }
+function closeDeck(){ const sv=document.getElementById('learnStudyView'); const dl=document.getElementById('learnDeckList'); if(sv) sv.style.display='none'; if(dl) dl.style.display='block'; studyDeckId=null; renderDecks(); }
+
+function parseImportText(text,mode){
+  const lines=text.split('\n').map(l=>l.trim()).filter(l=>l.length>0); let cards=[];
+  if(mode==='pairs'||mode==='vocab'){ lines.forEach(line=>{const sep=line.includes(';')?';':line.includes(':')&&line.indexOf(':')<line.length/2?':':null;if(sep){const parts=line.split(sep);if(parts.length>=2)cards.push({front:parts[0].trim(),back:parts.slice(1).join(sep).trim(),tag:'',mastered:false});}}); }
+  else{ const sents=text.match(/[^.!?]+[.!?]+/g)||[]; sents.forEach((s,i)=>{if(s.trim().length>10)cards.push({front:'Que dit la phrase '+(i+1)+' ?',back:s.trim(),tag:'Auto',mastered:false});}); lines.forEach(line=>{if(line.includes(':')){const parts=line.split(':');if(parts.length===2&&parts[0].trim().length<50)cards.push({front:parts[0].trim(),back:parts[1].trim(),tag:'Auto',mastered:false});}});}
+  return cards;
+}
+function previewImport(){ const text=document.getElementById('bulkText').value;const mode=document.getElementById('importMode').value; importedCards=parseImportText(text,mode); const el=document.getElementById('importPreview');const list=document.getElementById('importPreviewList'); if(!importedCards.length){toast('⚠️','Aucune carte détectée.');return;} list.innerHTML=importedCards.slice(0,8).map(c=>`<div style="display:flex;gap:8px;padding:6px 8px;background:var(--bg3);border-radius:5px;margin-bottom:4px;font-size:11px"><span style="font-weight:600;min-width:100px">${sH(c.front)}</span><span style="color:var(--text3)">${sH(c.back)}</span></div>`).join(''); el.style.display='block'; }
+function confirmImport(){ if(!importedCards.length){previewImport();return;} const deckId=document.getElementById('eCardDeckId').value; const dk=S.decks.find(d=>d.id===deckId); if(!dk) return; if(!dk.cards) dk.cards=[]; dk.cards.push(...importedCards); save(); closeModal('bulkImportModal'); toast('🃏',`${importedCards.length} cartes importées !`); importedCards=[]; showDeckCards(deckId); }
+
+// STUDY SESSIONS — FLASHCARD CORRIGÉE (opacity swap, pas de CSS 3D)
+function startStudy(deckId, mode){
+  studyDeckId=deckId; studyMode=mode; studyIdx=0; quizScore=0;
+  const dk=S.decks.find(d=>d.id===deckId);
+  if(!dk||!(dk.cards||[]).length){ toast('⚠️','Aucune carte dans ce deck !'); return; }
+  studyCards=[...dk.cards].sort(()=>Math.random()-.5); quizTotal=studyCards.length;
+  const sv=document.getElementById('learnStudyView'); const dl=document.getElementById('learnDeckList');
+  if(sv) sv.style.display='block'; if(dl) dl.style.display='none';
+  renderStudyCard();
+}
+
+function renderStudyCard(){
+  const dk=S.decks.find(d=>d.id===studyDeckId); if(!dk) return;
+  const el=document.getElementById('learnStudyView'); if(!el) return;
+  const pct=Math.round(studyIdx/studyCards.length*100);
+  const xpPerCard=dk.xpPerCard||8;
+
+  if(studyIdx>=studyCards.length){
+    // Session terminée
+    S.totalCardsStudied=(S.totalCardsStudied||0)+quizTotal;
+    const earnedXP=(studyMode==='flashcard'?Math.ceil(quizScore/2*xpPerCard):quizScore*xpPerCard)||xpPerCard;
+    const skillXP=dk.skillLink?Math.ceil(earnedXP/2):0;
+    save(); checkAchievements();
+    el.innerHTML=`<div class="study-hdr"><button class="btn btn-sec btn-sm" onclick="closeDeck()">← Retour</button><div class="progress-bar-sm"><div class="progress-fill" style="width:100%"></div></div></div>
+    <div style="text-align:center;padding:40px 20px">
+      <div style="font-size:52px;margin-bottom:14px">🎉</div>
+      <div style="font-size:20px;font-weight:700;color:var(--gold);margin-bottom:7px">${studyMode==='quiz'||studyMode==='interro'?`Score: ${quizScore}/${quizTotal} (${Math.round(quizScore/quizTotal*100)}%)`:'Session terminée !'}</div>
+      <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);border-radius:var(--rsm);padding:12px 22px;margin:14px auto;display:block;width:fit-content">
+        <span style="font-size:22px">⚡</span>
+        <div style="display:inline-block">
+          <div style="font-size:18px;font-weight:700;color:var(--gold)">+${earnedXP} XP gagnés !</div>
+          ${dk.skillLink&&S.skills.find(s=>s.id===dk.skillLink)?`<div style="font-size:11px;color:var(--text3)">+${skillXP} XP pour ${sH(S.skills.find(s=>s.id===dk.skillLink).name)}</div>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-primary" onclick="startStudy('${studyDeckId}','${studyMode}')">🔄 Recommencer</button>
+        <button class="btn btn-gold" onclick="startStudy('${studyDeckId}','${studyMode==='flashcard'?'quiz':'flashcard'}')">Changer de mode</button>
+        <button class="btn btn-sec" onclick="showDeckCards('${studyDeckId}')">← Deck</button>
+      </div>
+    </div>`;
+    addXP(earnedXP, dk.skillLink||null, skillXP);
+    return;
+  }
+
+  const card=studyCards[studyIdx];
+  const hdr=`<div class="study-hdr"><button class="btn btn-sec btn-sm" onclick="closeDeck()">← Retour</button><div class="progress-bar-sm"><div class="progress-fill" style="width:${pct}%"></div></div><span style="font-size:10.5px;color:var(--text3)">${studyIdx+1}/${studyCards.length}${studyMode==='quiz'||studyMode==='interro'?' · Score: '+quizScore:''}</span><span style="font-size:10px;color:var(--gold);font-weight:700;margin-left:auto">⚡ +${xpPerCard} XP si correct</span></div>`;
+
+  if(studyMode==='flashcard'){
+    // CORRIGÉ : utilise opacity swap, PAS de CSS 3D transform qui causait le bug de texte inversé
+    el.innerHTML=hdr+`
+    <p class="fc-hint">Clique sur la carte pour voir la réponse</p>
+    <div class="fc-card" id="fcCard" onclick="this.classList.toggle('flipped')">
+      <div class="fc-side front">
+        <div class="fc-lbl">QUESTION</div>
+        <div class="fc-main-txt">${sH(card.front)}</div>
+        ${card.tag?`<div class="fc-tag">${sH(card.tag)}</div>`:''}
+      </div>
+      <div class="fc-side back">
+        <div class="fc-lbl back-lbl">RÉPONSE</div>
+        <div class="fc-back-txt">${sH(card.back)}</div>
+      </div>
+    </div>
+    <div class="fc-btns">
+      <button class="btn btn-danger" onclick="nextCard(false)">✗ À revoir</button>
+      <button class="btn btn-green" onclick="nextCard(true)">✓ Je savais ! (+${xpPerCard} XP)</button>
+    </div>`;
+  } else if(studyMode==='quiz'){
+    const correct=card.back;
+    const wrongs=studyCards.filter((_,i)=>i!==studyIdx).sort(()=>Math.random()-.5).slice(0,3).map(c=>c.back);
+    const opts=[correct,...wrongs].sort(()=>Math.random()-.5);
+    el.innerHTML=hdr+`
+    <div style="text-align:center;font-size:17px;font-weight:700;margin-bottom:20px;padding:18px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r)">${sH(card.front)}${card.tag?`<div style="font-size:9.5px;color:var(--text3);font-weight:400;margin-top:4px">${sH(card.tag)}</div>`:''}</div>
+    <div id="quizOpts">${opts.map((o,i)=>`<button class="quiz-opt" data-val="${i}" data-correct="${correct===o?'1':'0'}" onclick="checkQuiz(this,'${correct===o?'1':'0'}','${sH(correct)}')">${sH(o)}</button>`).join('')}</div>`;
+  } else {
+    el.innerHTML=hdr+`
+    <div style="text-align:center;font-size:17px;font-weight:700;margin-bottom:18px;padding:18px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r)">${sH(card.front)}${card.tag?`<div style="font-size:9.5px;color:var(--text3);font-weight:400;margin-top:4px">${sH(card.tag)}</div>`:''}</div>
+    <div class="fg"><input class="fi" id="interroInput" placeholder="Ta réponse..." autocomplete="off" style="font-size:14px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" onclick="checkInterro('${sH(card.back).replace(/'/g,'&#39;')}')">Valider ✓</button>
+      <button class="btn btn-sec" onclick="revealInterro('${sH(card.back).replace(/'/g,'&#39;')}')">Voir la réponse</button>
+      <button class="btn btn-sec" onclick="nextCard(false)">Passer →</button>
+    </div>
+    <div id="interroFeedback" style="margin-top:11px"></div>`;
+    setTimeout(()=>document.getElementById('interroInput')?.focus(),80);
+  }
+}
+
+function nextCard(correct){ if(correct) quizScore++; studyIdx++; renderStudyCard(); }
+function checkQuiz(btn, isCorrect, correctText){
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if(isCorrect==='1'){ btn.classList.add('correct'); quizScore++; toast('✅','Correct !'); setTimeout(()=>nextCard(false),1000); }
+  else{ btn.classList.add('wrong'); document.querySelectorAll('.quiz-opt').forEach(o=>{if(o.dataset.correct==='1') o.classList.add('correct');}); toast('❌','Incorrect !'); setTimeout(()=>nextCard(false),1400); }
+}
+function checkInterro(correct){
+  const inp=document.getElementById('interroInput'); const fb=document.getElementById('interroFeedback'); if(!inp||!fb) return;
+  const ans=inp.value.trim().toLowerCase(); const cor=correct.toLowerCase();
+  const isOk=ans===cor||(cor.length>4&&ans.length>3&&cor.startsWith(ans.slice(0,Math.min(ans.length,5))));
+  if(isOk){ fb.innerHTML=`<div style="color:var(--green);font-weight:600;font-size:12.5px">✅ Correct ! Réponse : ${correct}</div>`; quizScore++; }
+  else{ fb.innerHTML=`<div style="color:var(--red);font-size:12.5px">❌ Bonne réponse : <strong>${correct}</strong></div>`; }
+  inp.disabled=true; setTimeout(()=>nextCard(isOk),1500);
+}
+function revealInterro(correct){ const fb=document.getElementById('interroFeedback'); const inp=document.getElementById('interroInput'); if(fb) fb.innerHTML=`<div style="color:var(--orange);font-size:12.5px">💡 Réponse : <strong>${correct}</strong></div>`; if(inp) inp.disabled=true; setTimeout(()=>nextCard(false),1800); }
+
+// ================================================================
+// ACHIEVEMENTS — Catégorisées
+// ================================================================
+function setAchTab(tab, el){ activeAchTab=tab; document.querySelectorAll('.ach-tab').forEach(t=>t.classList.remove('active')); el.classList.add('active'); renderAchs(); }
+function renderAchs(){
+  const el=document.getElementById('achGrid'); if(!el) return;
+  const objDone=(S.customAchievements||[]).filter(a=>a._cat==='objectives'||a._fromObj).map(a=>({...a,unlocked:true,cat:'objectives'}));
+  const custAchs=(S.customAchievements||[]).filter(a=>!a._fromObj&&a._cat!=='objectives').map(a=>({...a,unlocked:true,cat:'custom'}));
+  const sysAchs=SYS_ACHS.map(a=>({...a,unlocked:a.cond(S)}));
+  let all=[...objDone,...custAchs,...sysAchs];
+  if(activeAchTab==='objectives') all=objDone;
+  else if(activeAchTab==='system') all=sysAchs;
+  else if(activeAchTab==='custom') all=custAchs;
+  if(!all.length){el.innerHTML=`<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:36px 0;grid-column:1/-1">Aucun succès dans cette catégorie.</p>`;return;}
+  el.innerHTML=all.map(a=>{
+    const cls=a.cat==='objectives'?'obj-done':a.cat==='custom'?'custom-a':'';
+    const badge=a.cat==='objectives'?'<div class="ach-badge g">✅ Objectif</div>':a.cat==='custom'?'<div class="ach-badge cu">🎖️ Perso</div>':a.unlocked?'<div class="ach-badge u">✓</div>':'';
+    return `<div class="ach-card ${a.unlocked?(cls||'unlocked'):'locked'}">${badge}<div class="ach-ico">${a.icon}</div><div class="ach-name">${sH(a.name)}</div><div class="ach-desc">${sH(a.desc)}</div>${a.date?`<div style="font-size:8.5px;color:var(--text3);margin-top:5px">${a.date}</div>`:''}</div>`;
+  }).join('');
+}
+function checkAchievements(){
+  SYS_ACHS.forEach(a=>{if(!unlockedAchs.has(a.id)&&a.cond(S)){unlockedAchs.add(a.id);setTimeout(()=>toast(a.icon,'Succès : '+a.name+' !'),700);}});
+  renderAchs();
+}
+
+// ================================================================
+// SAVE FUNCTIONS — CORRIGÉES et robustes
+// ================================================================
+function saveHabit(){
+  const nameEl=document.getElementById('hName'); if(!nameEl||!nameEl.value.trim()){toast('⚠️','Le nom est requis.');return;}
+  const id=document.getElementById('eHabitId').value;
+  const data={name:nameEl.value.trim(),emoji:document.getElementById('hEmoji').value||'🎯',category:document.getElementById('hCat').value,xp:parseInt(document.getElementById('hXP').value)||25,skillLink:document.getElementById('hSkillLink').value||null,skillXP:parseInt(document.getElementById('hSkillXP').value)||10,desc:document.getElementById('hDesc').value.trim()};
+  if(id){const i=S.habits.findIndex(h=>h.id===id);if(i>-1)S.habits[i]={...S.habits[i],...data};}
+  else S.habits.push({id:uid(),totalDone:0,totalDays:0,...data});
+  closeModal('addHabitModal'); save(); updateUI(); toast('✨',id?'Habitude mise à jour !':'Habitude créée !');
+}
+
+function saveObjective(){
+  const nameEl=document.getElementById('oName'); if(!nameEl||!nameEl.value.trim()){toast('⚠️','Le nom est requis.');return;}
+  const id=document.getElementById('eObjId').value;
+  const stepInputs=document.querySelectorAll('#oStepsEdit .step-edit-inp');
+  const steps=Array.from(stepInputs).map(inp=>({text:inp.value.trim(),done:inp.dataset.done==='true'})).filter(s=>s.text);
+  const rt=document.getElementById('oRewardType').value;
+  const rrOpts=Array.from(document.querySelectorAll('.rr-text-inp')).map(i=>i.value.trim()).filter(Boolean);
+  const xpLim=parseInt(document.getElementById('oXPLimit').value)||0;
+  const data={name:nameEl.value.trim(),emoji:document.getElementById('oEmoji').value||'🏆',category:document.getElementById('oCat').value,color:document.getElementById('oColor').value,deadline:document.getElementById('oDeadline').value||null,skillLink:document.getElementById('oSkillLink').value||null,xpLimit:xpLim,rewardType:rt,rewardXP:parseInt(document.getElementById('oRewardXP').value)||200,rewardCustom:document.getElementById('oRewardCustom').value,rewardOptions:rrOpts,steps,total:steps.length?steps.length:(parseInt(document.getElementById('oTotal').value)||10),desc:document.getElementById('oDesc').value.trim()};
+  if(id){const i=S.objectives.findIndex(o=>o.id===id);if(i>-1)S.objectives[i]={...S.objectives[i],...data,_completed:false};}
+  else S.objectives.push({id:uid(),current:0,xpEarned:0,_completed:false,...data});
+  closeModal('addObjModal'); save(); updateUI(); toast('🏆',id?'Objectif mis à jour !':'Objectif créé !'); checkAchievements();
+}
+
+function saveSkill(){
+  const nameEl=document.getElementById('sName'); if(!nameEl||!nameEl.value.trim()){toast('⚠️','Le nom est requis.');return;}
+  const id=document.getElementById('eSkillId').value;
+  // Important : on ne met PAS xp dans data — l'XP est préservé lors d'une édition
+  const data={name:nameEl.value.trim(),emoji:document.getElementById('sEmoji').value||'⚙️',color:document.getElementById('sColor').value};
+  if(id){const i=S.skills.findIndex(s=>s.id===id);if(i>-1)S.skills[i]={...S.skills[i],...data};}// XP préservé !
+  else S.skills.push({id:uid(),xp:0,...data});
+  closeModal('addSkillModal'); save(); updateUI(); toast('⚙️',id?'Compétence mise à jour !':'Compétence créée !'); populateSkillSelects(); checkAchievements();
+}
+
+function saveTask(){
+  const nameEl=document.getElementById('tName'); if(!nameEl||!nameEl.value.trim()){toast('⚠️','Le nom est requis.');return;}
+  const id=document.getElementById('eTaskId').value;
+  const data={name:nameEl.value.trim(),date:document.getElementById('tDate').value||today(),time:document.getElementById('tTime').value,prio:document.getElementById('tPrio').value,cat:document.getElementById('tCat').value,done:false};
+  if(id){const i=S.tasks.findIndex(t=>t.id===id);if(i>-1)S.tasks[i]={...S.tasks[i],...data};}
+  else S.tasks.push({id:uid(),...data});
+  closeModal('addTaskModal'); save(); updateUI(); renderPlan(); toast('📅','Tâche ajoutée !');
+}
+
+function saveNote(){
+  const titleEl=document.getElementById('nTitle');
+  const folderEl=document.getElementById('nFolder');
+  const contentEl=document.getElementById('nContent');
+  const idEl=document.getElementById('eNoteId');
+  if(!titleEl||!folderEl||!contentEl||!idEl){toast('❌','Erreur interne.');return;}
+  const id=idEl.value;
+  let folderId=folderEl.value;
+  if(!folderId){ folderId=S.folders.length>0?S.folders[0].id:'autre'; }
+  const data={title:titleEl.value||'Sans titre',folderId,content:contentEl.value||'',date:today()};
+  if(id){const i=S.notes.findIndex(n=>n.id===id);if(i>-1)S.notes[i]={...S.notes[i],...data};else S.notes.push({id:uid(),...data});}
+  else S.notes.push({id:uid(),...data});
+  closeModal('addNoteModal'); save(); updateUI(); toast('📝',id?'Note mise à jour !':'Note créée !'); checkAchievements();
+}
+
+function saveTx(){
+  const nameEl=document.getElementById('txName');
+  const amtEl=document.getElementById('txAmount');
+  if(!nameEl||!amtEl){toast('❌','Erreur interne.');return;}
+  const name=nameEl.value.trim();
+  if(!name){toast('⚠️','La description est requise.');return;}
+  const amt=parseFloat(amtEl.value);
+  if(isNaN(amt)||amt<=0){toast('⚠️','Montant invalide (doit être > 0).');return;}
+  const id=document.getElementById('eTxId').value;
+  const data={
+    name,
+    amount:Math.round(amt*100)/100,
+    type:document.getElementById('txType').value,
+    date:document.getElementById('txDate').value||today(),
+    cat:document.getElementById('txCat').value
+  };
+  if(id){const i=S.transactions.findIndex(t=>t.id===id);if(i>-1)S.transactions[i]={...S.transactions[i],...data};}
+  else S.transactions.push({id:uid(),...data});
+  closeModal('addTxModal'); save(); updateUI(); toast('💰','Transaction enregistrée !');
+}
+
+function saveDeck(){
+  const nameEl=document.getElementById('dkName'); if(!nameEl||!nameEl.value.trim()){toast('⚠️','Le nom est requis.');return;}
+  const id=document.getElementById('eDeckId').value;
+  const xpEl=document.getElementById('dkXPPerCard');
+  const slEl=document.getElementById('dkSkillLink');
+  const data={name:nameEl.value.trim(),emoji:document.getElementById('dkEmoji').value||'🃏',desc:document.getElementById('dkDesc').value,xpPerCard:xpEl?parseInt(xpEl.value)||8:8,skillLink:slEl?slEl.value||null:null};
+  if(id){const i=S.decks.findIndex(d=>d.id===id);if(i>-1)S.decks[i]={...S.decks[i],...data};}
+  else S.decks.push({id:uid(),cards:[],...data});
+  closeModal('addDeckModal'); save(); renderDecks(); toast('🎓',id?'Deck mis à jour !':'Deck créé !'); checkAchievements();
+}
+
+function saveCard(){
+  const front=document.getElementById('cardFront').value.trim();
+  const back=document.getElementById('cardBack').value.trim();
+  if(!front||!back){toast('⚠️','Recto et verso requis.');return;}
+  const deckId=document.getElementById('eCardDeckId').value;
+  const dk=S.decks.find(d=>d.id===deckId); if(!dk) return;
+  if(!dk.cards) dk.cards=[];
+  const idx=document.getElementById('eCardIdx').value;
+  const card={id:uid(),front,back,tag:document.getElementById('cardTag').value,mastered:false};
+  if(idx!==''){dk.cards[parseInt(idx)]={...dk.cards[parseInt(idx)],...card};}
+  else dk.cards.push(card);
+  closeModal('addCardModal'); save();
+  if(studyDeckId===deckId) showDeckCards(deckId); else renderDecks();
+  toast('🃏','Carte sauvegardée !');
+}
+
+function saveCustomAch(){
+  const nameEl=document.getElementById('achName'); if(!nameEl||!nameEl.value.trim()){toast('⚠️','Le nom est requis.');return;}
+  S.customAchievements.push({id:uid(),icon:document.getElementById('achEmoji').value||'🏆',name:nameEl.value.trim(),desc:document.getElementById('achDesc').value,date:document.getElementById('achDate').value||today()});
+  closeModal('addCustomAchModal'); save(); renderAchs(); toast('🎖️','Succès gravé !');
+}
+
+function saveName(){ const n=document.getElementById('settName').value.trim(); if(!n)return; S.playerName=n; save(); updateUI(); toast('✅','Nom mis à jour !'); }
+function saveXPSett(){ const v=parseInt(document.getElementById('settXP').value); if(!v)return; S.settings.defaultXP=v; save(); toast('✅','Sauvegardé !'); }
+
+// ================================================================
+// EDIT FUNCTIONS
+// ================================================================
+function editHabit(id){
+  const h=S.habits.find(h=>h.id===id); if(!h) return;
+  document.getElementById('eHabitId').value=id; document.getElementById('hName').value=h.name;
+  document.getElementById('hEmoji').value=h.emoji||'🎯'; document.getElementById('hCat').value=h.category;
+  document.getElementById('hXP').value=h.xp; document.getElementById('hSkillXP').value=h.skillXP||10;
+  document.getElementById('hDesc').value=h.desc||''; document.getElementById('hSkillLink').value=h.skillLink||'';
+  document.getElementById('habitModalT').textContent='✎ Modifier l\'habitude';
+  setEmojiSel('hEGrid',h.emoji); openModal('addHabitModal');
+}
+function editObjective(id){
+  const o=S.objectives.find(o=>o.id===id); if(!o) return;
+  document.getElementById('eObjId').value=id; document.getElementById('oName').value=o.name;
+  document.getElementById('oEmoji').value=o.emoji||'🏆'; document.getElementById('oCat').value=o.category;
+  document.getElementById('oColor').value=o.color||'#34d399'; document.getElementById('oDeadline').value=o.deadline||'';
+  document.getElementById('oDesc').value=o.desc||''; document.getElementById('oSkillLink').value=o.skillLink||'';
+  document.getElementById('oRewardType').value=o.rewardType||'none';
+  document.getElementById('oRewardXP').value=o.rewardXP||200; document.getElementById('oRewardCustom').value=o.rewardCustom||'';
+  document.getElementById('oXPLimit').value=o.xpLimit||200; document.getElementById('oTotal').value=o.total||10;
+  document.getElementById('objModalT').textContent='✎ Modifier l\'objectif';
+  toggleRewardUI(o.rewardType||'none');
+  const sc=document.getElementById('oStepsEdit'); sc.innerHTML='';
+  (o.steps||[]).forEach(s=>{const inp=document.createElement('input');inp.className='fi step-edit-inp';inp.style.marginBottom='6px';inp.value=s.text;inp.dataset.done=s.done?'true':'false';sc.appendChild(inp);});
+  const rrc=document.getElementById('rrOpts'); rrc.innerHTML='';
+  (o.rewardOptions||[]).forEach(r=>addRROpt(r));
+  setEmojiSel('oEGrid',o.emoji); populateSkillSelects(); openModal('addObjModal');
+}
+function editSkill(id){
+  const s=S.skills.find(s=>s.id===id); if(!s) return;
+  document.getElementById('eSkillId').value=id; document.getElementById('sName').value=s.name;
+  document.getElementById('sEmoji').value=s.emoji||'⚙️'; document.getElementById('sColor').value=s.color||'#5b9cf6';
+  document.getElementById('skillModalT').textContent='✎ Modifier (XP conservé)';
+  setEmojiSel('sEGrid',s.emoji); openModal('addSkillModal');
+}
+function deleteHabit(id){ if(!confirm('Supprimer cette habitude ?')) return; S.habits=S.habits.filter(h=>h.id!==id); delete S.completedToday[id]; save(); updateUI(); }
+function deleteObjective(id){ if(!confirm('Supprimer cet objectif ?')) return; S.objectives=S.objectives.filter(o=>o.id!==id); save(); updateUI(); }
+function deleteSkill(id){ if(!confirm('Supprimer cette compétence ?')) return; S.skills=S.skills.filter(s=>s.id!==id); save(); updateUI(); }
+
+function addObjStepInput(){
+  const c=document.getElementById('oStepsEdit'); if(!c) return;
+  const inp=document.createElement('input'); inp.className='fi step-edit-inp'; inp.style.marginBottom='6px';
+  inp.placeholder='Description de cette étape...'; c.appendChild(inp); inp.focus();
+}
+function toggleRewardUI(v){
+  document.getElementById('oRewardXPArea').style.display=v==='xp'?'block':'none';
+  document.getElementById('oRewardCustomArea').style.display=v==='custom'?'block':'none';
+  document.getElementById('oRewardRandomArea').style.display=v==='random'?'block':'none';
+}
+function addRROpt(val){
+  const c=document.getElementById('rrOpts'); if(!c) return;
+  const d=document.createElement('div'); d.style.cssText='display:flex;gap:7px;align-items:center;margin-bottom:6px';
+  d.innerHTML=`<span>🎁</span><input class="fi rr-text-inp" style="flex:1;font-size:12px" placeholder="Récompense..." value="${val||''}"><button class="btn btn-danger btn-xs" onclick="this.parentElement.remove()" style="padding:3px 8px">✕</button>`;
+  c.appendChild(d);
+}
+document.addEventListener('change',e=>{ if(e.target.id==='oRewardType') toggleRewardUI(e.target.value); });
+
+function populateSkillSelects(){
+  ['hSkillLink','oSkillLink','dkSkillLink'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    const cur=el.value;
+    el.innerHTML='<option value="">— Aucune —</option>'+S.skills.map(s=>`<option value="${s.id}">${s.emoji||''} ${sH(s.name)}</option>`).join('');
+    el.value=cur;
+  });
+}
+
+// ================================================================
+// MODAL SYSTEM
+// ================================================================
+function openModal(id){
+  const m=document.getElementById(id); if(!m) return;
+  if(id==='addHabitModal'){ document.getElementById('eHabitId').value=''; document.getElementById('hName').value=''; document.getElementById('hEmoji').value='🎯'; document.getElementById('hXP').value=S.settings.defaultXP||25; document.getElementById('hDesc').value=''; document.getElementById('habitModalT').textContent='✨ Nouvelle Habitude'; setEmojiSel('hEGrid','🎯'); populateSkillSelects(); document.getElementById('hSkillLink').value=''; }
+  if(id==='addObjModal'){ document.getElementById('eObjId').value=''; document.getElementById('oName').value=''; document.getElementById('oEmoji').value='🏆'; document.getElementById('oDeadline').value=''; document.getElementById('oDesc').value=''; document.getElementById('oStepsEdit').innerHTML=''; document.getElementById('rrOpts').innerHTML=''; document.getElementById('oRewardType').value='none'; toggleRewardUI('none'); document.getElementById('oXPLimit').value='200'; document.getElementById('oTotal').value='10'; document.getElementById('objModalT').textContent='🏆 Nouvel Objectif'; setEmojiSel('oEGrid','🏆'); populateSkillSelects(); }
+  if(id==='addSkillModal'){ document.getElementById('eSkillId').value=''; document.getElementById('sName').value=''; document.getElementById('sEmoji').value='⚙️'; document.getElementById('skillModalT').textContent='⚙️ Nouvelle Compétence'; setEmojiSel('sEGrid','⚙️'); }
+  if(id==='addTaskModal'){ document.getElementById('eTaskId').value=''; document.getElementById('tName').value=''; document.getElementById('tDate').value=today(); document.getElementById('tTime').value=''; document.getElementById('taskModalT').textContent='📅 Nouvelle Tâche'; }
+  if(id==='addNoteModal'){
+    // NE PAS reset si on édite — géré par openNewNote() et editNote()
+    renderFolderSelect();
+    const fs=document.getElementById('nFolder');
+    if(fs&&fs.options.length>0&&!fs.value) fs.value=fs.options[0].value;
+  }
+  if(id==='addTxModal'){ document.getElementById('eTxId').value=''; document.getElementById('txName').value=''; document.getElementById('txAmount').value=''; document.getElementById('txDate').value=today(); document.getElementById('txModalT').textContent='💰 Transaction'; }
+  if(id==='addDeckModal'){ document.getElementById('eDeckId').value=''; document.getElementById('dkName').value=''; document.getElementById('dkEmoji').value='🃏'; document.getElementById('dkDesc').value=''; setEmojiSel('dkEGrid','🃏'); const xpE=document.getElementById('dkXPPerCard'); if(xpE) xpE.value='8'; populateSkillSelects(); const slE=document.getElementById('dkSkillLink'); if(slE) slE.value=''; document.getElementById('deckModalT').textContent='🎓 Nouveau Deck'; }
+  if(id==='addCustomAchModal'){ document.getElementById('achName').value=''; document.getElementById('achEmoji').value='🏆'; document.getElementById('achDesc').value=''; document.getElementById('achDate').value=today(); setEmojiSel('achEGrid','🏆'); }
+  if(id==='avatarModal') buildAvatarUI();
+  if(id==='manageFoldersModal') renderFoldersList();
+  m.classList.add('open');
+}
+function closeModal(id){ document.getElementById(id)?.classList.remove('open'); }
+document.addEventListener('click',e=>{ if(e.target.classList.contains('overlay')) e.target.classList.remove('open'); });
+
+function initEmojiGrid(gid,iid){ const el=document.getElementById(gid); if(!el) return; el.innerHTML=EMOJIS.map(em=>`<div class="ep-item" onclick="selEmoji('${gid}','${iid}','${em}')">${em}</div>`).join(''); }
+function selEmoji(gid,iid,em){ document.getElementById(iid).value=em; setEmojiSel(gid,em); }
+function setEmojiSel(gid,em){ const g=document.getElementById(gid); if(!g) return; g.querySelectorAll('.ep-item').forEach(e=>e.classList.toggle('sel',e.textContent===em)); }
+
+function toast(icon,msg){
+  const c=document.getElementById('toastWrap'); const el=document.createElement('div');
+  el.className='toast'; el.innerHTML=`<span style="font-size:17px">${icon}</span><span>${msg}</span>`;
+  c.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateX(26px)'; setTimeout(()=>el.remove(),400); },3000);
+}
+function showLevelUp(lv){
+  const o=document.createElement('div'); o.className='lu-overlay';
+  o.innerHTML=`<div class="lu-card"><div class="lu-ring">${lv.l}</div><div class="lu-title">NIVEAU ${lv.l} !</div><div class="lu-sub">Tu es maintenant : ${sH(lv.t)}</div><div style="margin-top:14px;font-size:11px;color:var(--text3)">Clique pour continuer</div></div>`;
+  o.onclick=()=>o.remove(); document.body.appendChild(o);
+}
+function showReward(icon,title,desc){
+  document.getElementById('rewardContent').innerHTML=`<div class="reward-ico">${icon}</div><div class="reward-title">${sH(title)}</div><div class="reward-desc">${sH(desc)}</div>`;
+  openModal('rewardModal');
+}
+
+function sp(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id)?.classList.add('active');
+  const labels={dashboard:'tableau',habitudes:'habitude',objectifs:'objectif',planning:'planning',competences:'comp',notes:'note',finance:'finance',apprentissage:'apprent',statistiques:'stat',succes:'succ',personnage:'perso',parametres:'param'};
+  const kw=labels[id]||id.slice(0,5);
+  document.querySelectorAll('.ni').forEach(n=>{ if(n.textContent.toLowerCase().includes(kw)) n.classList.add('active'); });
+  if(id==='planning') renderPlan();
+  if(id==='apprentissage'){ const sv=document.getElementById('learnStudyView'); if(sv) sv.style.display='none'; const dl=document.getElementById('learnDeckList'); if(dl) dl.style.display='block'; renderDecks(); }
+  if(id==='parametres'){ const sn=document.getElementById('settName'); if(sn) sn.value=S.playerName; }
+  updateUI();
+}
+
+function editName(){
+  const el=document.getElementById('sbName'); const cur=S.playerName;
+  el.innerHTML=`<input class="name-inline" id="nameInp" value="${cur}" maxlength="20">`;
+  const inp=document.getElementById('nameInp'); inp.focus(); inp.select();
+  const done=()=>{ S.playerName=inp.value.trim()||cur; save(); updateUI(); };
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter') done(); if(e.key==='Escape') updateUI(); });
+  inp.addEventListener('blur',done,{once:true});
+}
+
+function exportData(){ const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='gamechanger_'+today()+'.json'; a.click(); toast('📤','Données exportées !'); }
+function importData(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=ev=>{try{const d=JSON.parse(ev.target.result);S={...S,...d};save();updateUI();toast('📥','Import réussi !');}catch{toast('❌','Fichier invalide !');}};r.readAsText(f); }
+function resetAll(){ if(!confirm('⚠️ Réinitialiser TOUTES les données ?')) return; if(!confirm('Irréversible. Confirmer ?')) return; ['gc_v2','gc_v3','gc_v4'].forEach(k=>localStorage.removeItem(k)); location.reload(); }
+
+// ================================================================
+// INIT
+// ================================================================
+function init(){
+  load(); checkDailyReset();
+  const grids={hEGrid:'hEmoji',oEGrid:'oEmoji',sEGrid:'sEmoji',dkEGrid:'dkEmoji',achEGrid:'achEmoji'};
+  Object.entries(grids).forEach(([g,i])=>initEmojiGrid(g,i));
+  populateSkillSelects(); renderFolderSelect();
+
+  // Données par défaut si nouveau joueur
+  const isNew = !localStorage.getItem(STORAGE_KEY) && !localStorage.getItem('gc_v2');
+  if(isNew || (!S.habits.length && !S.decks.length)){
+    if(!S.habits.length) S.habits=[
+      {id:uid(),name:'Méditation',emoji:'🧘',category:'mental',xp:30,skillLink:null,skillXP:10,desc:'10 min de pleine conscience',totalDone:0,totalDays:0},
+      {id:uid(),name:'Sport',emoji:'💪',category:'sante',xp:40,skillLink:null,skillXP:15,desc:'30 min d\'exercice',totalDone:0,totalDays:0},
+      {id:uid(),name:'Lecture',emoji:'📚',category:'mental',xp:25,skillLink:null,skillXP:10,desc:'20 pages minimum',totalDone:0,totalDays:0},
+    ];
+    if(!S.objectives.length) S.objectives=[{id:uid(),name:'Lire 12 livres cette année',emoji:'📖',category:'mental',color:'#a78bfa',deadline:'2025-12-31',xpLimit:300,rewardType:'custom',rewardCustom:'Soirée spéciale au restaurant !',steps:[{text:'Choisir les 12 livres',done:false},{text:'Lire les 3 premiers',done:false},{text:'Livres 4 à 6',done:false},{text:'Livres 7 à 9',done:false},{text:'Finir les 12 livres',done:false}],current:0,xpEarned:0,total:5,desc:'Un livre par mois',skillLink:null,_completed:false}];
+    if(!S.skills.length) S.skills=[{id:uid(),name:'Fitness',emoji:'🏋️',color:'#34d399',xp:0},{id:uid(),name:'Productivité',emoji:'⚡',color:'#5b9cf6',xp:0}];
+    if(!S.decks.length) S.decks=[{id:uid(),name:'Vocabulaire de vie',emoji:'💡',desc:'Concepts essentiels',xpPerCard:8,skillLink:null,cards:[
+      {id:uid(),front:'Résilience',back:'La capacité à surmonter les épreuves et rebondir après les difficultés',tag:'Psychologie',mastered:false},
+      {id:uid(),front:'Discipline',back:'Agir selon ses valeurs même sans motivation',tag:'Mindset',mastered:false},
+      {id:uid(),front:'Stoïcisme',back:'Distinguer ce qui dépend de nous et ce qui n\'en dépend pas',tag:'Philosophie',mastered:false},
+      {id:uid(),front:'Ikigai',back:'Raison d\'être : l\'intersection de passion, talent, utilité et rémunération',tag:'Philosophie',mastered:false},
+    ]}];
+    save();
+  }
+
+  updateUI();
+  // Force verse/quote refresh après init pour être sûr
+  setTimeout(renderVerseAndQuote, 100);
+}
+
+init();
+</script>
+</body>
+</html>
