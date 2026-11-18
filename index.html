@@ -525,6 +525,9 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
 .story .st-e{font-size:26px;}.story summary b{display:block;font-size:14px;}.story summary small{display:block;font-size:11.5px;color:var(--text2);line-height:1.5;margin-top:2px;}
 .story p{font-size:12.5px;line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);color:var(--text2);}.story p b{color:var(--gold);}
 @media(prefers-reduced-motion:reduce){.mood-card{animation:none;}}
+
+/* ===== v17 ===== */
+.wl{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:10px;letter-spacing:.7px;fill:#fff;stroke:rgba(10,12,20,.6);stroke-width:2.8px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1636,7 +1639,7 @@ function renderPlan(){
 function renderDashTasks(){ const el=document.getElementById('dashTasks');if(!el)return;const tdk=today();const tasks=S.tasks.filter(t=>t.date===tdk).slice(0,5);const prio={high:'#f87171',mid:'#f5c842',low:'#34d399'};if(!tasks.length){el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:9px 0">Aucune tâche aujourd\'hui.</p>';return;}el.innerHTML=tasks.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name" style="font-size:11.5px">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}</div>`).join(''); }
 
 function openAddTaskDate(dk){ const el=document.getElementById('tDate'); if(el) el.value=dk; openModal('addTaskModal'); }
-function toggleTask(id){ const t=S.tasks.find(t=>t.id===id); if(t){t.done=!t.done;if(t.done)addXP(10);save();updateUI();if(document.getElementById('page-planning').classList.contains('active'))renderPlan();} }
+function toggleTask(id){ const t=S.tasks.find(t=>t.id===id); if(t){t.done=!t.done;if(t.done&&!t.xpGiven){addXP(10);t.xpGiven=true;}save();updateUI();if(document.getElementById('page-planning').classList.contains('active'))renderPlan();} }
 function deleteTask(id){ S.tasks=S.tasks.filter(t=>t.id!==id); save(); updateUI(); if(document.getElementById('page-planning').classList.contains('active'))renderPlan(); }
 
 // ================================================================
@@ -3036,14 +3039,14 @@ function wheelSVG(){
   return`<svg viewBox="0 0 320 320" style="width:100%;max-width:340px;display:block;margin:auto">`+MOODS.map((m,i)=>{
     const a0=(-90+i*45-22.5)*Math.PI/180,a1=(-90+i*45+22.5)*Math.PI/180,am=(-90+i*45)*Math.PI/180;
     const[x0,y0]=P(a0,R),[x1,y1]=P(a1,R),[x2,y2]=P(a1,r),[x3,y3]=P(a0,r),[ex,ey]=P(am,100),[lx,ly]=P(am,127),sel=moodSel===m.k;
-    return`<g class="wedge${sel?' sel':''}" onclick="moodPick('${m.k}')"><path d="M${f(x0)} ${f(y0)} A${R} ${R} 0 0 1 ${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} A${r} ${r} 0 0 0 ${f(x3)} ${f(y3)}Z" fill="${m.c}" fill-opacity="${sel?1:.8}" stroke="#080a12" stroke-width="3"/><text x="${f(ex)}" y="${f(ey)}" font-size="27" text-anchor="middle" dominant-baseline="central">${m.e}</text><text x="${f(lx)}" y="${f(ly)}" font-size="9.5" font-weight="700" fill="#0a0c14" text-anchor="middle" dominant-baseline="central">${m.n}</text></g>`}).join('')+
+    return`<g class="wedge${sel?' sel':''}" onclick="moodPick('${m.k}')"><path d="M${f(x0)} ${f(y0)} A${R} ${R} 0 0 1 ${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} A${r} ${r} 0 0 0 ${f(x3)} ${f(y3)}Z" fill="${m.c}" fill-opacity="${sel?1:.8}" stroke="#080a12" stroke-width="3"/><text x="${f(ex)}" y="${f(ey-9)}" font-size="27" text-anchor="middle" dominant-baseline="central">${m.e}</text><text class="wl" x="${f(ex)}" y="${f(ey+17)}" text-anchor="middle" dominant-baseline="central">${m.n.toUpperCase()}</text></g>`}).join('')+
    `<circle cx="${cx}" cy="${cy}" r="${r-4}" fill="#12162a" stroke="#f5c842" stroke-width="2"/><text x="${cx}" y="${cy}" font-size="30" text-anchor="middle" dominant-baseline="central">${cur?cur.e:'💬'}</text></svg>`;
 }
 function renderMotivation(){
   const w=_g('moodWheel'); if(!w)return;
   w.innerHTML=wheelSVG();
   const el=_g('moodMsg'),m=MOODS.find(x=>x.k===moodSel);
-  el.innerHTML=m?`<div class="card mood-card" style="--mc:${m.c}"><div class="mood-top"><span>${m.e}</span><b>${m.n}</b></div><p class="mood-txt">${sH(moodMsg)}</p><div class="mood-btns"><button class="btn btn-sec" onclick="moodAgain()">🔄 Un autre message</button>${m.cta?`<button class="btn btn-primary" onclick="sp('${m.cta[1]}')">${m.cta[0]}</button>`:''}</div>${m.care?'<p class="mood-care">Si cette sensation dure ou devient trop lourde, parle-en à une personne de confiance ou à un professionnel de santé. En cas d’urgence, appelle le 112.</p>':''}</div>`:'';
+  el.innerHTML=m?`<div class="card mood-card" style="--mc:${m.c}"><div class="mood-top"><span>${m.e}</span><b>${m.n}</b></div><p class="mood-txt">${sH(moodMsg)}</p><div class="mood-btns"><button class="btn btn-sec" onclick="moodAgain()">🔄 Un autre message</button>${m.cta?`<button class="btn btn-primary" onclick="sp('${m.cta[1]}')">${m.cta[0]}</button>`:''}</div>${m.care?'<p class="mood-care">Si cette sensation dure ou devient trop lourde, parle-en à une personne de confiance ou à un professionnel de santé.</p>':''}</div>`:'';
   const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
   _g('moodStrip').innerHTML='<div class="ms">'+days.map(d=>{const dk=dkey(d),e=(S.moods||[]).filter(x=>x.d===dk).pop(),mm=e&&MOODS.find(x=>x.k===e.k);return`<div class="ms-d"><small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${mm?mm.e:'·'}</b></div>`}).join('')+'</div>';
   const st=_g('moodStories'); if(st&&!st.dataset.done){st.dataset.done=1;
