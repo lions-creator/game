@@ -528,6 +528,40 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
 
 /* ===== v17 ===== */
 .wl{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:10px;letter-spacing:.7px;fill:#fff;stroke:rgba(10,12,20,.6);stroke-width:2.8px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+
+/* ===== v18 village ===== */
+#vmap{width:100%;display:block;border-radius:20px;border:1px solid var(--border);box-shadow:0 8px 26px -10px rgba(0,60,100,.5);touch-action:manipulation}
+.vb{cursor:pointer}.vb:active{opacity:.85}.vpop{animation:vpop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes vpop{from{transform:scale(.2);opacity:0}}
+#vmap .wv{animation:vwv 7s ease-in-out infinite alternate}@keyframes vwv{to{transform:translateX(14px)}}
+#vmap .sh{animation:vbob 3.5s ease-in-out infinite alternate}@keyframes vbob{to{transform:translateY(-3px) rotate(1.5deg)}}
+#vmap .sm{animation:vsm 3s ease-in-out infinite}@keyframes vsm{50%{transform:translateY(-5px);opacity:.2}}
+.v-sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:1200}.v-sheet[hidden]{display:none}
+.v-in{background:var(--bg2);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px));border:1px solid var(--border2);animation:vup .3s ease}@keyframes vup{from{transform:translateY(40px);opacity:0}}
+.v-hd{display:flex;gap:14px;align-items:center}.v-hd svg{width:76px;height:76px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.4);flex-shrink:0}.v-hd b{font:700 18px 'Cinzel',serif;color:var(--gold)}
+.v-say{background:var(--bg3);border-radius:14px 14px 14px 4px;padding:12px 14px;margin:14px 0;font-size:14.5px;line-height:1.55}
+.v-lv{margin-top:4px}.v-bk{height:7px;border-radius:5px;background:var(--bg3);overflow:hidden;margin:6px 0 8px}.v-bk i{display:block;height:100%;background:var(--gold)}
+.v-sk{display:flex;justify-content:space-between;font-size:13px;margin-top:9px}.v-sec{font-size:12.5px;color:var(--text2);background:var(--bg3);border-radius:10px;padding:9px 11px;margin:12px 0}
+.v-go{width:100%;margin-top:8px}.v-x{width:100%;background:none;border:0;color:var(--text2);padding:12px;font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#vmap *,.vpop{animation:none!important}}
+
+/* ===== v19 intrigue ===== */
+.v-cls{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.v-cl{font-size:11px;font-weight:700;letter-spacing:.4px;padding:4px 10px;border-radius:14px;background:var(--bg3);color:var(--text3);border:1px dashed var(--border2)}
+.v-cl.on{background:rgba(245,200,66,.14);color:var(--gold);border:1px solid rgba(245,200,66,.45)}
+.v-nx{margin-top:10px}.v-r{display:flex;justify-content:space-between;font-size:12px;color:var(--text2)}.v-r b{color:var(--text)}
+.v-go:disabled{opacity:.45;cursor:default}
+.v-log{border-color:rgba(245,200,66,.35)}
+
+/* ===== v20 ===== */
+.fc-card{height:270px !important}.fc-side{overflow:auto;word-break:break-word}
+.fc-main-txt{font-size:clamp(24px,7vw,34px) !important}.fc-back-txt{font-size:clamp(22px,6.5vw,32px) !important;font-weight:700;color:var(--text) !important}
+.cemo{font-size:1.25em}.quiz-opt{font-size:14.5px !important;padding:13px 14px !important}
+.df-pick{background:var(--bg3);border:1px solid var(--border);border-radius:10px;font-size:20px;padding:5px 9px;cursor:pointer}
+#focusOv{position:fixed;inset:0;z-index:3500;background:radial-gradient(circle at 50% 25%,#1b2038,#0a0c14 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:var(--text);overflow:auto}
+.fc-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;background:none;border:0;color:var(--text2);font-size:24px;cursor:pointer}
+.fc-top{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}.fc-task{font:700 24px 'Cinzel',serif;color:var(--gold);max-width:420px;overflow-wrap:anywhere}
+.fc-ring{position:relative;width:230px;height:230px}.fc-ring svg{width:100%;height:100%}#fcTime{position:absolute;inset:0;display:grid;place-items:center;font:700 46px 'Plus Jakarta Sans',sans-serif}
+.fc-dur{display:flex;gap:8px}.fc-dur button{background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:18px;padding:7px 14px;font-weight:600;cursor:pointer}.fc-dur button.on{border-color:var(--gold);color:var(--gold)}
+.fc-big{min-width:200px;padding:14px 22px;font-size:16px}.fc-row{display:flex;gap:10px}.fc-msg{font-size:16px;color:var(--text2)}.fc-next{font-size:12px;color:var(--text3)}
 </style>
 </head>
 <body>
@@ -556,6 +590,7 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
   <nav class="nav">
     <div class="nav-sect">Principal</div>
     <div class="ni active" onclick="sp('dashboard')"><span class="ni-ico">🛡️</span>Profil</div>
+    <div class="ni" onclick="sp('village')"><span class="ni-ico">🏝️</span>Village</div>
     <div class="ni" onclick="sp('habitudes')"><span class="ni-ico">🎯</span>Habitudes<span class="ni-badge" id="habitBadge">0</span></div>
     <div class="ni" onclick="sp('planning')"><span class="ni-ico">📅</span>Planning</div>
     <div class="ni" onclick="sp('motivation')"><span class="ni-ico">💫</span>Motivation</div>
@@ -630,7 +665,7 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
 <div class="page" id="page-planning">
   <div class="ph">
     <div class="ph-left"><h2>Planning</h2><p id="planHdrDate">Aujourd'hui</p></div>
-    <button class="btn btn-primary" onclick="openModal('addTaskModal')">+ Tâche</button>
+    <div style="display:flex;gap:8px"><button class="btn btn-gold" onclick="startFocus(dkey(planDate))">🎯 Concentration</button><button class="btn btn-primary" onclick="openModal('addTaskModal')">+ Tâche</button></div>
   </div>
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
     <div style="display:flex;gap:5px">
@@ -725,6 +760,40 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
   <div class="card"><div class="card-title">🗓️ Tes 7 derniers jours</div><div id="moodStrip"></div></div>
   <div class="card-title" style="margin:22px 0 12px">🌟 Ils l’ont fait</div>
   <div id="moodStories"></div>
+</div>
+
+<div class="page" id="page-village">
+  <div class="ph"><div class="ph-left"><h2>Le village de Lys <span class="coin-pill-sm">🪙 <span class="coin-n">0</span></span></h2><p id="vSub"></p></div><button class="btn btn-sec" onclick="vNames()">✎ Noms</button></div>
+  <svg id="vmap" viewBox="0 0 340 400">
+<defs>
+<linearGradient id="vsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fdcee"/><stop offset=".6" stop-color="#2aa5cc"/><stop offset="1" stop-color="#1b7fb0"/></linearGradient>
+<radialGradient id="vsun" cx=".85" cy=".05" r=".7"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="vfogg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1f8"/><stop offset="1" stop-color="#c9dbe8"/></linearGradient>
+<filter id="vblur"><feGaussianBlur stdDeviation="11"/></filter>
+<mask id="vfm"><rect width="340" height="400" fill="#fff"/><g id="vhg" filter="url(#vblur)" fill="#000"></g></mask>
+<linearGradient id="vskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d3b2"/><stop offset="1" stop-color="#e9b48c"/></linearGradient>
+<symbol id="vp0" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#bfe9d0"/><path d="M12 46q-6 10 2 18q5-8 5-17zM52 46q6 10-2 18q-5-8-5-17z" fill="#168a4a"/><ellipse cx="32" cy="47" rx="18" ry="20" fill="#1f9d57"/><ellipse cx="32" cy="51" rx="10" ry="13" fill="#9be8b3"/><circle cx="32" cy="28" r="16" fill="#2fb36a"/><path d="M25 13q-4-9 3-8q2-4 6 0q5-2 4 8z" fill="#e8483f"/><path d="M31 12q0-6 4-8" stroke="#f5c842" stroke-width="3" fill="none"/><circle cx="25" cy="27" r="6.5" fill="#fff"/><circle cx="39" cy="27" r="6.5" fill="#fff"/><circle cx="26" cy="28" r="3.2" fill="#222"/><circle cx="38" cy="28" r="3.2" fill="#222"/><circle cx="27" cy="27" r="1.1" fill="#fff"/><circle cx="39" cy="27" r="1.1" fill="#fff"/><path d="M27 32q5 13 10 0q-5-4-10 0z" fill="#f5a623"/><path d="M29 34q3 4 6 0" stroke="#d98a12" stroke-width="1.5" fill="none"/></symbol>
+<symbol id="vp1" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffd9c7"/><ellipse cx="52" cy="34" rx="6" ry="12" fill="#2f2019" transform="rotate(15 52 34)"/><path d="M8 64q4-17 24-19q20 2 24 19z" fill="#2f6fd6"/><path d="M22 64q10-9 20 0" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="32" cy="36" r="15" fill="url(#vskin)"/><path d="M16 33q0-22 16-22t16 22q-5-12-16-12t-16 12z" fill="#2f2019"/><path d="M16 27h32v5H16z" fill="#e8483f"/><path d="M46 28l9-3-3 9z" fill="#c93b3b"/><path d="M22 36q3-2 6 0M36 36q3-2 6 0" stroke="#2a1d18" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="40" r="2" fill="#222"/><circle cx="39" cy="40" r="2" fill="#222"/><circle cx="25.7" cy="39.3" r=".7" fill="#fff"/><circle cx="39.7" cy="39.3" r=".7" fill="#fff"/><path d="M26 46q6 6 12 0" stroke="#a3452d" stroke-width="2" fill="#fff" stroke-linecap="round"/><circle cx="22" cy="44" r="3" fill="#f59a9a" opacity=".5"/><circle cx="42" cy="44" r="3" fill="#f59a9a" opacity=".5"/></symbol>
+<symbol id="vp2" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#e4dcff"/><path d="M6 64q4-17 26-19q22 2 26 19z" fill="#e8913a"/><path d="M26 45l6 10 6-10z" fill="#c9742b"/><circle cx="32" cy="37" r="15" fill="url(#vskin)"/><path d="M18 44q14 22 28 0q-6 6-14 6t-14-6z" fill="#e3e3ec"/><ellipse cx="32" cy="26" rx="27" ry="6" fill="#e0b958"/><path d="M19 26q1-17 13-17t13 17z" fill="#f0d27e"/><path d="M19 24h26v4H19z" fill="#b8473a"/><path d="M23 38q3 2.5 6 0M35 38q3 2.5 6 0" stroke="#2a1d18" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28 44q4 3 8 0" stroke="#a3452d" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="23" cy="42" r="2.6" fill="#f59a9a" opacity=".45"/><circle cx="41" cy="42" r="2.6" fill="#f59a9a" opacity=".45"/></symbol>
+<symbol id="vp3" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe0b8"/><path d="M6 64q4-17 26-19q22 2 26 19z" fill="#d94f4f"/><path d="M20 64q2-14 12-14t12 14z" fill="#fff"/><circle cx="32" cy="12" r="9" fill="#6b3f2a"/><circle cx="32" cy="36" r="16" fill="url(#vskin)"/><path d="M15 34q0-24 17-24t17 24q-5-14-17-14t-17 14z" fill="#6b3f2a"/><path d="M21 34q3-2.5 6 0M37 34q3-2.5 6 0" stroke="#3a2418" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="25" cy="39" r="2.1" fill="#222"/><circle cx="39" cy="39" r="2.1" fill="#222"/><circle cx="25.7" cy="38.3" r=".7" fill="#fff"/><circle cx="39.7" cy="38.3" r=".7" fill="#fff"/><circle cx="21" cy="44" r="3.4" fill="#f59a9a" opacity=".6"/><circle cx="43" cy="44" r="3.4" fill="#f59a9a" opacity=".6"/><path d="M26 45q6 7 12 0" stroke="#a3452d" stroke-width="2" fill="#fff" stroke-linecap="round"/></symbol>
+<g id="vpalm"><path d="M0 0Q-3-16 2-30" stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#2f9e57"><ellipse cx="-9" cy="-30" rx="11" ry="4" transform="rotate(-25 2 -30)"/><ellipse cx="13" cy="-31" rx="11" ry="4" transform="rotate(25 2 -30)"/><ellipse cx="-6" cy="-35" rx="10" ry="4" transform="rotate(-70 2 -30)"/><ellipse cx="10" cy="-36" rx="10" ry="4" transform="rotate(70 2 -30)"/><ellipse cx="2" cy="-38" rx="9" ry="4" transform="rotate(90 2 -30)"/></g></g>
+</defs>
+<rect width="340" height="400" fill="url(#vsea)"/><rect width="340" height="400" fill="url(#vsun)"/>
+<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35"><g class="wv"><path d="M20 130q8-6 16 0t16 0"/><path d="M250 150q8-6 16 0t16 0"/><path d="M30 330q8-6 16 0t16 0"/><path d="M150 40q8-6 16 0t16 0"/></g></g>
+<g id="vfar"></g>
+<ellipse cx="170" cy="236" rx="154" ry="112" fill="#8ce9ef" opacity=".5"/><ellipse cx="170" cy="234" rx="140" ry="102" fill="#c4f6f2" opacity=".75"/>
+<ellipse cx="170" cy="246" rx="126" ry="92" fill="#b98f55"/><ellipse cx="170" cy="232" rx="126" ry="92" fill="#f3deaa"/>
+<ellipse cx="170" cy="228" rx="108" ry="76" fill="#6fbf6b"/><ellipse cx="160" cy="220" rx="84" ry="52" fill="#86cf78"/>
+<path d="M170 312C168 280 150 262 118 250M168 270C200 262 222 244 236 214" stroke="#ecd9a6" stroke-width="11" fill="none" stroke-linecap="round" opacity=".9"/>
+<use href="#vpalm" x="58" y="238"/><use href="#vpalm" x="284" y="244"/><use href="#vpalm" x="206" y="138"/><use href="#vpalm" x="146" y="150"/>
+<rect x="158" y="300" width="24" height="52" rx="3" fill="#a9733f"/><path d="M158 312h24M158 326h24M158 340h24" stroke="#7d5229" stroke-width="1.5"/>
+<g transform="translate(0 34)"><g class="sh"><path d="M144 338h52l-8 14h-36z" fill="#8a4f2a"/><path d="M170 338V298" stroke="#5b3a22" stroke-width="3"/><path d="M172 300q22 14 0 34z" fill="#fff"/><path d="M172 316h12" stroke="#e04b4b" stroke-width="4"/><path d="M168 304q-18 12 0 30z" fill="#f2f2f2"/></g></g>
+<text id="vship" x="170" y="396" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" stroke="#0b3a5a" stroke-width="2.5" paint-order="stroke"></text>
+<g id="vbl"></g>
+<rect width="340" height="400" mask="url(#vfm)" fill="url(#vfogg)" opacity=".94" pointer-events="none"/>
+</svg>
+  <div id="vInfo" style="margin-top:12px"></div>
+  <div id="vSheet" class="v-sheet" hidden><div class="v-in" id="vIn"></div></div>
 </div>
 
 <div class="page" id="page-parametres">
@@ -1616,9 +1685,9 @@ function renderPlan(){
   const prio={high:'#f87171',mid:'#f5c842',low:'#34d399'};
   if(planView==='day'){
     const dk=dkey(planDate);
-    const tasks=S.tasks.filter(t=>t.date===dk).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+    const tasks=S.tasks.filter(t=>t.date===dk).sort(tsort);
     if(ph) ph.textContent=planDate.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-    el.innerHTML=`<div>${tasks.length?tasks.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}<div class="icon-btn" onclick="editTask('${t.id}')">✎</div><div class="icon-btn d" onclick="deleteTask('${t.id}')">✕</div></div>`).join(''):'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0">Aucune tâche pour ce jour 🎉</p>'}</div><button class="add-btn" style="margin-top:9px" onclick="openAddTaskDate('${dk}')">+ Tâche pour ce jour</button>`;
+    el.innerHTML=`<div>${tasks.length?tasks.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}<div class="icon-btn" onclick="moveTask('${t.id}',-1)">▲</div><div class="icon-btn" onclick="moveTask('${t.id}',1)">▼</div><div class="icon-btn" onclick="editTask('${t.id}')">✎</div><div class="icon-btn d" onclick="deleteTask('${t.id}')">✕</div></div>`).join(''):'<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:28px 0">Aucune tâche pour ce jour 🎉</p>'}</div><button class="add-btn" style="margin-top:9px" onclick="openAddTaskDate('${dk}')">+ Tâche pour ce jour</button>`;
   } else if(planView==='week'){
     const ws=new Date(planDate); ws.setDate(ws.getDate()-((ws.getDay()+6)%7));
     const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
@@ -1765,7 +1834,7 @@ function renderDecks(){
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
         <div style="display:flex;align-items:center;gap:9px">
           <span style="font-size:22px">${dk.emoji||'🃏'}</span>
-          <div><div style="font-size:13.5px;font-weight:600">${sH(dk.name)}${dfName(dk.folderId)?` <span class="df-tag">📁 ${sH(dfName(dk.folderId))}</span>`:''}</div><div style="font-size:10px;color:var(--text3)">${total} carte${total!==1?'s':''} · ${mastered} maîtrisées${sk?` · ⚙ ${sH(sk.name)}`:''}</div></div>
+          <div><div style="font-size:13.5px;font-weight:600">${sH(dk.name)}${dfName(dk.folderId)?` <span class="df-tag">${dfIcon(dk.folderId)} ${sH(dfName(dk.folderId))}</span>`:''}</div><div style="font-size:10px;color:var(--text3)">${total} carte${total!==1?'s':''} · ${mastered} maîtrisées${sk?` · ⚙ ${sH(sk.name)}`:''}</div></div>
         </div>
         <div style="display:flex;gap:5px">
           <div class="icon-btn" onclick="event.stopPropagation();editDeck('${dk.id}')">✎</div>
@@ -1909,21 +1978,21 @@ function renderStudyCard(){
   } else if(studyMode==='quiz'){
     const correct=card.back;
     const wrongs=studyCards.filter((_,i)=>i!==studyIdx).sort(()=>Math.random()-.5).slice(0,3).map(c=>card._sw?c._f:c._b);
-    const opts=[correct,...wrongs].sort(()=>Math.random()-.5);
+    const opts=[...new Set([correct,...wrongs])].sort(()=>Math.random()-.5);
     el.innerHTML=hdr+sideCtl()+`
     <div style="text-align:center;font-size:17px;font-weight:700;margin-bottom:20px;padding:18px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r)">${emo(card)}${sH(card.front)} <button class="say" onclick="sayCard('front')">🔊</button>${card.tag?`<div style="font-size:9.5px;color:var(--text3);font-weight:400;margin-top:4px">${sH(card.tag)}</div>`:''}</div>
-    <div id="quizOpts">${opts.map((o,i)=>`<button class="quiz-opt" data-val="${i}" data-correct="${correct===o?'1':'0'}" onclick="checkQuiz(this,'${correct===o?'1':'0'}','${sH(correct)}')">${sH(o)}</button>`).join('')}</div>`;
+    <div id="quizOpts">${opts.map((o,i)=>`<button class="quiz-opt" data-val="${i}" data-correct="${correct===o?'1':'0'}" onclick="checkQuiz(this,'${correct===o?'1':'0'}')">${sH(o)}</button>`).join('')}</div>`;
   } else {
     el.innerHTML=hdr+sideCtl()+`
     <div style="text-align:center;font-size:17px;font-weight:700;margin-bottom:18px;padding:18px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r)">${emo(card)}${sH(card.front)} <button class="say" onclick="sayCard('front')">🔊</button>${card.tag?`<div style="font-size:9.5px;color:var(--text3);font-weight:400;margin-top:4px">${sH(card.tag)}</div>`:''}</div>
     <div class="fg"><input class="fi" id="interroInput" placeholder="Ta réponse..." autocomplete="off" style="font-size:14px"></div>
     <div style="display:flex;gap:8px">
-      <button class="btn btn-primary" onclick="checkInterro('${sH(card.back).replace(/'/g,'&#39;')}')">Valider ✓</button>
-      <button class="btn btn-sec" onclick="revealInterro('${sH(card.back).replace(/'/g,'&#39;')}')">Voir la réponse</button>
+      <button class="btn btn-primary" onclick="checkInterro()">Valider ✓</button>
+      <button class="btn btn-sec" onclick="revealInterro()">Voir la réponse</button>
       <button class="btn btn-sec" onclick="nextCard(false)">Passer →</button>
     </div>
     <div id="interroFeedback" style="margin-top:11px"></div>`;
-    setTimeout(()=>document.getElementById('interroInput')?.focus(),80);
+    setTimeout(()=>{const i=document.getElementById('interroInput');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter')checkInterro()}}},80);
   }
 }
 
@@ -2208,7 +2277,7 @@ function sp(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+id)?.classList.add('active');
-  const labels={dashboard:'profil',habitudes:'habitude',objectifs:'objectif',planning:'planning',competences:'comp',notes:'note',finance:'finance',apprentissage:'apprent',statistiques:'stat',succes:'succ',personnage:'profil',motivation:'motiv',parametres:'param'};
+  const labels={dashboard:'profil',habitudes:'habitude',objectifs:'objectif',planning:'planning',competences:'comp',notes:'note',finance:'finance',apprentissage:'apprent',statistiques:'stat',succes:'succ',personnage:'profil',motivation:'motiv',village:'villa',parametres:'param'};
   const kw=labels[id]||id.slice(0,5);
   document.querySelectorAll('.ni').forEach(n=>{ if(n.textContent.toLowerCase().includes(kw)) n.classList.add('active'); });
   if(id==='planning') renderPlan();
@@ -2256,7 +2325,7 @@ try{init();}catch(e){console.error("init",e);}
   const top=document.createElement('div'); top.className='mtop';
   top.innerHTML='<button aria-label="Menu">☰</button><div class="mt-t">GAME CHANGER</div><div class="lv-pill">⚔ Niv. <span id="mtLv">1</span></div>';
   const nav=document.createElement('div'); nav.className='mnav';
-  const items=[['dashboard','🛡️','Profil'],['habitudes','🎯','Habitudes'],['objectifs','🧭','Aventure'],['planning','📅','Planning']];
+  const items=[['dashboard','🛡️','Profil'],['habitudes','🎯','Habitudes'],['village','🏝️','Village'],['objectifs','🧭','Aventure'],['planning','📅','Planning']];
   nav.innerHTML=items.map(i=>'<button data-p="'+i[0]+'"><span>'+i[1]+'</span>'+i[2]+'</button>').join('');
   document.body.append(back,nav); main.prepend(top);
   const toggle=o=>{sb.classList.toggle('open',o);back.classList.toggle('open',o);};
@@ -2631,7 +2700,7 @@ renderSkillTree=function(){
     const d=doms.find(x=>x.key===skDom);
     const ax=d.it.map((k,o)=>({n:k.name,it:[k],o,xp:k.xp||0,e:k.emoji||'⚙️',c:k.color||'#5b9cf6'}));
     if(skSel>=ax.length)skSel=0;
-    const title=`<div class="card-title">${d.e} ${sH(d.n)} · Niv. ${lvOf(d.xp)}</div>`;
+    const title=`<div class="card-title" style="justify-content:space-between"><span>${d.e} ${sH(d.n)} · Niv. ${lvOf(d.xp)}</span><button class="btn btn-sec btn-xs" onclick="editDomain(skDom)">✎ Modifier</button></div>`;
     if(ax.length<3){
       w.innerHTML=`<div class="card">${title}${d.it.map(skRow).join('')}<p style="font-size:11.5px;color:var(--text3);text-align:center;margin-top:12px;line-height:1.6">🕸️ Ajoute encore <b>${3-ax.length}</b> compétence${3-ax.length>1?'s':''} dans ce domaine pour voir sa toile.</p></div>`;return}
     const cap=topN(ax,8);
@@ -2751,11 +2820,11 @@ function openDay(dk){
   _dayK=dk; renderDayModal(); openModal('dayModal');
 }
 function renderDayModal(){
-  const dk=_dayK,ts=S.tasks.filter(t=>t.date===dk).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),prio={high:'#f87171',mid:'#f5c842',low:'#34d399'};
+  const dk=_dayK,ts=S.tasks.filter(t=>t.date===dk).sort(tsort),prio={high:'#f87171',mid:'#f5c842',low:'#34d399'};
   if(!ts.length){closeModal('dayModal');return}
   _g('dayModalBody').innerHTML=`<h3 style="text-transform:capitalize;margin-bottom:12px">${new Date(dk+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h3>`+
-   ts.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}<div class="icon-btn" onclick="editTask('${t.id}')">✎</div><div class="icon-btn d" onclick="deleteTask('${t.id}')">✕</div></div>`).join('')+
-   `<button class="add-btn" style="margin-top:12px" onclick="closeModal('dayModal');openAddTaskDate('${dk}')">+ Ajouter une tâche ce jour</button>`;
+   ts.map(t=>`<div class="task-item ${t.done?'done-t':''}"><div class="task-chk ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div><div class="task-dot" style="background:${prio[t.prio]||'#888'}"></div><span class="task-name">${sH(t.name)}</span>${t.time?`<span class="task-time">${t.time}</span>`:''}<div class="icon-btn" onclick="moveTask('${t.id}',-1)">▲</div><div class="icon-btn" onclick="moveTask('${t.id}',1)">▼</div><div class="icon-btn" onclick="editTask('${t.id}')">✎</div><div class="icon-btn d" onclick="deleteTask('${t.id}')">✕</div></div>`).join('')+
+   `<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="startFocus('${dk}')">🎯 Mode concentration</button><button class="add-btn" style="margin-top:8px" onclick="closeModal('dayModal');openAddTaskDate('${dk}')">+ Ajouter une tâche ce jour</button>`;
 }
 const _tT=toggleTask; toggleTask=function(id){_tT(id);const dm=_g('dayModal');if(dm&&dm.classList.contains('open'))renderDayModal()};
 const _dT=deleteTask; deleteTask=function(id){_dT(id);const dm=_g('dayModal');if(dm&&dm.classList.contains('open'))renderDayModal()};
@@ -2793,14 +2862,14 @@ renderDecks=function(){
   if(all.length&&!el.querySelector('.deck-card'))el.innerHTML='<p style="color:var(--text3);font-size:11.5px;text-align:center;padding:40px 0">Aucun deck dans ce dossier.</p>';
   const loose=all.filter(d=>!dfName(d.folderId)).length;
   const chip=(k,l)=>`<button class="${deckFilter===k?'on':''}" onclick="setDeckFilter('${k}')">${l}</button>`;
-  const chips=S.deckFolders.length?`<div class="sk-tabs" style="margin-bottom:10px">${chip('all','Tous ('+all.length+')')}${S.deckFolders.map(f=>chip(f.id,'📁 '+sH(f.name)+' ('+all.filter(d=>d.folderId===f.id).length+')')).join('')}${loose&&loose<all.length?chip('none','Sans dossier ('+loose+')'):''}</div>`:'';
-  el.innerHTML=chips+sideCtl()+rhythmCtl()+el.innerHTML;
+  const chips=S.deckFolders.length?`<div class="sk-tabs" style="margin-bottom:10px">${chip('all','Tous ('+all.length+')')}${S.deckFolders.map(f=>chip(f.id,(f.emoji||'📁')+' '+sH(f.name)+' ('+all.filter(d=>d.folderId===f.id).length+')')).join('')}${loose&&loose<all.length?chip('none','Sans dossier ('+loose+')'):''}</div>`:'';
+  el.innerHTML=chips+sideCtl()+el.innerHTML;
   renderCoins();
 };
 function manageDeckFolders(){
   gcDialog(`<h3 style="margin-bottom:12px">📁 Dossiers de decks</h3><div id="dfList"></div><input class="fi" id="dfNew" maxlength="30" placeholder="Nom du nouveau dossier…" style="margin:12px 0"><div class="faction" style="justify-content:center"><button class="btn btn-sec" data-a="close">Fermer</button><button class="btn btn-primary" data-a="add">+ Créer</button></div>`,(o,done)=>{
     const list=o.querySelector('#dfList'),inp=o.querySelector('#dfNew');
-    const draw=()=>{list.innerHTML=S.deckFolders.length?S.deckFolders.map(f=>`<div class="df-row"><span>📁 ${sH(f.name)} <small>(${S.decks.filter(d=>d.folderId===f.id).length})</small></span><span><button data-r="${f.id}">✎</button><button data-d="${f.id}">✕</button></span></div>`).join(''):'<p style="color:var(--text3);font-size:12px;text-align:center">Aucun dossier pour l’instant.</p>'};
+    const draw=()=>{list.innerHTML=S.deckFolders.length?S.deckFolders.map(f=>`<div class="df-row"><span>${f.emoji||'📁'} ${sH(f.name)} <small>(${S.decks.filter(d=>d.folderId===f.id).length})</small></span><span><button data-r="${f.id}">✎</button><button data-d="${f.id}">✕</button></span></div>`).join(''):'<p style="color:var(--text3);font-size:12px;text-align:center">Aucun dossier pour l’instant.</p>'};
     const add=()=>{const n=inp.value.trim();if(!n)return;S.deckFolders.push({id:uid(),name:n});inp.value='';save();draw()};
     o.addEventListener('click',async e=>{
       const b=e.target.closest('button'); if(!b)return;
@@ -2816,7 +2885,7 @@ function manageDeckFolders(){
 function moveDeck(id){
   const d=S.decks.find(x=>x.id===id); if(!d)return;
   if(!S.deckFolders.length){toast('📁','Crée d’abord un dossier avec le bouton « Dossiers ».');return}
-  gcDialog(`<p>Déplacer « ${sH(d.name)} » vers :</p><select class="fi fi-sel" id="mvSel"><option value="">📝 Sans dossier</option>${S.deckFolders.map(f=>`<option value="${f.id}"${d.folderId===f.id?' selected':''}>📁 ${sH(f.name)}</option>`).join('')}</select><div class="faction" style="justify-content:center;margin-top:14px"><button class="btn btn-sec" data-v="0">Annuler</button><button class="btn btn-primary" data-v="1">OK</button></div>`,(o,done)=>{
+  gcDialog(`<p>Déplacer « ${sH(d.name)} » vers :</p><select class="fi fi-sel" id="mvSel"><option value="">📝 Sans dossier</option>${S.deckFolders.map(f=>`<option value="${f.id}"${d.folderId===f.id?' selected':''}>${f.emoji||'📁'} ${sH(f.name)}</option>`).join('')}</select><div class="faction" style="justify-content:center;margin-top:14px"><button class="btn btn-sec" data-v="0">Annuler</button><button class="btn btn-primary" data-v="1">OK</button></div>`,(o,done)=>{
     o.querySelectorAll('button').forEach(b=>b.onclick=()=>done(b.dataset.v==='1'?o.querySelector('#mvSel').value:null));
   }).then(v=>{if(v===null)return;d.folderId=v;save();renderDecks()});
 }
@@ -2824,7 +2893,7 @@ const _oM3=openModal;
 openModal=function(id){
   _oM3(id);
   if(id==='addDeckModal'&&!window._gcEdit){
-    const sel=_g('dkFolder'); if(sel){sel.innerHTML='<option value="">📝 Sans dossier</option>'+S.deckFolders.map(f=>`<option value="${f.id}">📁 ${sH(f.name)}</option>`).join('');if(S.deckFolders.some(f=>f.id===deckFilter))sel.value=deckFilter}
+    const sel=_g('dkFolder'); if(sel){sel.innerHTML='<option value="">📝 Sans dossier</option>'+S.deckFolders.map(f=>`<option value="${f.id}">${f.emoji||'📁'} ${sH(f.name)}</option>`).join('');if(S.deckFolders.some(f=>f.id===deckFilter))sel.value=deckFilter}
   }
 };
 const _sD=saveDeck;
@@ -2840,7 +2909,7 @@ saveDeck=function(){
 <script>
 /* ===== v14 : repetition espacee, prononciation, modifier un deck ===== */
 const SRS_DAYS=[0,1,2,4,8,16,35];      // jours avant la prochaine revision, selon la "boite" atteinte
-const newPer=()=>S.newPerSession||10;               // nouvelles cartes par session (on peut enchainer autant de sessions qu'on veut)
+const newPer=()=>Infinity;               // nouvelles cartes par session (on peut enchainer autant de sessions qu'on veut)
 let studySrs=false,_sessCoins=0,_scoreAtCardStart=0;
 const addDays=(dk,n)=>{const d=new Date(dk+'T12:00:00');d.setDate(d.getDate()+n);return dkey(d)};
 function srsStats(dk){const t=today();let due=0,nw=0;(dk.cards||[]).forEach(c=>{if(c.due===undefined)nw++;else if(c.due<=t)due++});return{due,nw}}
@@ -2856,7 +2925,7 @@ function gradeCard(c,ok){
   if(!isNew&&!isDue)return;                       // entrainement libre : rien ne change, rien ne se gagne
   const b=ok?Math.min((o.box||0)+1,SRS_DAYS.length-1):0;
   o.box=b; o.due=ok?addDays(t,SRS_DAYS[b]):t; o.mastered=b>=4;
-  if(ok){addCoins(1); if(b>=4&&!o._m){o._m=true;addCoins(3);toast('⭐','Carte maîtrisée ! +3 🪙')}}
+  if(ok){S.cardPts=(S.cardPts||0)+1; if(S.cardPts>=4){S.cardPts-=4;addCoins(1)} if(b>=4&&!o._m){o._m=true;addCoins(2);toast('⭐','Carte maîtrisée ! +2 🪙')}}
   save();
 }
 const _sSt=startStudy;
@@ -2894,6 +2963,7 @@ nextCard=function(correct){
 
 /* --- Prononciation --- */
 function speak(text,lang){
+  text=String(text||'').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim(); if(!text)return;
   if(!('speechSynthesis' in window)){toast('🔊','La lecture vocale n’est pas disponible sur cet appareil.');return}
   if(!lang){toast('🔊','Choisis la langue de ce deck avec le bouton ✎.');return}
   const u=new SpeechSynthesisUtterance(text),L=lang.toLowerCase(),vs=speechSynthesis.getVoices();
@@ -2923,7 +2993,7 @@ function editDeck(id){
     _g('eDeckId').value=id;_g('dkName').value=d.name;_g('dkEmoji').value=d.emoji||'📚';_g('dkDesc').value=d.desc||'';
     if(typeof setEmojiSel==='function')setEmojiSel('dkEGrid',d.emoji||'📚');
     populateSkillSelects();_g('dkSkillLink').value=d.skillLink||'';
-    _g('dkFolder').innerHTML='<option value="">📝 Sans dossier</option>'+S.deckFolders.map(f=>`<option value="${f.id}">📁 ${sH(f.name)}</option>`).join('');_g('dkFolder').value=d.folderId||'';
+    _g('dkFolder').innerHTML='<option value="">📝 Sans dossier</option>'+S.deckFolders.map(f=>`<option value="${f.id}">${f.emoji||'📁'} ${sH(f.name)}</option>`).join('');_g('dkFolder').value=d.folderId||'';
     _g('dkLangF').value=d.langF||'';_g('dkLangB').value=d.langB||'';
     _g('deckModalT').textContent='✎ Modifier le deck';
     document.querySelector('#addDeckModal .btn-primary').textContent='💾 Enregistrer';
@@ -3056,6 +3126,266 @@ function renderMotivation(){
 const _sp16=window.sp;
 window.sp=function(id){_sp16(id);if(id==='motivation')renderMotivation()};
 renderMotivation();
+
+</script>
+<script>
+/* ===== v18 : Le village de Lys ===== */
+const VB=(()=>{const S0="#e9dfc8",WD="#8b5a3c",G="#ffd36b";return [
+ t=>t==0?`<rect x="-13" y="-14" width="26" height="16" fill="${S0}"/><path d="M-17-14h34l-4-9h-26z" fill="#3f7fd0"/><path d="M-9-23v9M0-23v9M9-23v9" stroke="#fff" stroke-width="2"/><rect x="-5" y="-33" width="10" height="8" rx="1" fill="#c0392b"/><rect x="-3" y="-6" width="6" height="8" fill="${WD}"/>`
+ :t==1?`<rect x="-24" y="-22" width="48" height="24" fill="${S0}"/><path d="M-28-22L0-40l28 18z" fill="#3f7fd0"/><path d="M-19-22v24M-7-22v24M7-22v24M19-22v24" stroke="#cfc4a8" stroke-width="3"/><path d="M-4 2v-12a4 4 0 018 0v12z" fill="${WD}"/><circle cx="0" cy="-30" r="3" fill="${G}"/>`
+ :`<rect x="-36" y="-14" width="14" height="16" fill="${S0}"/><rect x="22" y="-14" width="14" height="16" fill="${S0}"/><path d="M-39-14l10-9 10 9zM19-14l10-9 10 9z" fill="#3f7fd0"/><rect x="-24" y="-30" width="48" height="32" fill="${S0}"/><path d="M-28-30L0-46l28 16z" fill="#3f7fd0"/><path d="M-12-46a12 12 0 0124 0z" fill="#2f63b0"/><path d="M0-58V-70" stroke="#6b4a2e" stroke-width="2"/><path d="M0-70l12 4-12 4z" fill="#e04b4b"/><path d="M-18-24v26M-6-24v26M6-24v26M18-24v26" stroke="#cfc4a8" stroke-width="3"/><path d="M-4 2v-12a4 4 0 018 0v12z" fill="${WD}"/><circle cx="-12" cy="-12" r="3" fill="${G}"/><circle cx="12" cy="-12" r="3" fill="${G}"/>`,
+ t=>t==0?`<path d="M-16-12h32M-14-12v14M14-12v14" stroke="${WD}" stroke-width="3"/><path d="M-20-12Q0-34 20-12z" fill="#d9534f"/><rect x="-8" y="-4" width="16" height="6" fill="#f3e2b8"/>`
+ :t==1?`<rect x="-22" y="-14" width="44" height="16" fill="${WD}"/><rect x="-16" y="-11" width="10" height="13" fill="#fff4d6"/><rect x="-3" y="-11" width="10" height="13" fill="#fff4d6"/><rect x="10" y="-11" width="8" height="13" fill="#fff4d6"/><path d="M-30-14Q-14-18-10-30H10Q14-18 30-14z" fill="#d9534f"/><path d="M-22-28Q-6-30 0-42Q6-30 22-28z" fill="#a83b38"/>`
+ :`<rect x="-16" y="-14" width="32" height="16" fill="${WD}"/><path d="M-26-14Q-12-16-10-24H10Q12-16 26-14z" fill="#d9534f"/><rect x="-11" y="-30" width="22" height="7" fill="#e8d6a8"/><path d="M-20-30Q-8-32-6-38H6Q8-32 20-30z" fill="#a83b38"/><rect x="-6" y="-44" width="12" height="6" fill="#e8d6a8"/><path d="M-12-44L0-56 12-44z" fill="#d9534f"/><path d="M0-56V-68" stroke="#6b4a2e" stroke-width="2"/><path d="M0-68l12 4-12 4z" fill="#f5c842"/><rect x="-3" y="-8" width="6" height="10" fill="#5b3a22"/>`,
+ t=>t==0?`<path d="M-12 2V-6M12 2V-6" stroke="${WD}" stroke-width="3"/><rect x="-16" y="-10" width="32" height="5" fill="${WD}"/><rect x="-11" y="-24" width="22" height="14" fill="#d9c28a"/><path d="M-15-24L0-36l15 12z" fill="#c9a24e"/><path d="M-20-8q-4 10 2 12" stroke="#fff" stroke-width="1.2" fill="none"/>`
+ :t==1?`<path d="M-18 2V-6M18 2V-6M0 2V-6" stroke="${WD}" stroke-width="3.5"/><rect x="-24" y="-10" width="48" height="5" fill="${WD}"/><rect x="-16" y="-28" width="32" height="18" fill="#d9c28a"/><path d="M-22-28L0-44 22-28z" fill="#9a6a38"/><rect x="-4" y="-22" width="8" height="12" fill="#5b3a22"/><path d="M24-26l-6-12" stroke="#6b4a2e" stroke-width="1.5"/><circle cx="-12" cy="-18" r="3" fill="${G}"/>`
+ :`<rect x="-28" y="-30" width="4" height="32" fill="#d9534f"/><rect x="24" y="-30" width="4" height="32" fill="#d9534f"/><path d="M-32-30h64v-5h-64zM-28-24h56" stroke="#d9534f" stroke-width="4"/><rect x="-14" y="-24" width="28" height="22" fill="#d9c28a"/><path d="M-22-24Q-8-26-6-36H6Q8-26 22-24z" fill="#7a5ab8"/><rect x="-14" y="-42" width="28" height="6" fill="#d9c28a"/><path d="M-20-42Q-6-44-4-52H4Q6-44 20-42z" fill="#6544a8"/><rect x="-4" y="-12" width="8" height="12" fill="#5b3a22"/>`,
+ t=>t==0?`<rect x="-14" y="-12" width="28" height="14" fill="#a9733f"/><path d="M-18-12h36l-4-12h-28z" fill="#d9534f"/><path d="M-9-24l3 12M-1-24l1 12M7-24l-1 12" stroke="#fff" stroke-width="3"/><circle cx="8" cy="-16" r="0"/><rect x="-6" y="-9" width="12" height="4" fill="#f3e2b8"/>`
+ :t==1?`<rect x="-22" y="-24" width="44" height="26" fill="#c9915a"/><path d="M-27-24L0-44l27 20z" fill="#e8913a"/><rect x="10" y="-44" width="7" height="14" fill="#8b5a3c"/><circle class="sm" cx="14" cy="-50" r="3.5" fill="#fff" opacity=".8"/><rect x="-16" y="-16" width="10" height="10" fill="${G}"/><rect x="6" y="-16" width="10" height="10" fill="${G}"/><rect x="-4" y="-12" width="8" height="14" rx="3" fill="#5b3a22"/><path d="M26-24v8" stroke="#5b3a22" stroke-width="1.5"/><rect x="22" y="-17" width="10" height="7" rx="1" fill="#f5c842"/>`
+ :`<rect x="-26" y="-40" width="52" height="42" fill="#c9915a"/><path d="M-31-40L0-62l31 22z" fill="#e8913a"/><rect x="-18" y="-60" width="7" height="14" fill="#8b5a3c"/><rect x="12" y="-58" width="7" height="12" fill="#8b5a3c"/><circle class="sm" cx="-15" cy="-66" r="3.5" fill="#fff" opacity=".8"/><rect x="-30" y="-24" width="60" height="4" fill="#8b5a3c"/><rect x="-18" y="-35" width="10" height="9" fill="${G}"/><rect x="8" y="-35" width="10" height="9" fill="${G}"/><rect x="-18" y="-14" width="10" height="9" fill="${G}"/><rect x="8" y="-14" width="10" height="9" fill="${G}"/><rect x="-4" y="-12" width="8" height="14" rx="3" fill="#5b3a22"/><path d="M-30-24l60 0" stroke="#e04b4b" stroke-width="1" stroke-dasharray="2 4"/>`
+]})();
+const VP=[[104,196],[236,196],[112,288],[232,288]],VPRICE=[0,60,120,180],VFAR=[];
+const VG=[
+{gn:"Coco",say:["Un mot de plus, Capitaine, et c’est une île de plus !","Hier j’ai appris « horizon » en trois langues. C’est joli partout !","Je parle quatre langues, mais je ne sais dire non à aucune friandise."],sec:"Coco a déjà vu l’Île Horizon sur une vieille carte… mais il ne sait plus de quel côté de la mer."},
+{gn:"Coach Tempête",say:["Même deux pompes, ça fait des vagues !","Le vent est de face ? Parfait, ça muscle !","Je nage depuis l’enfance et je n’ai toujours pas fini de mouiller mon bonnet."],sec:"Tempête a perdu une course à cause d’une crampe… et elle en rit toujours."},
+{gn:"Frère Marée",say:["Le poisson vient quand on arrête de le chasser.","Respire. La mer, elle, ne court jamais.","Cinq minutes de silence valent parfois mieux qu’un grand discours."],sec:"Marée tient un journal où chaque page n’a qu’une phrase : la meilleure du jour."},
+{gn:"Tante Marmite",say:["Appelle quelqu’un, le ragoût refroidit pas !","Une table, deux chaises, et le monde devient plus petit.","Je n’ai jamais vu un cœur lourd résister à une soupe chaude."],sec:"Marmite connaît un plat que seuls les marins de l’Île Horizon préparent."}];
+const VKW=[/langu|anglais|n[ée]erl|[ée]tud|[ée]cole|cours|appren|lecture|vocab|math|science/i,/sport|fitness|course|muscu|corps|sant[ée]|danse|yoga|nata/i,/mental|mind|m[ée]dit|calme|esprit|bien-[êe]tre|zen|journal/i,/famil|ami|social|relation|cuisine|couple|amour|maison/i];
+const VNEXT=["la maison devient plus grande","le bâtiment devient un monument","c’est le sommet"];
+function vSync(){
+  if(!S.vmap)S.vmap={}; if(!Array.isArray(S.vz))S.vz=[1,0,0,0];
+  const doms=domainsList().filter(d=>d.key),keys=new Set(doms.map(d=>d.key));
+  Object.keys(S.vmap).forEach(k=>{if(!keys.has(k))delete S.vmap[k]});
+  doms.forEach(d=>{if(S.vmap[d.key])return;
+    const uz=Object.values(S.vmap).map(v=>v.z),ut=Object.values(S.vmap).map(v=>v.t),z=[0,1,2,3].find(i=>!uz.includes(i)); if(z===undefined)return;
+    let t=VKW.findIndex(r=>r.test(d.n)); if(t<0||ut.includes(t))t=[0,1,2,3].find(i=>!ut.includes(i));
+    S.vmap[d.key]={z,t}});
+  return doms;
+}
+const vCoin=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#f5b83d" stroke="#b9791a"/>`;
+let vFresh=-1;
+function vDraw(){
+  const bl=document.getElementById('vbl'); if(!bl)return;
+  const doms=vSync(),byZ={};doms.forEach(d=>{const m=S.vmap[d.key];if(m)byZ[m.z]={d,t:m.t,lv:lvOf(d.xp)}});
+  const nx=S.vexp||0;document.getElementById('vhg').innerHTML='<circle cx="170" cy="235" r="172"/>'+VPOS.slice(0,nx).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="80"/>`).join('');
+  document.getElementById('vfar').innerHTML=VPOS.slice(0,nx+1).map(([x,y],k)=>{const open=k<nx,gold=k===5;return`<path d="M${x-40} ${y+14}Q${x-22} ${y-26} ${x} ${y-8}Q${x+20} ${y-30} ${x+40} ${y+14}Z" fill="${gold?'#e8c44a':'#4f8f78'}"/><text x="${x}" y="${y+10}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff" stroke="#0b3a5a" stroke-width="2" paint-order="stroke">${open?sH(VCH[k].n):'?'}</text>`}).join('');
+  bl.innerHTML=VP.map(([x,y],i)=>{const e=byZ[i];
+    if(!e)return`<g class="vb" data-z="${i}"><ellipse cx="${x}" cy="${y+2}" rx="30" ry="17" fill="#5aa85a" opacity=".55" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 5"/><text x="${x}" y="${y+4}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff" stroke="#1a2036" stroke-width="2" paint-order="stroke">TERRAIN LIBRE</text></g>`;
+    if(!S.vz[i])return`<g class="vb" data-z="${i}"><ellipse cx="${x}" cy="${y+2}" rx="32" ry="19" fill="#5aa85a" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><rect x="${x-19}" y="${y-9}" width="38" height="16" rx="8" fill="#1a2036" opacity=".88"/>${vCoin(x-9,y-1)}<text x="${x+4}" y="${y+2.5}" font-size="10" font-weight="700" text-anchor="middle" fill="#f5c842">${VPRICE[i]}</text><text x="${x}" y="${y+22}" font-size="8" font-weight="700" text-anchor="middle" fill="#fff" stroke="#1a2036" stroke-width="2" paint-order="stroke">ZONE À VENDRE</text></g>`;
+    const tr=e.lv>=6?2:e.lv>=3?1:0,nm=e.d.n.length>10?e.d.n.slice(0,9)+'…':e.d.n;
+    return`<g class="vb${vFresh===i?' vpop':''}" data-z="${i}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y})"><ellipse cx="0" cy="3" rx="${20+tr*7}" ry="5" fill="#000" opacity=".2"/>${VB[e.t](tr)}</g><rect x="${x-28}" y="${y+7}" width="56" height="14" rx="7" fill="#1a2036" opacity=".84"/><text x="${x}" y="${y+17.5}" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">${sH(nm)}</text><circle cx="${x-32}" cy="${y-30}" r="14" fill="#fff"/><use href="#vp${e.t}" x="${x-44}" y="${y-42}" width="24" height="24"/></g>`}).join('');
+  vFresh=-1;
+  document.getElementById('vship').textContent=S.shipName||'Le Premier Pas';
+  document.getElementById('vSub').textContent='Capitaine '+(S.name||'Joueur')+' · '+(S.shipName||'Le Premier Pas');
+  const waiting=doms.filter(d=>!S.vmap[d.key]);
+  vInfoRender(doms,waiting);
+  renderCoins();
+}
+function vOpen(i){
+  const doms=vSync(),d=doms.find(x=>S.vmap[x.key]&&S.vmap[x.key].z===i),sh=document.getElementById('vSheet'),el=document.getElementById('vIn');
+  if(!d){sp('competences');return}
+  _vKey=d.key;const t=S.vmap[d.key].t,g=VG[t],pt=`<div class="v-hd"><svg viewBox="0 0 64 64"><use href="#vp${t}"/></svg><div><b>${g.gn}</b><br><small>Gardien·ne de ${sH(d.n)}</small></div></div>`;
+  if(!S.vz[i]){
+    el.innerHTML=pt+`<div class="v-say">« Si tu achètes ce terrain, je m’y installe et j’y construis la maison du domaine <b>${sH(d.n)}</b> ! »</div><p style="font-size:14px">Prix de la zone : <b>${VPRICE[i]} pièces</b> (tu as ${S.coins||0}).</p><button class="btn btn-primary v-go" onclick="vBuy(${i})">Acheter la zone</button><button class="v-x" onclick="vClose()">Fermer</button>`;
+  }else{
+    if(!S.vsay)S.vsay=[0,0,0,0]; const s=S.vsay[t]++%3,lv=lvOf(d.xp),tr=lv>=6?2:lv>=3?1:0,nx=lv>=6?'':(lv>=3?6:3);
+    el.innerHTML=pt+`<div class="v-say">« ${g.say[s]} »</div><div class="v-lv"><b>Niveau du domaine : ${lv}</b></div><div class="v-bk"><i style="width:${(d.xp%300)/3}%"></i></div><small>${nx?'Au niveau '+nx+' : '+VNEXT[tr]:'Bâtiment au maximum'}</small>`+
+    d.it.map(k=>`<div class="v-sk"><span>${k.emoji||'⚙️'} ${sH(k.name)}</span><b>Niv. ${lvOf(k.xp||0)}</b></div>`).join('')+
+    `<div class="v-sec">${lv>=2?'Secret : '+g.sec:'Secret révélé au niveau 2 du domaine.'}</div><button class="btn btn-sec v-go" onclick="vClose();editDomain(_vKey)">✎ Modifier le domaine</button><button class="v-x" onclick="vClose()">Fermer</button>`;
+  }
+  sh.hidden=false;save();
+}
+const vClose=()=>{document.getElementById('vSheet').hidden=true};
+function vBuy(i){
+  const price=VPRICE[i]; if((S.coins||0)<price){toast('🪙','Il te faut '+price+' pièces');return}
+  S.coins-=price;S.vz[i]=1;vFresh=i;save();vClose();vDraw();
+  const d=domainsList().find(x=>S.vmap[x.key]&&S.vmap[x.key].z===i);toast('🏠',(d?VG[S.vmap[d.key].t].gn:'Un équipier')+' rejoint ton équipage !');
+}
+/* le formulaire se ferme avant la lecture : on lit les champs dans le gestionnaire */
+function vNames(first){
+  gcDialog(`<h3 style="margin-bottom:6px">${first?'Bienvenue au village de Lys':'Tes noms'}</h3><p style="font-size:13px;color:var(--text2);margin-bottom:14px">${first?'Avant de lever l’ancre, choisis ton nom de capitaine et celui de ton navire.':'Change ton nom de capitaine ou celui de ton navire.'}</p><label class="fl" style="display:block;text-align:left">Ton nom de capitaine</label><input class="fi" id="vN1" maxlength="20" value="${sH(S.name&&S.name!=='Joueur'?S.name:'')}" placeholder="Ex : Goat"><label class="fl" style="display:block;text-align:left;margin-top:12px">Le nom de ton navire</label><input class="fi" id="vN2" maxlength="24" value="${sH(S.shipName||'')}" placeholder="Le Premier Pas"><div class="faction" style="justify-content:center;margin-top:16px"><button class="btn btn-primary">${first?'Lever l’ancre !':'Enregistrer'}</button></div>`,(o,done)=>{
+    const ok=()=>{S.name=(o.querySelector('#vN1').value.trim()||S.name||'Joueur');S.shipName=o.querySelector('#vN2').value.trim()||'Le Premier Pas';S.introDone=true;save();done(true);try{updateUI()}catch(e){}vDraw();if(first&&!S.prologueDone){S.prologueDone=true;save();setTimeout(vPrologue,250)}};
+    o.querySelector('button').onclick=ok;o.querySelector('#vN1').focus();o.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')ok()});
+  });
+};
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.vb');if(g&&document.getElementById('vbl')&&document.getElementById('vbl').contains(g))vOpen(+g.dataset.z);if(e.target.id==='vSheet')vClose()});
+const _sp18=window.sp;
+window.sp=function(id){_sp18(id);if(id==='village'){vDraw();if(!S.introDone)vNames(true);else if(!S.prologueDone){S.prologueDone=true;save();setTimeout(vPrologue,300)}}};
+const _rDS3=renderDashSkills;renderDashSkills=function(){_rDS3();const p=document.getElementById('page-village');if(p&&p.classList.contains('active'))vDraw()};
+
+</script>
+<script>
+/* ===== v19 : intrigue, objectif principal, carnet de bord, expeditions ===== */
+const VCH=[
+ {n:"Île des Mots",lvl:4,cost:150,clue:"Apprendre",txt:"Ses habitants parlent mille langues et rient de tout. Sur le mur d’une vieille bibliothèque, quelqu’un a gravé le premier mot d’une phrase : « Apprendre »."},
+ {n:"Récif Tonnerre",lvl:7,cost:350,clue:"Bouger",txt:"Les vagues y claquent comme des applaudissements. Sur un rocher poli par la mer, un deuxième mot : « Bouger »."},
+ {n:"Jardin des Marées",lvl:10,cost:700,clue:"Respirer",txt:"Ici, tout est lent et paisible. Écrit dans le sable, que la marée n’efface pas : « Respirer »."},
+ {n:"Archipel des Festins",lvl:13,cost:1200,clue:"Partager",txt:"Une longue table traverse toutes les îles. Sur la nappe, brodé au fil rouge : « Partager »."},
+ {n:"Cime des Étoiles",lvl:17,cost:2000,clue:"Créer",txt:"La nuit y ressemble à un tableau en cours. Entre deux constellations, un dernier mot : « Créer »."},
+ {n:"Île Horizon",lvl:20,cost:3500,clue:"Continuer",txt:"Elle était là depuis toujours, cachée derrière chacune de tes habitudes. Sur la plage, un seul mot reste à lire : « Continuer »."}];
+const VPOS=[[62,76],[290,84],[268,360],[56,358],[40,168],[170,40]];
+const VPRO=l=>[
+ "Sur l’Archipel des Mille Horizons, on raconte l’histoire d’une île qui n’apparaît qu’à ceux qui ont fait grandir un peu de tout : l’<b>Île Horizon</b>. Personne ne l’a jamais trouvée.",
+ "Ce matin, une bouteille s’est échouée sur la plage du village de Lys. Dedans : une carte… totalement vide. Au dos, un seul mot : « <b>Commence.</b> »",
+ `Toi, capitaine <b>${sH(S.name||'Joueur')}</b>, tu as un navire, <b>${sH(S.shipName||'Le Premier Pas')}</b>, et une carte blanche. Chaque effort réel (une habitude, un mot appris, un objectif) dessine un peu de carte et fait grandir le village. Quel sera ton premier pas ?`];
+function vSlides(arr,last,title){
+  return gcDialog('<div id="vsl"></div>',(o,done)=>{
+    let i=0;const box=o.querySelector('#vsl');
+    const show=()=>{box.innerHTML=`${title?`<h3 style="margin-bottom:10px">${title}</h3>`:''}<p style="font-size:14.5px;line-height:1.65;text-align:left">${arr[i]}</p><p style="font-size:11px;color:var(--text3);margin:12px 0">${arr.length>1?(i+1)+' / '+arr.length:''}</p><div class="faction" style="justify-content:center"><button class="btn btn-primary">${i<arr.length-1?'Suivant':last}</button></div>`;
+      box.querySelector('button').onclick=()=>{if(i<arr.length-1){i++;show()}else done(true)}};
+    show();
+  });
+}
+const vPrologue=()=>vSlides(VPRO(),'Lever l’ancre !','Une carte vide');
+function vJournal(){
+  const n=S.vexp||0,f=VCH.slice(0,n).map(c=>`<b>${c.clue}</b>`);
+  vSlides([VPRO().join('<br><br>'),n?`Indices trouvés : ${f.join(' · ')}.<br><br>Une phrase se dessine… Il en reste ${6-n} à découvrir.`:'Tu n’as encore trouvé aucun indice. Envoie ton navire vers ta première île pour en découvrir un.'],'Fermer','📖 Carnet de bord');
+}
+function vInfoRender(doms,waiting){
+  const el=document.getElementById('vInfo'),n=S.vexp||0,lv=getLv(S.totalXP).l,coins=S.coins||0,c=VCH[n];
+  const slots=VCH.map((x,i)=>`<span class="v-cl${i<n?' on':''}">${i<n?x.clue:'???'}</span>`).join('');
+  let nxt;
+  if(!c)nxt='<p style="font-size:13px;margin-top:10px">🏝️ Tu as trouvé l’<b>Île Horizon</b> ! La carte continue : de nouveaux horizons arriveront.</p>';
+  else{const ok=lv>=c.lvl&&coins>=c.cost,miss=[lv<c.lvl?'niveau '+c.lvl:'',coins<c.cost?(c.cost-coins)+' pièces':''].filter(Boolean).join(' et ');
+    nxt=`<div class="v-nx"><div class="v-r"><span>Niveau</span><b>${Math.min(lv,c.lvl)} / ${c.lvl}</b></div><div class="v-bk"><i style="width:${Math.min(100,lv/c.lvl*100)}%"></i></div><div class="v-r"><span>Pièces</span><b>${Math.min(coins,c.cost)} / ${c.cost}</b></div><div class="v-bk"><i style="width:${Math.min(100,coins/c.cost*100)}%"></i></div><button class="btn btn-primary v-go" ${ok?'':'disabled'} onclick="vSail()">⛵ Envoyer le navire vers ${sH(c.n)}</button>${ok?'':`<p style="font-size:11px;color:var(--text3);margin-top:6px;text-align:center">Il te manque : ${miss}</p>`}</div>`}
+  el.innerHTML=`<div class="card v-log"><div class="card-title">📖 Carnet de bord · ${n?sH(VCH[n-1].n):'Une carte vide'}</div><p style="font-size:13px;line-height:1.55">🎯 <b>Objectif : trouver l’Île Horizon.</b> Elle n’apparaît qu’à celui qui a fait grandir un peu de tout. Chaque île cache un mot de la phrase.</p><div class="v-cls">${slots}</div>${c?`<p style="font-size:12.5px;color:var(--text2);margin-top:12px">Prochaine escale : <b>${sH(c.n)}</b></p>`:''}${nxt}<button class="btn btn-sec" style="width:100%;margin-top:10px" onclick="vJournal()">Relire l’histoire</button></div>`+
+  (!doms.length?`<div class="card"><div class="card-title">🏝️ Ton village t’attend</div><p style="font-size:13px;margin-bottom:12px">Crée une <b>compétence avec un domaine</b> (École, Sport, Mental…) : un équipier arrive et construit son bâtiment ici.</p><button class="btn btn-primary" onclick="sp('competences')">Créer une compétence</button></div>`:
+  `<div class="card"><p style="font-size:12.5px;color:var(--text2);line-height:1.6">Touche un bâtiment pour parler à son gardien. Il grandit avec le <b>niveau de tes compétences</b>. Les zones à vendre s’achètent avec tes pièces.</p>${waiting.length?`<p style="font-size:12px;color:var(--text3);margin-top:8px">En attente d’un terrain : <b>${waiting.map(d=>sH(d.n)).join(', ')}</b>. L’agrandissement arrive avec la prochaine île.</p>`:''}</div>`);
+}
+async function vSail(){
+  const n=S.vexp||0,c=VCH[n]; if(!c)return;
+  if(getLv(S.totalXP).l<c.lvl||(S.coins||0)<c.cost){toast('⛵','Il te manque encore un peu pour partir');return}
+  S.coins-=c.cost;S.vexp=n+1;save();renderCoins();vDraw();
+  const fin=n===5;
+  await vSlides([`Ton navire fend les vagues… et une île sort de la brume : <b>${c.n}</b> !`,c.txt+`<br><br>🧩 Indice ${n+1} / 6 : <b>${c.clue}</b>`,...(fin?['<b>Apprendre. Bouger. Respirer. Partager. Créer… et continuer.</b><br><br>Voilà la phrase qui fait apparaître l’Île Horizon. Tu l’as dessinée toi-même, un effort après l’autre. L’histoire n’est pas finie : de nouveaux horizons t’attendent.']:[])],'Continuer','🗺️ Nouvelle île');
+  vDraw();
+}
+
+</script>
+<script>
+/* ===== v20 : apprentissage corrige, dossiers emoji, domaines modifiables, ordre des taches, mode concentration ===== */
+let _vKey=null;
+const dfIcon=id=>(S.deckFolders.find(f=>f.id===id)||{}).emoji||'📁';
+const tsort=(a,b)=>((a.ord??1e9)-(b.ord??1e9))||(a.time||'').localeCompare(b.time||'');
+
+/* --- Reponses : comparaison tolerante (accents, majuscules, emojis, articles, petites fautes) --- */
+const normA=t=>String(t||'').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+const noArt=t=>t.replace(/^(de|het|een|le|la|les|l|un|une|the|a|an|el|los|las|der|die|das)\s+/,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function okAns(ans,cor){
+  const a=normA(ans);if(!a)return 0;
+  const alts=[normA(cor),...String(cor).split(/\s*[\/;,]\s*/).map(normA)].filter(Boolean);
+  for(const x of alts)for(const[u,v]of[[a,x],[noArt(a),noArt(x)]]){if(u&&u===v)return 2;const tol=v.length>=9?2:v.length>=5?1:0;if(tol&&lev(u,v)<=tol)return 1}
+  return 0;
+}
+checkInterro=function(){
+  const c=studyCards[studyIdx],inp=document.getElementById('interroInput'),fb=document.getElementById('interroFeedback');
+  if(!c||!inp||!fb||inp.disabled)return;
+  const r=okAns(inp.value,c.back),ok=r>0;
+  fb.innerHTML=ok?`<div style="color:var(--green);font-weight:600;font-size:14px">✓ ${r===1?'Presque parfait ! ':'Correct ! '}Réponse : ${sH(c.back)}</div>`:`<div style="color:var(--red);font-size:14px">✗ Bonne réponse : <strong>${sH(c.back)}</strong></div>`;
+  if(ok)quizScore++; inp.disabled=true; setTimeout(()=>nextCard(false),1500);
+};
+revealInterro=function(){
+  const c=studyCards[studyIdx],fb=document.getElementById('interroFeedback'),inp=document.getElementById('interroInput');if(!c||!fb)return;
+  fb.innerHTML=`<div style="color:var(--orange);font-size:14px">Réponse : <strong>${sH(c.back)}</strong></div>`;if(inp)inp.disabled=true;setTimeout(()=>nextCard(false),1800);
+};
+
+/* --- Domaines modifiables --- */
+function editDomain(key){
+  const d=domainsList().find(x=>x.key===key); if(!d)return;
+  const m=(S.vmap||{})[key],T=['Bibliothèque (langues, études)','Dojo (sport)','Cabane et temple (mental)','Auberge (famille, amis)'];
+  gcDialog(`<h3 style="margin-bottom:12px">✎ Modifier le domaine</h3><label class="fl" style="display:block;text-align:left">Nom du domaine</label><input class="fi" id="edN" maxlength="24" value="${sH(d.n)}">${m?`<label class="fl" style="display:block;text-align:left;margin-top:12px">Bâtiment dans le village</label><select class="fi fi-sel" id="edT">${T.map((n,i)=>`<option value="${i}"${m.t===i?' selected':''}>${n}</option>`).join('')}</select>`:''}<div class="faction" style="justify-content:center;margin-top:16px"><button class="btn btn-sec" data-v="0">Annuler</button><button class="btn btn-primary" data-v="1">Enregistrer</button></div>`,(o,done)=>{
+    o.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>done(b.dataset.v==='1'?{n:o.querySelector('#edN').value.trim(),t:o.querySelector('#edT')?+o.querySelector('#edT').value:null}:null));
+  }).then(r=>{
+    if(!r||!r.n)return;
+    const nk=normD(r.n);S.skills.forEach(k=>{if(normD(k.tree)===key)k.tree=r.n});
+    if(S.vmap&&S.vmap[key]){const v=S.vmap[key];if(nk!==key){if(!S.vmap[nk])S.vmap[nk]=v;delete S.vmap[key]}
+      const cur=S.vmap[nk]||v;if(r.t!==null&&cur&&r.t!==cur.t){const other=Object.values(S.vmap).find(x=>x!==cur&&x.t===r.t);if(other)other.t=cur.t;cur.t=r.t}}
+    if(skDom===key)skDom=nk;
+    save();try{updateUI()}catch(e){}renderSkillTree();vDraw();toast('✅','Domaine modifié');
+  });
+}
+
+/* --- Dossiers de decks avec emoji --- */
+const DF_EMOJIS=['📚','🇬🇧','🇳🇱','🗣️','🧠','✏️','📝','🎯'];
+function dfForm(title,name,emoji){
+  return gcDialog(`<h3 style="margin-bottom:12px">${title}</h3><div style="display:flex;gap:8px"><input class="fi" id="dfE" maxlength="6" value="${sH(emoji||'📁')}" style="width:70px;text-align:center;font-size:22px"><input class="fi" id="dfN" maxlength="30" value="${sH(name||'')}" placeholder="Nom du dossier" style="flex:1"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">${DF_EMOJIS.map(e=>`<button type="button" class="df-pick" data-e="${e}">${e}</button>`).join('')}</div><div class="faction" style="justify-content:center"><button class="btn btn-sec" data-v="0">Annuler</button><button class="btn btn-primary" data-v="1">OK</button></div>`,(o,done)=>{
+    o.querySelectorAll('.df-pick').forEach(b=>b.onclick=()=>{o.querySelector('#dfE').value=b.dataset.e});
+    o.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>done(b.dataset.v==='1'?{n:o.querySelector('#dfN').value.trim(),e:o.querySelector('#dfE').value.trim()||'📁'}:null));
+    o.querySelector('#dfN').focus();
+  });
+}
+manageDeckFolders=function(){
+  gcDialog(`<h3 style="margin-bottom:12px">Dossiers de decks</h3><div id="dfList"></div><div class="faction" style="justify-content:center;margin-top:12px"><button class="btn btn-sec" data-a="close">Fermer</button><button class="btn btn-primary" data-a="add">+ Nouveau dossier</button></div>`,(o,done)=>{
+    const list=o.querySelector('#dfList');
+    const draw=()=>{list.innerHTML=S.deckFolders.length?S.deckFolders.map(f=>`<div class="df-row"><span>${f.emoji||'📁'} ${sH(f.name)} <small>(${S.decks.filter(d=>d.folderId===f.id).length})</small></span><span><button data-r="${f.id}">✎</button><button data-d="${f.id}">✕</button></span></div>`).join(''):'<p style="color:var(--text3);font-size:12px;text-align:center">Aucun dossier pour l’instant.</p>'};
+    o.addEventListener('click',async e=>{
+      const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.a==='close')done(true);
+      else if(b.dataset.a==='add'){const r=await dfForm('Nouveau dossier','','📁');if(r&&r.n){S.deckFolders.push({id:uid(),name:r.n,emoji:r.e});save();draw()}}
+      else if(b.dataset.r){const f=S.deckFolders.find(x=>x.id===b.dataset.r),r=await dfForm('Modifier le dossier',f.name,f.emoji);if(r&&r.n){f.name=r.n;f.emoji=r.e;save();draw()}}
+      else if(b.dataset.d){if(await gcAsk('Supprimer ce dossier ? Tes decks seront conservés, sans dossier.')){S.decks.forEach(d=>{if(d.folderId===b.dataset.d)d.folderId=''});S.deckFolders=S.deckFolders.filter(x=>x.id!==b.dataset.d);save();draw()}}
+    });
+    draw();
+  }).then(()=>renderDecks());
+};
+
+/* --- Ordre des taches --- */
+function moveTask(id,d){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  const day=S.tasks.filter(x=>x.date===t.date).sort(tsort),i=day.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=day.length)return;
+  [day[i],day[j]]=[day[j],day[i]];day.forEach((x,k)=>x.ord=k);save();renderPlan();
+  const dm=document.getElementById('dayModal');if(dm&&dm.classList.contains('open'))renderDayModal();
+}
+
+/* --- Mode concentration --- */
+let _fc=null;
+const fcFmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const fcTask=()=>_fc&&S.tasks.find(t=>t.id===_fc.ids[_fc.i]);
+function fcBeep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.8);o.start();o.stop(a.currentTime+.8)}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
+function startFocus(dk){
+  dk=dk||today();const list=S.tasks.filter(t=>t.date===dk&&!t.done).sort(tsort);
+  if(!list.length){toast('🎯','Aucune tâche à faire ce jour-là');return}
+  const dm=document.getElementById('dayModal');if(dm&&dm.classList.contains('open'))closeModal('dayModal');
+  _fc={ids:list.map(t=>t.id),i:0,mins:S.focusMin||25,left:0,tot:0,run:false,started:false,over:false,done:0,sec:0,t0:0,end:0};
+  const old=document.getElementById('focusOv');if(old)old.remove();
+  const o=document.createElement('div');o.id='focusOv';document.body.appendChild(o);
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{_fc&&(_fc.wl=w)}).catch(()=>{})}catch(e){}
+  fcArm();fcRender();_fc.tick=setInterval(fcTick,250);
+}
+function fcArm(){_fc.left=_fc.tot=_fc.mins*60;_fc.run=false;_fc.started=false;_fc.over=false}
+function fcAcc(){if(_fc.run){_fc.sec+=(Date.now()-_fc.t0)/1000;_fc.t0=Date.now()}}
+function fcTick(){
+  if(!_fc||!_fc.run)return;
+  const rem=Math.max(0,Math.round((_fc.end-Date.now())/1000));_fc.left=rem;
+  const t=document.getElementById('fcTime'),a=document.getElementById('fcArc');if(t)t.textContent=fcFmt(rem);if(a)a.setAttribute('stroke-dashoffset',565.5*(1-rem/_fc.tot));
+  if(rem<=0){fcAcc();_fc.run=false;_fc.over=true;fcBeep();fcRender()}
+}
+function fcStart(){if(_fc.left<=0)fcArm();_fc.started=true;_fc.run=true;_fc.over=false;_fc.t0=Date.now();_fc.end=Date.now()+_fc.left*1000;fcRender()}
+function fcPause(){fcAcc();_fc.left=Math.max(0,Math.round((_fc.end-Date.now())/1000));_fc.run=false;fcRender()}
+function fcDur(m){_fc.mins=S.focusMin=m;save();fcArm();fcRender()}
+function fcMore(){_fc.left=300;_fc.tot=300;_fc.over=false;fcStart()}
+function fcDone(){fcAcc();const t=fcTask();if(t&&!t.done)toggleTask(t.id);_fc.done++;fcNext()}
+function fcSkip(){fcAcc();fcNext()}
+function fcNext(){_fc.i++;if(_fc.i>=_fc.ids.length){fcFinish();return}fcArm();fcRender()}
+function fcFinish(){
+  const o=document.getElementById('focusOv'),m=Math.round(_fc.sec/60);S.focusTotal=(S.focusTotal||0)+m;save();
+  o.innerHTML=`<div style="font-size:54px">🎉</div><h2 class="fc-task">Bravo !</h2><p class="fc-msg">${_fc.done} tâche${_fc.done>1?'s':''} accomplie${_fc.done>1?'s':''} · ${m} min de concentration</p><button class="btn btn-primary fc-big" onclick="fcQuit()">Fermer</button>`;
+  try{cfAt(null,90,true)}catch(e){}
+}
+function fcQuit(){
+  if(!_fc)return;if(_fc.i<_fc.ids.length){fcAcc();S.focusTotal=(S.focusTotal||0)+Math.round(_fc.sec/60);save()}
+  clearInterval(_fc.tick);try{_fc.wl&&_fc.wl.release()}catch(e){}
+  const o=document.getElementById('focusOv');if(o)o.remove();_fc=null;try{updateUI();renderPlan()}catch(e){}
+}
+function fcRender(){
+  const o=document.getElementById('focusOv');if(!o||!_fc)return;
+  const t=fcTask(),n=_fc.ids.length,st=_fc.over?'over':_fc.run?'run':_fc.started?'pause':'ready',nx=S.tasks.find(x=>x.id===_fc.ids[_fc.i+1]);
+  o.innerHTML=`<button class="fc-x" onclick="fcQuit()">✕</button><div class="fc-top">Concentration · ${_fc.i+1} / ${n}</div><h2 class="fc-task">${sH(t.name)}</h2><div class="fc-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle id="fcArc" cx="100" cy="100" r="90" fill="none" stroke="#f5c842" stroke-width="10" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="${565.5*(1-_fc.left/_fc.tot)}" transform="rotate(-90 100 100)"/></svg><div id="fcTime">${fcFmt(_fc.left)}</div></div>`+
+   (st==='ready'?`<div class="fc-dur">${[15,25,45,60].map(m=>`<button class="${_fc.mins===m?'on':''}" onclick="fcDur(${m})">${m} min</button>`).join('')}</div><button class="btn btn-primary fc-big" onclick="fcStart()">▶ Démarrer</button>`:st==='run'?`<button class="btn btn-sec fc-big" onclick="fcPause()">⏸ Pause</button>`:st==='pause'?`<button class="btn btn-primary fc-big" onclick="fcStart()">▶ Reprendre</button>`:`<p class="fc-msg">⏰ Temps écoulé !</p><button class="btn btn-sec fc-big" onclick="fcMore()">+ 5 min</button>`)+
+   `<div class="fc-row"><button class="btn btn-green" onclick="fcDone()">✓ Terminé</button><button class="btn btn-sec" onclick="fcSkip()">Passer ›</button></div>${nx?`<p class="fc-next">Ensuite : ${sH(nx.name)}</p>`:''}`;
+}
+renderDecks();
 
 </script>
 </body>
