@@ -562,6 +562,68 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
 .fc-ring{position:relative;width:230px;height:230px}.fc-ring svg{width:100%;height:100%}#fcTime{position:absolute;inset:0;display:grid;place-items:center;font:700 46px 'Plus Jakarta Sans',sans-serif}
 .fc-dur{display:flex;gap:8px}.fc-dur button{background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:18px;padding:7px 14px;font-weight:600;cursor:pointer}.fc-dur button.on{border-color:var(--gold);color:var(--gold)}
 .fc-big{min-width:200px;padding:14px 22px;font-size:16px}.fc-row{display:flex;gap:10px}.fc-msg{font-size:16px;color:var(--text2)}.fc-next{font-size:12px;color:var(--text3)}
+
+/* ===== v21 cartes a collectionner ===== */
+.td-card{background:var(--bg2);border:1px solid rgba(245,200,66,.3);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.td-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:16px}.td-h span{font-size:26px}
+.td-l{font-size:13px;color:var(--text2);margin:4px 0}.td-l b{color:var(--text)}.td-go{width:100%;margin-top:12px}.td-go:disabled{opacity:.5}
+.td-warn{margin-top:8px;font-size:12px;color:var(--orange);background:rgba(251,146,60,.08);border-radius:10px;padding:8px 10px}.td-warn button{margin-left:6px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:8px;padding:3px 8px;cursor:pointer}
+.dk-acts{display:flex;gap:6px;margin-bottom:10px}.dk-acts button{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:10px;padding:8px 4px;font:600 11.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.ap-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ap-t{font-size:12.5px;color:var(--text2)}
+.ap-card{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:28px 18px;text-align:center;margin:16px 0}
+.ap-em{font-size:56px;margin-bottom:6px}.ap-w{font:700 clamp(26px,7.5vw,36px) 'Cinzel',serif;color:var(--gold);overflow-wrap:anywhere}.ap-tr{font-size:clamp(20px,6vw,26px);margin-top:10px}
+.ap-say{margin-top:10px}.ap-hint{text-align:center;font-size:12px;color:var(--text3);margin-bottom:12px}.ap-next{width:100%;margin-top:10px}
+.ap-opts{display:flex;flex-direction:column;gap:10px}.ap-opt{background:var(--bg2);border:1px solid var(--border2);color:var(--text);border-radius:14px;padding:15px;font-size:16px;text-align:center;cursor:pointer}
+.ap-opt.good{background:rgba(52,211,153,.18);border-color:var(--green)}.ap-opt.bad{background:rgba(248,113,113,.14);border-color:var(--red)}
+.ap-fb{text-align:center;font-size:14px;margin:12px 0 4px;color:var(--text2)}.ap-fb.ok{color:var(--green)}
+#dkPanel{position:fixed;inset:0;z-index:3400;background:var(--bg);overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px}
+.dp-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.dp-tt{font:700 18px 'Cinzel',serif;color:var(--gold)}
+.dp-list{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.dp-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.dp-mst{font-size:12px;color:var(--gold);font-weight:700}
+.dp-acts{display:flex;gap:8px;margin-top:10px}.dp-acts button:not(.btn){background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:10px;padding:8px 12px;cursor:pointer}
+.dp-new{display:flex;gap:8px;margin:14px 0}.dp-tg{font-size:13px;color:var(--text2)}.dp-tg button{margin-left:6px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer}
+.dp-sum{font-size:14px;margin-bottom:10px}.dp-leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:10.5px;color:var(--text3)}
+.dp-leg span{display:flex;align-items:center;gap:4px}.dp-leg i{font-style:normal;font-weight:800;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;background:var(--rc);color:#0a0c14}
+.dp-lh{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:16px 0 8px}
+.al-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.al-c{position:relative;background:linear-gradient(160deg,var(--bg3),var(--bg2));border:2px solid var(--rc);border-radius:14px;padding:12px 6px 10px;text-align:center;min-height:116px;display:flex;flex-direction:column;justify-content:center;gap:3px;box-shadow:0 0 12px -6px var(--rc)}
+.al-r{position:absolute;top:-8px;left:-6px;font-style:normal;font-weight:800;font-size:11px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--rc);color:#0a0c14}
+.al-e{font-size:30px}.al-c b{font-size:12.5px;overflow-wrap:anywhere}.al-c small{font-size:10.5px;color:var(--text2);overflow-wrap:anywhere}
+.al-c.lock{border:2px dashed var(--border2);background:var(--bg2);box-shadow:none}.al-c.lock .al-e{filter:grayscale(1) brightness(.5);font-weight:800;color:var(--text3)}
+
+/* ===== v22 paquets, cartes, albums ===== */
+.lh-tabs{margin-bottom:18px}
+.pk-wrap{text-align:center;padding:6px 0 20px}.pk-wrap h3{font:700 20px 'Cinzel',serif;color:var(--gold);margin:14px 0 4px}
+.pk-pack{width:190px;margin:8px auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6));cursor:pointer;animation:pkf 3.2s ease-in-out infinite}.pk-pack.big{width:min(62vw,250px)}.pk-pack.dim{filter:grayscale(1) brightness(.55);animation:none;cursor:default}
+@keyframes pkf{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.pk-pack.tear{animation:pkt .78s ease forwards}@keyframes pkt{20%{transform:rotate(-6deg) scale(1.05)}40%{transform:rotate(6deg) scale(1.08)}60%{transform:rotate(-4deg) scale(1.1);filter:brightness(1.4)}100%{transform:scale(1.5) translateY(-30px);opacity:0}}
+.pk-sub{font-size:13px;color:var(--text2);margin:6px 0 14px}.pk-hint{color:var(--text3)}.pk-open{min-width:230px;padding:14px 22px;font-size:16px}.pk-warn{font-size:12px;color:var(--orange);margin-top:12px}.pk-warn button{margin-left:6px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:8px;padding:3px 8px;cursor:pointer}
+.pk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.pk-cnt{font-size:15px;color:var(--text2)}.pk-cnt b{color:var(--green);font-size:20px}
+.pk-btn{display:block;width:min(84vw,320px);margin:14px auto 0;padding:14px;font-size:16px}.pk-row{display:flex;gap:10px;width:min(84vw,320px);margin:14px auto 0}.pk-row .btn{flex:1;padding:14px}.pk-res{text-align:center;margin-top:14px;font-size:15px;font-weight:600;color:var(--gold)}
+.kc-wrap{display:flex;justify-content:center;margin:6px 0 0}
+.kc{--rc:#9aa3b8;width:min(84vw,320px);aspect-ratio:11/16;border-radius:26px;background:#141a30;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 18%,#101528),#101528);border:2px solid var(--rc);box-shadow:0 0 34px -10px var(--rc);display:flex;flex-direction:column;overflow:hidden;position:relative;animation:kcIn .35s ease}
+@keyframes kcIn{from{transform:translateY(22px) scale(.95);opacity:0}}
+.kc-art{flex:0 0 40%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 42%,#2a3050,#161b30);background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--rc) 42%,#101528),color-mix(in srgb,var(--rc) 12%,#101528))}
+.kc-e{font-size:clamp(60px,21vw,92px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}.kc-b{position:absolute;top:12px;left:12px;font-style:normal;font-weight:800;font-size:15px;background:var(--rc);color:#0a0c14;border-radius:10px;padding:4px 11px}
+.kc-body{flex:1;padding:12px 16px 4px;overflow:auto}.kc-w{font:800 clamp(21px,6.4vw,27px) 'Plus Jakarta Sans',sans-serif;line-height:1.2}.kc-t{font-size:clamp(16px,4.8vw,20px);color:var(--text2);margin-top:3px}
+.kc-x{margin-top:10px;font-size:13.5px;line-height:1.5;font-style:italic}.kc-x b{color:var(--rc)}.kc-x small{display:block;font-style:normal;color:var(--text3);margin-top:3px}.kc-no{color:var(--text3);font-size:12px}.kc-hide{margin-top:16px;font-size:13px;color:var(--text3)}
+.kc-f{display:flex;justify-content:space-between;padding:9px 16px 13px;border-top:1px solid var(--border2);font-size:12.5px;color:var(--text2)}
+.kc-up{animation:kcUp .9s ease}@keyframes kcUp{30%{transform:scale(1.04);box-shadow:0 0 60px 0 var(--rc)}}.kc-new{--rc:#9aa3b8}
+.cl-deck{margin-bottom:22px}.cl-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.cl-h span{font-size:24px}.cl-h b{font:700 17px 'Cinzel',serif}.cl-h small{margin-left:auto;color:var(--text3)}
+.alb-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.alb{text-align:left;color:var(--text);border:0;border-radius:16px;padding:16px 14px 14px;min-height:110px;cursor:pointer;background:linear-gradient(150deg,var(--ac),#10142a 140%);box-shadow:0 8px 18px -10px var(--ac)}
+.alb-t{font-weight:800;font-size:14px;line-height:1.25;margin-bottom:8px}.alb-m{font-size:12px;opacity:.85;margin-bottom:8px}.alb .bk{background:rgba(0,0,0,.3)}.alb .bk i{background:#fff}
+.mc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mc{--rc:#9aa3b8;position:relative;aspect-ratio:11/16;border-radius:14px;border:2px solid var(--rc);background:linear-gradient(180deg,#1b2140,#101528);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;cursor:pointer;box-shadow:0 0 14px -8px var(--rc)}
+.mc-e{font-size:34px}.mc b{font-size:12px;overflow-wrap:anywhere;line-height:1.15}.mc small{font-size:10.5px;color:var(--text2);overflow-wrap:anywhere}.mc-b{position:absolute;top:-8px;left:-6px;font-style:normal;font-weight:800;font-size:11px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--rc);color:#0a0c14}
+.mc.lock{border:2px dashed var(--border2);background:var(--bg2);box-shadow:none}.mc.lock .mc-e{filter:grayscale(1) brightness(.5);color:var(--text3);font-weight:800}
+#cdOv{position:fixed;inset:0;z-index:3600;background:rgba(5,7,14,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#alOv{position:fixed;inset:0;z-index:3450;background:var(--bg);overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px}
+.pl-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:16px}.pl-row{display:flex;gap:8px;flex-wrap:wrap}.pl-hint{font-size:12px;color:var(--text3);margin:10px 0}.pl-rk summary{font-size:12.5px;cursor:pointer;color:var(--text2)}.pl-rk p{font-size:12px;color:var(--text3);margin-top:8px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.pk-pack,.kc,.kc-up,.pk-pack.tear{animation:none!important}}
+
+/* ===== v22b finitions ===== */
+.pk-btn,.pk-open,.pk-row .btn,.ap-next{text-align:center;justify-content:center}
+.kc .say{width:28px;height:28px;font-size:13px;margin:0 0 0 6px;vertical-align:middle;display:inline-grid;place-items:center;padding:0}
+.kc-w .say{margin-left:8px}
 </style>
 </head>
 <body>
@@ -722,7 +784,7 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
 
 <!-- APPRENTISSAGE -->
 <div class="page" id="page-apprentissage">
-  <div class="ph"><div class="ph-left"><h2>Apprentissage <span class="coin-pill-sm">🪙 <span class="coin-n">0</span></span></h2><p>Flashcards, quiz, interros — ton Quizlet personnel</p></div><div style="display:flex;gap:8px"><button class="btn btn-sec" onclick="manageDeckFolders()">📁 Dossiers</button><button class="btn btn-primary" onclick="openModal('addDeckModal')">+ Nouveau deck</button></div></div>
+  <div class="ph"><div class="ph-left"><h2>Apprentissage <span class="coin-pill-sm">🪙 <span class="coin-n">0</span></span></h2><p>Ouvre ton paquet du jour</p></div><div id="lrnHdrBtns" style="display:none;gap:8px"><button class="btn btn-sec" onclick="manageDeckFolders()">📁 Dossiers</button><button class="btn btn-primary" onclick="openModal('addDeckModal')">+ Nouveau deck</button></div></div>
   <div id="learnDeckList"></div>
   <div id="learnStudyView" style="display:none"></div>
 </div>
@@ -980,7 +1042,10 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
   <input type="hidden" id="eCardIdx">
   <div class="fg"><label class="fl">Recto — Question / Terme</label><textarea class="fi fi-ta" id="cardFront" style="min-height:90px" placeholder="Question, mot, concept..."></textarea></div>
   <div class="fg"><label class="fl">Verso — Réponse / Définition</label><textarea class="fi fi-ta" id="cardBack" style="min-height:90px" placeholder="Réponse, définition..."></textarea></div>
+  <div class="fg"><label class="fl">Liste</label><select class="fi fi-sel" id="cardList"></select></div>
   <div class="fg"><label class="fl">Emoji pour retenir (optionnel)</label><input class="fi" id="cardEmoji" maxlength="8" placeholder="Ex : 🐱"></div>
+  <div class="fg"><label class="fl">Phrase d’exemple (optionnel)</label><input class="fi" id="cardEx" maxlength="200" placeholder="Ex : De vader leest de krant."></div>
+  <div class="fg"><label class="fl">Traduction de la phrase (optionnel)</label><input class="fi" id="cardExT" maxlength="200" placeholder="Ex : Le père lit le journal."></div>
   <div class="fg"><label class="fl">Étiquette (optionnel)</label><input class="fi" id="cardTag" placeholder="Ex: Chapitre 1, Verbes..."></div>
   <div class="faction"><button class="btn btn-sec" onclick="closeModal('addCardModal')">Annuler</button><button class="btn btn-primary" onclick="saveCard()">💾 Sauvegarder</button></div>
 </div></div>
@@ -990,10 +1055,11 @@ body{background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
 <div class="modal w600">
   <span class="mclose" onclick="closeModal('bulkImportModal')">✕</span>
   <h3>📋 Import rapide</h3>
-  <p style="font-size:12px;color:var(--text2);margin-bottom:10px">Une carte par ligne, avec une <b>tabulation</b>, un <b>;</b> ou un <b>-</b> entre le terme et la définition. Tu peux ajouter un <b>emoji en 3e colonne</b> (mot ; traduction ; 🐱).</p><p style="font-size:11px;color:var(--text3);margin-bottom:14px">Depuis Quizlet (sur le site) : ••• → Exporter → « Tab » entre terme et définition, « Nouvelle ligne » entre les lignes → Copier le texte, puis colle ici.</p>
+  <p style="font-size:12px;color:var(--text2);margin-bottom:10px">Une carte par ligne, avec une <b>tabulation</b>, un <b>;</b> ou un <b>-</b> entre le terme et la définition. Colonnes : <b>mot ; traduction ; emoji ; phrase d’exemple ; traduction de la phrase</b> (tout ce qui suit les deux premières est facultatif).</p><p style="font-size:11px;color:var(--text3);margin-bottom:14px">Depuis Quizlet (sur le site) : ••• → Exporter → « Tab » entre terme et définition, « Nouvelle ligne » entre les lignes → Copier le texte, puis colle ici.</p>
   <details style="margin-bottom:14px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px"><summary style="cursor:pointer;font-size:12.5px;font-weight:600">📸 Tu as une feuille de vocabulaire en photo ?</summary>
     <p style="font-size:11.5px;color:var(--text2);margin:10px 0;line-height:1.6">1. Choisis la langue. 2. Copie le message. 3. Colle-le dans Claude (ou une autre IA) avec la photo de ta feuille. 4. Copie la liste qu’elle te renvoie et colle-la plus bas : chaque mot arrive avec son emoji.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><select class="fi fi-sel" id="sheetLang" style="flex:1;min-width:150px"><option value="néerlandais">Néerlandais → français</option><option value="anglais">Anglais → français</option></select><button class="btn btn-primary" onclick="copySheetPrompt()">📋 Copier le message</button></div></details>
+  <div class="fg"><label class="fl">Ajouter à la liste</label><select class="fi fi-sel" id="bulkList" onchange="bulkListChg()"></select><input class="fi" id="bulkListName" placeholder="Nom de la nouvelle liste (ex : Chapitre 1 : la famille)" style="display:none;margin-top:8px"></div>
   <div class="fg"><label class="fl">Mode</label><select class="fi fi-sel" id="importMode"><option value="pairs">Paires (Q ; R)</option><option value="vocab">Vocabulaire (Mot : Définition)</option><option value="auto">Auto depuis texte libre</option></select></div>
   <div class="fg"><textarea class="fi fi-ta" id="bulkText" style="min-height:180px;font-size:12px;font-family:monospace" placeholder="Colle ton texte ici..."></textarea></div>
   <div id="importPreview" style="display:none;margin-bottom:12px"><div class="card-title">Aperçu</div><div id="importPreviewList" style="max-height:130px;overflow-y:auto"></div></div>
@@ -1857,7 +1923,7 @@ function renderDecks(){
   }).join('');
 }
 
-function openCardAdd(deckId){ document.getElementById('eCardDeckId').value=deckId; document.getElementById('eCardIdx').value=''; document.getElementById('cardFront').value=''; document.getElementById('cardBack').value=''; document.getElementById('cardTag').value=''; if(document.getElementById('cardEmoji'))document.getElementById('cardEmoji').value=''; document.getElementById('cardModalT').textContent='➕ Nouvelle Carte'; openModal('addCardModal'); }
+function openCardAdd(deckId){ document.getElementById('eCardDeckId').value=deckId; document.getElementById('eCardIdx').value=''; document.getElementById('cardFront').value=''; document.getElementById('cardBack').value=''; document.getElementById('cardTag').value=''; if(document.getElementById('cardEmoji'))document.getElementById('cardEmoji').value=''; fillCardList(''); if(document.getElementById('cardEx')){document.getElementById('cardEx').value='';document.getElementById('cardExT').value=''} document.getElementById('cardModalT').textContent='➕ Nouvelle Carte'; openModal('addCardModal'); }
 function openBulkImport(deckId){ document.getElementById('eCardDeckId').value=deckId; document.getElementById('bulkText').value=''; document.getElementById('importPreview').style.display='none'; importedCards=[]; openModal('bulkImportModal'); }
 
 function showDeckCards(deckId){
@@ -1895,14 +1961,14 @@ function showDeckCards(deckId){
 }
 
 function toggleMastered(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(dk&&dk.cards[idx]){dk.cards[idx].mastered=!dk.cards[idx].mastered;save();showDeckCards(deckId);} }
-function editCard(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(!dk||!dk.cards[idx]) return; const c=dk.cards[idx]; document.getElementById('eCardDeckId').value=deckId; document.getElementById('eCardIdx').value=idx; document.getElementById('cardFront').value=c.front; document.getElementById('cardBack').value=c.back; document.getElementById('cardTag').value=c.tag||''; document.getElementById('cardEmoji').value=c.emoji||''; document.getElementById('cardModalT').textContent='✎ Modifier'; openModal('addCardModal'); }
+function editCard(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(!dk||!dk.cards[idx]) return; const c=dk.cards[idx]; document.getElementById('eCardDeckId').value=deckId; document.getElementById('eCardIdx').value=idx; document.getElementById('cardFront').value=c.front; document.getElementById('cardBack').value=c.back; document.getElementById('cardTag').value=c.tag||''; document.getElementById('cardEmoji').value=c.emoji||''; fillCardList(c.list); document.getElementById('cardEx').value=c.ex||''; document.getElementById('cardExT').value=c.exT||''; document.getElementById('cardModalT').textContent='✎ Modifier'; openModal('addCardModal'); }
 function deleteCard(deckId,idx){ const dk=S.decks.find(d=>d.id===deckId); if(dk&&dk.cards){dk.cards.splice(idx,1);save();showDeckCards(deckId);} }
 async function deleteDeck(id){ if(!(await gcAsk('Supprimer ce deck et ses cartes ?'))) return; S.decks=S.decks.filter(d=>d.id!==id); save(); closeDeck(); renderDecks(); }
 function closeDeck(){ const sv=document.getElementById('learnStudyView'); const dl=document.getElementById('learnDeckList'); if(sv) sv.style.display='none'; if(dl) dl.style.display='block'; studyDeckId=null; renderDecks(); }
 
 function parseImportText(text,mode){
   const lines=text.split('\n').map(l=>l.trim()).filter(l=>l.length>0); let cards=[];
-  if(mode==='pairs'||mode==='vocab'){ lines.forEach(line=>{const sep=line.includes('\t')?'\t':line.includes(';')?';':line.includes(' - ')?' - ':line.includes(':')&&line.indexOf(':')<line.length/2?':':null;if(sep){const parts=line.split(sep);if(parts.length>=2){const raw=parts.slice(),p=parts.map(x=>x.trim()),isEmo=x=>x.length>0&&/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(x);let em='';if(p.length>=3&&isEmo(p[p.length-1])){em=p.pop().replace(/\s+/g,'');raw.pop();}cards.push({front:p[0],back:raw.slice(1).join(sep).trim(),tag:'',emoji:em,mastered:false});}}}); }
+  if(mode==='pairs'||mode==='vocab'){ lines.forEach(line=>{const sep=line.includes('\t')?'\t':line.includes(';')?';':line.includes(' - ')?' - ':line.includes(':')&&line.indexOf(':')<line.length/2?':':null;if(sep){const parts=line.split(sep);if(parts.length>=2){const p=parts.map(x=>x.trim()),isEmo=x=>x.length>0&&/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u.test(x);let em='',ex='',exT='';p.slice(2).forEach(x=>{if(!x)return;if(isEmo(x)&&!em)em=x.replace(/\s+/g,'');else if(!ex)ex=x;else if(!exT)exT=x});cards.push({front:p[0],back:p[1],tag:'',emoji:em,ex:ex,exT:exT,mastered:false});}}}); }
   else{ const sents=text.match(/[^.!?]+[.!?]+/g)||[]; sents.forEach((s,i)=>{if(s.trim().length>10)cards.push({front:'Que dit la phrase '+(i+1)+' ?',back:s.trim(),tag:'Auto',mastered:false});}); lines.forEach(line=>{if(line.includes(':')){const parts=line.split(':');if(parts.length===2&&parts[0].trim().length<50)cards.push({front:parts[0].trim(),back:parts[1].trim(),tag:'Auto',mastered:false});}});}
   return cards;
 }
@@ -2144,7 +2210,7 @@ function saveCard(){
   const dk=S.decks.find(d=>d.id===deckId); if(!dk) return;
   if(!dk.cards) dk.cards=[];
   const idx=document.getElementById('eCardIdx').value;
-  const card={id:uid(),front,back,tag:document.getElementById('cardTag').value,emoji:(document.getElementById('cardEmoji')||{value:''}).value.trim(),mastered:idx!==''?!!dk.cards[parseInt(idx)].mastered:false};
+  const card={id:uid(),front,back,tag:document.getElementById('cardTag').value,emoji:(document.getElementById('cardEmoji')||{value:''}).value.trim(),ex:(document.getElementById('cardEx')||{value:''}).value.trim(),exT:(document.getElementById('cardExT')||{value:''}).value.trim(),list:(document.getElementById('cardList')||{value:''}).value,mastered:idx!==''?!!dk.cards[parseInt(idx)].mastered:false};
   if(idx!==''){dk.cards[parseInt(idx)]={...dk.cards[parseInt(idx)],...card};}
   else dk.cards.push(card);
   closeModal('addCardModal'); save();
@@ -2863,7 +2929,7 @@ renderDecks=function(){
   const loose=all.filter(d=>!dfName(d.folderId)).length;
   const chip=(k,l)=>`<button class="${deckFilter===k?'on':''}" onclick="setDeckFilter('${k}')">${l}</button>`;
   const chips=S.deckFolders.length?`<div class="sk-tabs" style="margin-bottom:10px">${chip('all','Tous ('+all.length+')')}${S.deckFolders.map(f=>chip(f.id,(f.emoji||'📁')+' '+sH(f.name)+' ('+all.filter(d=>d.folderId===f.id).length+')')).join('')}${loose&&loose<all.length?chip('none','Sans dossier ('+loose+')'):''}</div>`:'';
-  el.innerHTML=chips+sideCtl()+el.innerHTML;
+  el.innerHTML=(typeof todayHTML==='function'?todayHTML():'')+chips+sideCtl()+el.innerHTML;
   renderCoins();
 };
 function manageDeckFolders(){
@@ -2950,8 +3016,7 @@ renderStudyCard=function(){
   _rSC();
   if(studySrs&&studyIdx>=studyCards.length){
     const dk=S.decks.find(d=>d.id===studyDeckId),el=_g('learnStudyView'); if(!dk||!el)return;
-    const{due,nw}=srsStats(dk),more=due+Math.min(nw,newPer());
-    if(more)el.innerHTML+=`<div style="text-align:center;margin-top:12px"><button class="btn btn-gold" onclick="startStudy('${studyDeckId}','revision')">🧠 Encore ${more} carte${more>1?'s':''}</button></div>`;
+    endChain(dk,el);
   }
 };
 const _nC=nextCard;
@@ -3007,7 +3072,7 @@ const rhythmCtl=()=>{const v=newPer();return`<div class="side-ctl"><span>Nouvell
 function setNewPer(n){S.newPerSession=n;save();renderDecks()}
 function copySheetPrompt(){
   const l=_g('sheetLang').value;
-  const t=`Voici la photo d’une feuille de vocabulaire (${l} → français). Transforme-la en liste pour une appli de révision.\nFormat EXACT, une ligne par mot : mot en ${l} ; traduction en français ; un seul emoji qui aide à retenir le sens.\nRègles : n’invente aucun mot, corrige seulement les fautes de lecture évidentes, garde les articles et les expressions tels qu’écrits, et réponds uniquement avec la liste, sans phrase autour.`;
+  const t=`Voici la photo d’une feuille de vocabulaire (${l} → français). Transforme-la en liste pour une appli de révision.\nFormat EXACT, une ligne par mot : mot en ${l} ; traduction en français ; un seul emoji qui aide à retenir le sens ; une phrase d’exemple courte et simple en ${l} qui utilise le mot ; la traduction française de cette phrase. N’utilise aucun point-virgule à l’intérieur des phrases.\nRègles : n’invente aucun mot, corrige seulement les fautes de lecture évidentes, garde les articles et les expressions tels qu’écrits, et réponds uniquement avec la liste, sans phrase autour.`;
   const fallback=()=>gcDialog(`<p>Copie ce message :</p><textarea class="fi fi-ta" readonly style="min-height:150px;font-size:12px">${sH(t)}</textarea><div class="faction" style="justify-content:center;margin-top:12px"><button class="btn btn-primary" data-v="1">Fermer</button></div>`,(o,done)=>{o.querySelector('button').onclick=()=>done(true);const ta=o.querySelector('textarea');ta.focus();ta.select()});
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('📋','Message copié ! Colle-le dans l’IA avec la photo de ta feuille.')).catch(fallback);
   else fallback();
@@ -3386,6 +3451,365 @@ function fcRender(){
    `<div class="fc-row"><button class="btn btn-green" onclick="fcDone()">✓ Terminé</button><button class="btn btn-sec" onclick="fcSkip()">Passer ›</button></div>${nx?`<p class="fc-next">Ensuite : ${sH(nx.name)}</p>`:''}`;
 }
 renderDecks();
+
+</script>
+<script>
+/* ===== v21 : cartes a collectionner (listes, apprendre, rangs E-S, date cible, album) ===== */
+const RK=['','E','D','C','B','A','S'],RXP=[0,5,10,20,40,80,150],RMIN=[0,0,0,2,7,30,90],RCOL=['#4a5270','#9aa3b8','#34d399','#5b9cf6','#a78bfa','#fb923c','#f5c842'];
+/* RMIN[r] : jours a attendre depuis l'obtention du rang r pour monter au suivant (D->C 2 j, C->B 7 j, B->A 30 j, A->S 90 j) ; E->D = 3 bonnes reponses d'affilee */
+const dBetween=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+
+/* --- compatibilite : ajoute listes / statut / rang aux anciennes donnees --- */
+function fixDeck(dk){
+  if(!dk.cards)dk.cards=[];
+  if(!Array.isArray(dk.lists)||!dk.lists.length)dk.lists=[{id:'gen',name:'Général'}];
+  const t=today();
+  dk.cards.forEach(c=>{
+    if(!dk.lists.some(l=>l.id===c.list))c.list=dk.lists[0].id;
+    if(c.status===undefined){
+      if(c.box>=1){c.status='review';c.rank=c.box>=4?3:c.box>=2?2:1;c.xr=c.rank;c.rd=t;c.next=c.due||t;c.streak=0;c.last=null}
+      else{c.status='new';c.rank=0;c.xr=0;c.streak=0;c.last=null;c.next=null;c.rd=null}
+    }
+    c.mastered=(c.rank||0)>=3;
+  });
+}
+const dueCount=dk=>(dk.cards||[]).filter(c=>c.status!=='new'&&c.next&&c.next<=today()).length;
+function srsStats(dk){return{due:dueCount(dk),nw:(dk.cards||[]).filter(c=>c.status==='new').length}}
+
+/* --- le coeur : rang d'un mot a chaque revision --- */
+function gradeCard(sc,ok){
+  const dk=S.decks.find(d=>d.id===studyDeckId);if(!dk||sc._ci===undefined)return;fixDeck(dk);
+  const o=dk.cards[sc._ci];if(!o)return;const t=today();
+  if(o.status==='new'||!o.next||o.next>t)return;           // pas appris, ou pas encore "du" : aucun effet (anti-spam)
+  o.status='review';o.last=t;
+  if(!ok){if(o.rank>=2)o.rank--;o.rd=t;o.streak=0;o.next=t;o.mastered=o.rank>=3;save();return}   // descend d'un rang (jamais sous E), revient vite
+  o.streak=(o.streak||0)+1;let up=false;
+  if(o.rank===0)up=true;
+  else if(o.rank===1){if(o.streak>=3)up=true}
+  else if(o.rank<6){if(dBetween(o.rd,t)>=RMIN[o.rank+1])up=true}
+  else addCoins(10);                                          // carte S bien revue : pieces
+  if(up){o.rank++;o.rd=t;
+    if(o.rank>(o.xr||0)){o.xr=o.rank;addXP(RXP[o.rank],dk.skillLink||null,Math.round(RXP[o.rank]/2));if(o.rank===6)addCoins(30)}
+    toast(o.rank===1?'🃏':'⬆️',o.rank===1?'Nouvelle carte débloquée : '+o.front:o.front+' passe au rang '+RK[o.rank]+' !')}
+  o.next=o.rank===0?t:o.rank===1?addDays(t,1):o.rank<6?addDays(o.rd,RMIN[o.rank+1]):addDays(t,90);
+  o.mastered=o.rank>=3;save();
+}
+
+/* --- plan vers la date cible --- */
+function planFor(dk){
+  fixDeck(dk);const t=today();
+  const R=dk.lists.filter(l=>dk.cards.some(c=>c.list===l.id&&c.status==='new')),out={R,next:R[0]||null,perDay:1,quota:1,behind:false,shift:null};
+  if(!dk.dateCible)return out;
+  const dl=dBetween(t,dk.dateCible)+1,tot=Math.max(1,dBetween(dk.dateDebut||t,dk.dateCible)+1),rv=Math.ceil(tot*.3),ld=dl-rv;
+  if(!dk.plan||dk.plan.d!==t){dk.plan={d:t,perDay:R.length&&ld>=1?Math.ceil(R.length/ld):(R.length?R.length:0),done:0};save()}
+  out.perDay=dk.plan.perDay;out.quota=ld>=1?Math.max(0,dk.plan.perDay-dk.plan.done):0;
+  const base=dk.cibleBase||Math.max(1,out.perDay);
+  if(R.length&&(ld<1||out.perDay>base)){const need=Math.ceil(R.length/base),days=Math.ceil(need/.7);out.behind=true;out.shift=addDays(t,Math.max(days,1)-1)}
+  return out;
+}
+function setTarget(id){
+  const dk=S.decks.find(d=>d.id===id);if(!dk)return;
+  gcDialog(`<h3 style="margin-bottom:6px">🎯 Date cible</h3><p style="font-size:13px;color:var(--text2);margin-bottom:12px">Le jour où tu veux tout connaître. L’outil répartit les listes et garde environ les derniers 30 % du temps pour réviser seulement.</p><input type="date" class="fi" id="tgD" value="${dk.dateCible||''}" min="${today()}"><div class="faction" style="justify-content:center;margin-top:14px"><button class="btn btn-sec" data-v="0">Annuler</button>${dk.dateCible?'<button class="btn btn-sec" data-v="x">Retirer</button>':''}<button class="btn btn-primary" data-v="1">Enregistrer</button></div>`,(o,done)=>{
+    o.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>done(b.dataset.v==='1'?o.querySelector('#tgD').value:b.dataset.v==='x'?'':null));
+  }).then(v=>{if(v===null)return;
+    if(!v){dk.dateCible=null;dk.plan=null}else{dk.dateCible=v;dk.dateDebut=today();dk.plan=null;dk.cibleBase=Math.max(1,planFor(dk).perDay)}
+    save();renderDecks()});
+}
+function shiftTarget(id,date){const dk=S.decks.find(d=>d.id===id);if(!dk)return;dk.dateCible=date;dk.plan=null;save();toast('🎯','Date cible décalée au '+fmtD(date));renderDecks()}
+
+/* --- ecran Aujourd'hui --- */
+function todayHTML(){
+  const rows=S.decks.filter(d=>(d.cards||[]).length).map(dk=>{
+    fixDeck(dk);const rev=dueCount(dk),pl=planFor(dk),can=pl.next&&(dk.dateCible?pl.quota>0:true);
+    const nw=can?dk.cards.filter(c=>c.list===pl.next.id&&c.status==='new').length:0,min=(rev||nw)?Math.max(1,Math.ceil(rev*.3+nw*.6)):0,todo=rev||can;
+    let tg='';if(dk.dateCible){const dl=dBetween(today(),dk.dateCible);tg=`<div class="td-l">🎯 Cible : ${fmtD(dk.dateCible)} · ${dl>=0?'J-'+dl:'dépassée'}${pl.R.length?' · '+pl.R.length+' liste'+(pl.R.length>1?'s':'')+' à apprendre':''}</div>`}
+    const warn=pl.behind?`<div class="td-warn">Tu as du retard : le plan demanderait trop de listes par jour. <button onclick="shiftTarget('${dk.id}','${pl.shift}')">Décaler au ${fmtD(pl.shift)}</button></div>`:'';
+    return`<div class="td-card"><div class="td-h"><span>${dk.emoji||'📚'}</span><b>${sH(dk.name)}</b></div><div class="td-l">🆕 ${can?'À apprendre : <b>'+sH(pl.next.name)+'</b> ('+nw+' mot'+(nw>1?'s':'')+')':(pl.R.length&&dk.dateCible?'Objectif du jour atteint ✓':'Rien de nouveau à apprendre')}</div><div class="td-l">🔁 ${rev} mot${rev>1?'s':''} à réviser</div><div class="td-l">⏱ ≈ ${min} min</div>${tg}${warn}<button class="btn btn-primary td-go" ${todo?'':'disabled'} onclick="startToday('${dk.id}')">${todo?'Commencer':'Tout est fait ✓'}</button></div>`}).join('');
+  return rows?`<div class="card-title" style="margin:6px 0 10px">Aujourd’hui</div>${rows}<div class="card-title" style="margin:20px 0 10px">Mes decks</div>`:'';
+}
+function srsLine(dk){
+  fixDeck(dk);const rev=dueCount(dk),nw=dk.cards.filter(c=>c.status==='new').length,un=dk.cards.filter(c=>c.rank>=1).length;
+  return`<button class="srs-btn" ${rev?'':'disabled'} onclick="startStudy('${dk.id}','revision')"><span>🧠</span><div><b>${rev?'Réviser · '+rev+' mot'+(rev>1?'s':''):'Aucune révision due'}</b><small>${nw} nouveau${nw>1?'x':''} · ${un}/${dk.cards.length} cartes débloquées</small></div></button><div class="dk-acts"><button onclick="openDeckPanel('${dk.id}','lists')">📂 Listes</button><button onclick="openDeckPanel('${dk.id}','album')">🃏 Album</button><button onclick="setTarget('${dk.id}')">🎯 Date</button></div>`;
+}
+let _chain=null;
+function startToday(id){
+  const dk=S.decks.find(d=>d.id===id);if(!dk)return;fixDeck(dk);const pl=planFor(dk),can=pl.next&&(dk.dateCible?pl.quota>0:true);
+  if(dueCount(dk)){_chain=id;startStudy(id,'revision')}else if(can){_chain=id;apStart(id,pl.next.id)}else toast('✅','Tout est fait pour aujourd’hui');
+}
+function endChain(dk,el){
+  const pl=planFor(dk),can=pl.next&&(dk.dateCible?pl.quota>0:true),due=dueCount(dk);let h='';
+  if(due)h+=`<button class="btn btn-gold" onclick="startStudy('${dk.id}','revision')">🔁 Encore ${due} à réviser</button>`;
+  if(can)h+=`<button class="btn btn-primary" onclick="apStart('${dk.id}','${pl.next.id}')">🆕 Apprendre : ${sH(pl.next.name)}</button>`;
+  if(h)el.innerHTML+=`<div style="display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:12px">${h}</div>`;
+}
+const _sSt2=startStudy;
+startStudy=function(deckId,mode){
+  if(mode!=='revision')return _sSt2(deckId,mode);
+  const dk=S.decks.find(d=>d.id===deckId);if(!dk)return;fixDeck(dk);const t=today();
+  const list=shuf(dk.cards.map((c,i)=>({...c,_ci:i})).filter(c=>c.status!=='new'&&c.next&&c.next<=t));
+  if(!list.length){toast('🎉','Rien à réviser maintenant');return}
+  _sSt2(deckId,'flashcard');studySrs=true;studyMode='flashcard';studyCards=list.map(c=>orient(c,S.studySide||'front'));quizTotal=studyCards.length;studyIdx=0;quizScore=0;_sessCoins=0;renderStudyCard();
+};
+
+/* --- mode APPRENDRE : decouverte puis premier essai guide, sans penalite --- */
+let _ap=null;
+const apDeck=()=>S.decks.find(d=>d.id===_ap.deck);
+function apStart(deckId,listId){
+  const dk=S.decks.find(d=>d.id===deckId);if(!dk)return;fixDeck(dk);
+  let idx=dk.cards.map((c,i)=>i).filter(i=>dk.cards[i].list===listId&&dk.cards[i].status==='new');
+  if(!idx.length)idx=dk.cards.map((c,i)=>i).filter(i=>dk.cards[i].list===listId);
+  if(!idx.length){toast('📂','Cette liste est vide');return}
+  studyDeckId=deckId;studySrs=false;_ap={deck:deckId,list:listId,idx,i:0,phase:'discover',ord:[],score:0,q:null};
+  const a=document.getElementById('learnDeckList'),b=document.getElementById('learnStudyView');if(a)a.style.display='none';if(b)b.style.display='block';
+  apRender();
+}
+function apSay(w){const dk=apDeck(),q=_ap.q,c=_ap.phase==='try'&&q?dk.cards[q.ix]:dk.cards[_ap.idx[_ap.i]];if(!c)return;speak(w?c.back:c.front,w?dk.langB:dk.langF)}
+function apQuit(){_ap=null;closeDeck()}
+function apNext(){
+  const dk=apDeck();
+  if(_ap.i<_ap.idx.length-1){_ap.i++;apRender();return}
+  _ap.ord=shuf(_ap.idx.filter(i=>dk.cards[i].status==='new'));_ap.i=0;_ap.phase=_ap.ord.length?'try':'done';
+  if(_ap.phase==='try')apQ();else apFinish();apRender();
+}
+function apQ(){
+  const dk=apDeck(),ix=_ap.ord[_ap.i],c=dk.cards[ix],side=S.studySide||'front',sw=side==='back'||(side==='mix'&&Math.random()<.5),a=sw?c.front:c.back,key=normA(a);
+  const uniq=arr=>[...new Map(arr.map(t=>[normA(t),t])).values()].filter(t=>normA(t)&&normA(t)!==key);
+  const same=uniq(dk.cards.filter((x,j)=>j!==ix&&x.list===c.list).map(x=>sw?x.front:x.back)),all=uniq(dk.cards.filter((x,j)=>j!==ix).map(x=>sw?x.front:x.back));
+  const w=shuf(same).slice(0,2);shuf(all).forEach(t=>{if(w.length<2&&!w.some(z=>normA(z)===normA(t)))w.push(t)});
+  _ap.q={ix,sw,a,opts:shuf([a,...w]),done:false};
+}
+function apFinish(){
+  _ap.phase='done';const dk=apDeck();dk.cards.forEach(c=>{if(c.status==='learned'&&c.last===null&&c.learned===today()){}});
+  if(dk.plan&&dk.plan.d===today())dk.plan.done++;save();
+}
+function apPick(i){
+  const q=_ap.q;if(!q||q.done)return;q.done=true;const dk=apDeck(),c=dk.cards[q.ix],ok=normA(q.opts[i])===normA(q.a);
+  document.querySelectorAll('.ap-opt').forEach((b,j)=>{b.disabled=true;if(normA(q.opts[j])===normA(q.a))b.classList.add('good');else if(j===i)b.classList.add('bad')});
+  c.status='learned';c.rank=0;c.streak=0;c.last=null;c.next=addDays(today(),1);c.learned=today();if(ok)_ap.score++;save();
+  const last=_ap.i>=_ap.ord.length-1;
+  document.getElementById('apFb').innerHTML=`<p class="ap-fb ${ok?'ok':''}">${ok?'✓ Bien vu !':'Pas de souci : la bonne réponse est <b>'+sH(q.a)+'</b>.'}</p><button class="btn btn-primary ap-next" onclick="apCont()">${last?'Terminer la liste':'Continuer'}</button>`;
+}
+function apCont(){_ap.i++;if(_ap.i>=_ap.ord.length){apFinish();apRender();return}apQ();apRender()}
+function apRender(){
+  const el=document.getElementById('learnStudyView'),dk=_ap&&apDeck();if(!el||!dk)return;
+  const lst=dk.lists.find(l=>l.id===_ap.list),head=t=>`<div class="ap-top"><button class="btn btn-sec" onclick="apQuit()">← Retour</button><div class="ap-t">${sH(lst?lst.name:'')} · ${t}</div></div>`;
+  if(_ap.phase==='discover'){
+    const c=dk.cards[_ap.idx[_ap.i]],n=_ap.idx.length;
+    el.innerHTML=head('Découverte '+(_ap.i+1)+' / '+n)+`<div class="bk"><i style="width:${(_ap.i+1)/n*100}%"></i></div><div class="ap-card">${c.emoji?`<div class="ap-em">${c.emoji}</div>`:''}<div class="ap-w">${sH(c.front)}</div><div class="ap-tr">${sH(c.back)}</div><div class="ap-say"><button class="say" onclick="apSay(0)">🔊</button><button class="say" onclick="apSay(1)">🔊</button></div></div><p class="ap-hint">Prends ton temps : aucun test ici.</p><button class="btn btn-primary ap-next" onclick="apNext()">${_ap.i<n-1?'Suivant':'Passer au premier essai'}</button>`;
+  }else if(_ap.phase==='try'){
+    const q=_ap.q,c=dk.cards[q.ix],n=_ap.ord.length;
+    el.innerHTML=head('Premier essai '+(_ap.i+1)+' / '+n)+`<div class="bk"><i style="width:${(_ap.i)/n*100}%"></i></div><div class="ap-card">${c.emoji?`<div class="ap-em">${c.emoji}</div>`:''}<div class="ap-w">${sH(q.sw?c.back:c.front)}</div><div class="ap-say"><button class="say" onclick="apSay(${q.sw?1:0})">🔊</button></div></div><p class="ap-hint">Choisis la bonne réponse. Aucune pénalité.</p><div class="ap-opts">${q.opts.map((t,i)=>`<button class="ap-opt" onclick="apPick(${i})">${sH(t)}</button>`).join('')}</div><div id="apFb"></div>`;
+  }else{
+    const pl=planFor(dk),can=pl.next&&(dk.dateCible?pl.quota>0:true),n=_ap.ord.length;
+    el.innerHTML=head('Terminé')+`<div class="ap-card"><div class="ap-em">🎉</div><div class="ap-w">${n?n+' mot'+(n>1?'s appris':' appris'):'Rien de nouveau'}</div><div class="ap-tr">${n?'Ils reviendront demain en révision. Chaque bonne réponse débloquera leur carte.':'Tous les mots de cette liste sont déjà appris.'}</div></div>${can&&pl.next.id!==_ap.list?`<button class="btn btn-primary ap-next" onclick="apStart('${dk.id}','${pl.next.id}')">🆕 Liste suivante : ${sH(pl.next.name)}</button>`:''}<button class="btn btn-sec ap-next" onclick="apQuit()">Terminer</button>`;
+    try{cfAt(null,60,true)}catch(e){}
+  }
+}
+
+/* --- panneau du deck : listes + album --- */
+let _dp=null;
+function openDeckPanel(id,tab){_dp={id,tab:tab||'lists'};let o=document.getElementById('dkPanel');if(!o){o=document.createElement('div');o.id='dkPanel';document.body.appendChild(o)}dpRender()}
+function dpClose(){const o=document.getElementById('dkPanel');if(o)o.remove();_dp=null;renderDecks()}
+const dpTab=t=>{_dp.tab=t;dpRender()};
+function dpRender(){
+  const o=document.getElementById('dkPanel'),dk=_dp&&S.decks.find(d=>d.id===_dp.id);if(!o||!dk)return;fixDeck(dk);
+  let body='';
+  if(_dp.tab==='lists'){
+    body=dk.lists.map(l=>{const cs=dk.cards.filter(c=>c.list===l.id),n=cs.length,m=cs.filter(c=>c.rank>=3).length,nw=cs.filter(c=>c.status==='new').length,ap=cs.filter(c=>c.status==='learned').length,rv=cs.filter(c=>c.status==='review').length;
+      return`<div class="dp-list"><div class="dp-row"><b>${sH(l.name)}</b><span class="dp-mst">${m}/${n} maîtrisés</span></div><div class="v-bk"><i style="width:${n?m/n*100:0}%"></i></div><small>${nw} nouveau${nw>1?'x':''} · ${ap} appris · ${rv} en révision</small><div class="dp-acts">${nw?`<button class="btn btn-primary" onclick="dpLearn('${l.id}')">▶ Apprendre</button>`:''}<button onclick="dpRename('${l.id}')">✎</button><button onclick="dpDel('${l.id}')">✕</button></div></div>`}).join('')+
+    `<div class="dp-new"><input class="fi" id="dpNew" maxlength="40" placeholder="Nouvelle liste (ex : Chapitre 2 : la maison)"><button class="btn btn-primary" onclick="dpAdd()">+ Ajouter</button></div><div class="dp-tg">🎯 Date cible : <b>${dk.dateCible?fmtD(dk.dateCible):'aucune'}</b> <button onclick="setTarget('${dk.id}')">${dk.dateCible?'Modifier':'Choisir'}</button></div>`;
+  }else{
+    const un=dk.cards.filter(c=>c.rank>=1).length;
+    body=`<p class="dp-sum">🃏 <b>${un} / ${dk.cards.length}</b> cartes débloquées</p><div class="dp-leg">${[1,2,3,4,5,6].map(r=>`<span style="--rc:${RCOL[r]}"><i>${RK[r]}</i>${['','1ʳᵉ bonne réponse','3 d’affilée','+2 jours','+7 jours','+30 jours','+90 jours'][r]}</span>`).join('')}</div>`+
+    dk.lists.map(l=>{const cs=dk.cards.filter(c=>c.list===l.id);return cs.length?`<div class="dp-lh">${sH(l.name)} · ${cs.filter(c=>c.rank>=1).length}/${cs.length}</div><div class="al-g">${cs.map(c=>c.rank>=1?`<div class="al-c" style="--rc:${RCOL[c.rank]}"><i class="al-r">${RK[c.rank]}</i><span class="al-e">${c.emoji||'🃏'}</span><b>${sH(c.front)}</b><small>${sH(c.back)}</small></div>`:`<div class="al-c lock"><span class="al-e">?</span><small>${c.status==='new'?'à découvrir':c.status==='learned'?'appris : à gagner':'à gagner'}</small></div>`).join('')}</div>`:''}).join('');
+  }
+  o.innerHTML=`<div class="dp-top"><button class="btn btn-sec" onclick="dpClose()">✕ Fermer</button><div class="dp-tt">${dk.emoji||'📚'} ${sH(dk.name)}</div></div><div class="av-tabs"><button class="${_dp.tab==='lists'?'on':''}" onclick="dpTab('lists')">📂 Listes</button><button class="${_dp.tab==='album'?'on':''}" onclick="dpTab('album')">🃏 Album</button></div><div id="dpBody">${body}</div>`;
+}
+function dpLearn(lid){const id=_dp.id;dpClose();apStart(id,lid)}
+function dpAdd(){const dk=S.decks.find(d=>d.id===_dp.id),n=document.getElementById('dpNew').value.trim();if(!n)return;dk.lists.push({id:uid(),name:n});save();dpRender()}
+async function dpRename(lid){const dk=S.decks.find(d=>d.id===_dp.id),l=dk.lists.find(x=>x.id===lid),n=await gcPrompt('Nom de la liste :',l.name);if(n&&n.trim()){l.name=n.trim();save();dpRender()}}
+async function dpDel(lid){
+  const dk=S.decks.find(d=>d.id===_dp.id);if(dk.lists.length<2){toast('📂','Il faut garder au moins une liste');return}
+  if(!(await gcAsk('Supprimer cette liste ? Ses mots seront conservés dans la première liste.')))return;
+  dk.lists=dk.lists.filter(l=>l.id!==lid);dk.cards.forEach(c=>{if(c.list===lid)c.list=dk.lists[0].id});save();dpRender();
+}
+
+/* --- liste choisie a la creation / a l'import d'une carte --- */
+function fillCardList(sel){
+  const el=document.getElementById('cardList');if(!el)return;const dk=S.decks.find(d=>d.id===document.getElementById('eCardDeckId').value);if(!dk)return;fixDeck(dk);
+  el.innerHTML=dk.lists.map(l=>`<option value="${l.id}">${sH(l.name)}</option>`).join('');el.value=sel&&dk.lists.some(l=>l.id===sel)?sel:dk.lists[dk.lists.length-1].id;
+}
+function bulkListChg(){const s=document.getElementById('bulkList'),n=document.getElementById('bulkListName');n.style.display=s.value==='__new'?'':'none'}
+const _oBI=openBulkImport;
+openBulkImport=function(id){_oBI(id);const dk=S.decks.find(d=>d.id===id);if(!dk)return;fixDeck(dk);const s=document.getElementById('bulkList');
+  s.innerHTML=dk.lists.map(l=>`<option value="${l.id}">${sH(l.name)}</option>`).join('')+'<option value="__new">➕ Nouvelle liste…</option>';s.value=dk.lists.length>1?dk.lists[dk.lists.length-1].id:'__new';document.getElementById('bulkListName').value='';bulkListChg()};
+const _cI=confirmImport;
+confirmImport=function(){
+  const dk=S.decks.find(d=>d.id===document.getElementById('eCardDeckId').value);
+  if(!importedCards.length||!dk)return _cI();
+  fixDeck(dk);const before=dk.cards.length;let lid=document.getElementById('bulkList').value;
+  if(lid==='__new'||!dk.lists.some(l=>l.id===lid)){const nm=document.getElementById('bulkListName').value.trim()||('Liste '+(dk.lists.length+1));lid=uid();dk.lists.push({id:lid,name:nm})}
+  _cI();dk.cards.slice(before).forEach(c=>{c.list=lid});fixDeck(dk);save();showDeckCards(dk.id);
+};
+try{S.decks.forEach(fixDeck);save()}catch(e){console.error(e)}
+try{renderDecks()}catch(e){console.error(e)}
+
+</script>
+<script>
+/* ===== v22 : interface simplifiee : paquets, cartes, albums ===== */
+todayHTML=function(){return ''};
+let _lt='packs',_pkDeck=null,_pk=null,_kcur={w:'',x:'',l:''};
+const LNAME={'nl-NL':'néerlandais','en-GB':'anglais','en-US':'anglais','fr-FR':'français','es-ES':'espagnol','de-DE':'allemand','it-IT':'italien'};
+const APAL=['#7c6ff0','#34a8a0','#e8913a','#d9534f','#3f7fd0','#c4559c'];
+function hl(sentence,word){
+  const s=sH(sentence||'');if(!s)return'';const w=String(word||'').trim();if(!w)return s;
+  const esc=t=>sH(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  for(const c of[w,w.replace(/^(de|het|een|le|la|les|l'|un|une|the|a|an|el|los|las|der|die|das)\s+/i,'')].filter(x=>x.length>1)){const re=new RegExp('('+esc(c)+')','i');if(re.test(s))return s.replace(re,'<b>$1</b>')}
+  return s;
+}
+function cardHTML(dk,c,o){
+  o=o||{};const r=c.rank||0,col=RCOL[r]||RCOL[0],badge=r?RK[r]:'NEW';_kcur={w:c.front,x:c.ex||'',l:dk.langF||''};
+  const nxt=c.next&&c.status!=='new'?(c.next<=today()?'à revoir':'dans '+Math.max(1,dBetween(today(),c.next))+' j'):'—';
+  return`<div class="kc${o.cls?' '+o.cls:''}" style="--rc:${col}"><div class="kc-art"><i class="kc-b">${badge}</i><span class="kc-e">${c.emoji||'🃏'}</span></div><div class="kc-body"><div class="kc-w">${sH(c.front)} <button class="say" onclick="event.stopPropagation();kcSay(0)">🔊</button></div>${o.hide?'<div class="kc-hide">Touche la carte pour la retourner</div>':`<div class="kc-t">${sH(c.back)}</div>${c.ex?`<div class="kc-x">${hl(c.ex,c.front)} <button class="say" onclick="event.stopPropagation();kcSay(1)">🔊</button>${c.exT?`<small>${sH(c.exT)}</small>`:''}</div>`:'<div class="kc-x kc-no">Pas encore de phrase d’exemple</div>'}`}</div><div class="kc-f"><span>🔁 série ${c.streak||0}</span><span>${nxt}</span></div></div>`;
+}
+const kcSay=w=>speak(w?_kcur.x:_kcur.w,_kcur.l);
+function packSVG(emoji){
+  let zz='M0 10';for(let i=0;i<15;i++)zz+=`l6 -10 l6 10 `;zz+='V290 ';for(let i=0;i<15;i++)zz+=`l-6 10 l-6 -10 `;zz+='Z';
+  const pc=(x,y,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="${c}" opacity=".85"><rect x="-17" y="-17" width="34" height="34" rx="6"/><circle cx="0" cy="-20" r="7"/><circle cx="20" cy="0" r="7"/></g>`;
+  return`<svg viewBox="0 0 180 300"><defs><linearGradient id="pkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9ecf4"/></linearGradient></defs><path d="${zz}" transform="translate(0 4)" fill="url(#pkg)" stroke="#d5d9e6" stroke-width="2"/>${pc(52,58,-20,'#c9b8f0')}${pc(138,92,15,'#b8e8d0')}${pc(36,128,-35,'#ffd8b0')}${pc(134,206,20,'#fff0a8')}${pc(46,236,-15,'#b8d0f0')}${pc(142,268,30,'#f7bfd0')}<rect x="52" y="104" width="76" height="76" rx="12" fill="#14172a"/><circle cx="90" cy="98" r="11" fill="#14172a"/><circle cx="134" cy="142" r="11" fill="#14172a"/><circle cx="90" cy="186" r="11" fill="#14172a"/><circle cx="46" cy="142" r="11" fill="#14172a"/><text x="90" y="153" font-size="38" text-anchor="middle">${emoji}</text></svg>`;
+}
+function pkBuild(id,bonus){
+  const dk=S.decks.find(d=>d.id===id);fixDeck(dk);const t=today(),pl=planFor(dk);
+  const rev=dk.cards.map((c,i)=>i).filter(i=>{const c=dk.cards[i];return c.status!=='new'&&c.next&&c.next<=t});
+  const lid=pl.next&&((dk.dateCible&&!bonus)?pl.quota>0:true)?pl.next.id:null;
+  return{rev:shuf(rev),nw:lid?dk.cards.map((c,i)=>i).filter(i=>dk.cards[i].list===lid&&dk.cards[i].status==='new'):[],lid,more:pl.R.length>0,pl};
+}
+const emptyBox=(t,p,fn,b)=>`<div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:44px">📦</div><h3 style="margin:8px 0">${t}</h3><p style="font-size:13px;color:var(--text2);margin-bottom:14px">${p}</p><button class="btn btn-primary" onclick="${fn}">${b}</button></div>`;
+function packsTab(){
+  if(!S.decks.length)return emptyBox('Crée ta première collection','Une collection est un thème (ex : Néerlandais). Tu y ajouteras des listes de mots.',"openModal('addDeckModal')",'+ Nouvelle collection');
+  const ds=S.decks.filter(d=>(d.cards||[]).length);
+  if(!ds.length)return emptyBox('Ajoute tes premiers mots','Importe une liste (Quizlet, feuille de vocabulaire…) ou ajoute des cartes.',"lhTab('plus')",'Ouvrir ⚙️ Plus');
+  if(!_pkDeck||!ds.some(d=>d.id===_pkDeck))_pkDeck=ds[0].id;
+  const dk=ds.find(d=>d.id===_pkDeck),b=pkBuild(dk.id),n=b.rev.length+b.nw.length;
+  const pills=ds.length>1?`<div class="sk-tabs" style="justify-content:center;margin-bottom:6px">${ds.map(d=>`<button class="${d.id===_pkDeck?'on':''}" onclick="_pkDeck='${d.id}';renderDecks()">${d.emoji||'📚'} ${sH(d.name)}</button>`).join('')}</div>`:'';
+  const tg=dk.dateCible?`<p class="pk-sub">🎯 Objectif : le ${fmtD(dk.dateCible)} · J-${Math.max(0,dBetween(today(),dk.dateCible))}</p>`:'';
+  const warn=b.pl.behind?`<p class="pk-warn">Tu as du retard. <button onclick="shiftTarget('${dk.id}','${b.pl.shift}')">Décaler l’objectif au ${fmtD(b.pl.shift)}</button></p>`:'';
+  return pills+`<div class="pk-wrap"><div class="pk-pack${n?'':' dim'}" ${n?`onclick="pkStart('${dk.id}')"`:''}>${packSVG(dk.emoji||'📚')}</div><h3>${n?'Ton paquet du jour':'Aucun paquet aujourd’hui'}</h3><p class="pk-sub">${n?n+' carte'+(n>1?'s':'')+' · '+b.nw.length+' nouvelle'+(b.nw.length>1?'s':'')+' · '+b.rev.length+' à réviser':'Reviens demain : tes cartes seront prêtes.'}</p>${n?`<button class="btn btn-primary pk-open" onclick="pkStart('${dk.id}')">Ouvrir le paquet</button>`:(b.more?`<button class="btn btn-sec pk-open" onclick="pkStart('${dk.id}',true)">Ouvrir un paquet bonus</button>`:'')}${tg}${warn}</div>`;
+}
+function collTab(){
+  const ds=S.decks;if(!ds.length)return emptyBox('Aucune collection','Crée ta première collection pour commencer ton album.',"openModal('addDeckModal')",'+ Nouvelle collection');
+  return ds.map(dk=>{fixDeck(dk);const un=dk.cards.filter(c=>c.rank>=1).length;
+    return`<div class="cl-deck"><div class="cl-h"><span>${dk.emoji||'📚'}</span><b>${sH(dk.name)}</b><small>${un} / ${dk.cards.length} cartes</small></div><div class="alb-g">${dk.lists.map((l,k)=>{const cs=dk.cards.filter(c=>c.list===l.id),u=cs.filter(c=>c.rank>=1).length;
+      return`<button class="alb" style="--ac:${APAL[k%6]}" onclick="openAlbum('${dk.id}','${l.id}')"><div class="alb-t">${sH(l.name)}</div><div class="alb-m">${u} / ${cs.length} cartes</div><div class="bk"><i style="width:${cs.length?u/cs.length*100:0}%"></i></div></button>`}).join('')}</div></div>`}).join('');
+}
+function plusTab(old){
+  return`<div class="pl-box"><div class="pl-row"><button class="btn btn-primary" onclick="openModal('addDeckModal')">+ Nouvelle collection</button><button class="btn btn-sec" onclick="manageDeckFolders()">📁 Dossiers</button></div><p class="pl-hint">Ici : gérer tes collections, importer des mots, ajouter des phrases d’exemple, choisir une date cible et t’entraîner librement.</p><details class="pl-rk"><summary>Comment montent les rangs ?</summary><p>E : 1ʳᵉ bonne réponse · D : 3 de suite · C : +2 jours · B : +7 jours · A : +30 jours · S : +90 jours. Une erreur fait descendre d’un rang, jamais sous E. Tu ne montes que si le délai est respecté.</p></details></div>`+old;
+}
+function learnHome(old){
+  return`<div class="av-tabs lh-tabs">${[['packs','📦 Paquets'],['coll','🃏 Collection'],['plus','⚙️ Plus']].map(([k,l])=>`<button class="${_lt===k?'on':''}" onclick="lhTab('${k}')">${l}</button>`).join('')}</div>`+(_lt==='packs'?packsTab():_lt==='coll'?collTab():plusTab(old));
+}
+const lhTab=k=>{_lt=k;renderDecks()};
+
+/* --- le paquet : ouverture, revision, decouverte, premier essai --- */
+const pkDk=()=>S.decks.find(d=>d.id===_pk.id);
+function pkStart(id,bonus){
+  const b=pkBuild(id,bonus);if(!b.rev.length&&!b.nw.length){toast('📦','Aucun paquet pour le moment');return}
+  studyDeckId=id;studySrs=false;_pk={id,rev:b.rev,nw:b.nw,lid:b.lid,phase:'seal',i:0,shown:false,res:null,up:false,ord:[],q:null,st:{ok:0,ko:0,up:0,unlock:0,learn:0}};
+  document.getElementById('learnDeckList').style.display='none';document.getElementById('learnStudyView').style.display='block';pkRender();
+}
+function pkQuit(){_pk=null;closeDeck();renderDecks()}
+function pkOpen(){const p=document.getElementById('pkPack');if(p)p.classList.add('tear');setTimeout(()=>{if(!_pk)return;_pk.phase=_pk.rev.length?'rev':'disc';_pk.i=0;pkRender()},780)}
+function pkFlip(){if(_pk&&_pk.phase==='rev'&&!_pk.shown){_pk.shown=true;pkRender()}}
+function pkAns(ok){
+  const dk=pkDk(),ix=_pk.rev[_pk.i],c=dk.cards[ix],b=c.rank;studyDeckId=_pk.id;gradeCard({_ci:ix},ok);const a=c.rank;
+  _pk.up=ok&&a>b;_pk.res=!ok?'À revoir bientôt'+(a<b?' · rang '+RK[a]:''):(a>b?(b===0?'🃏 Carte débloquée !':'⬆️ Rang '+RK[a]+' !'):'✓ Bien !');
+  if(ok){_pk.st.ok++;if(a>b){_pk.st.up++;if(b===0)_pk.st.unlock++}}else _pk.st.ko++;pkRender();
+}
+function pkNext(){
+  const P=_pk;P.shown=false;P.res=null;P.up=false;
+  if(P.phase==='rev'){if(P.i<P.rev.length-1){P.i++}else{P.phase=P.nw.length?'disc':'end';P.i=0}}
+  else if(P.phase==='disc'){if(P.i<P.nw.length-1){P.i++}else{P.ord=shuf(P.nw);P.phase='try';P.i=0;pkQ()}}
+  pkRender();
+}
+function pkQ(){
+  const dk=pkDk(),ix=_pk.ord[_pk.i],c=dk.cards[ix],sd=S.studySide||'front',sw=sd==='back'||(sd==='mix'&&Math.random()<.5),a=sw?c.front:c.back,key=normA(a);
+  const uniq=arr=>[...new Map(arr.map(t=>[normA(t),t])).values()].filter(t=>normA(t)&&normA(t)!==key);
+  const same=uniq(dk.cards.filter((x,j)=>j!==ix&&x.list===c.list).map(x=>sw?x.front:x.back)),all=uniq(dk.cards.filter((x,j)=>j!==ix).map(x=>sw?x.front:x.back));
+  const w=shuf(same).slice(0,2);shuf(all).forEach(t=>{if(w.length<2&&!w.some(z=>normA(z)===normA(t)))w.push(t)});
+  _pk.q={ix,sw,a,opts:shuf([a,...w]),done:false};
+}
+function pkPick(i){
+  const q=_pk.q;if(!q||q.done)return;q.done=true;const dk=pkDk(),c=dk.cards[q.ix],ok=normA(q.opts[i])===normA(q.a);
+  document.querySelectorAll('.ap-opt').forEach((b,j)=>{b.disabled=true;if(normA(q.opts[j])===normA(q.a))b.classList.add('good');else if(j===i)b.classList.add('bad')});
+  c.status='learned';c.rank=0;c.streak=0;c.last=null;c.next=addDays(today(),1);c.learned=today();_pk.st.learn++;save();
+  const last=_pk.i>=_pk.ord.length-1;
+  document.getElementById('apFb').innerHTML=`<p class="ap-fb ${ok?'ok':''}">${ok?'✓ Bien vu !':'Pas de souci : la bonne réponse est <b>'+sH(q.a)+'</b>.'}</p><button class="btn btn-primary pk-btn" onclick="pkTryNext()">${last?'Terminer le paquet':'Continuer'}</button>`;
+}
+function pkTryNext(){
+  if(_pk.i<_pk.ord.length-1){_pk.i++;pkQ()}else{_pk.phase='end';const dk=pkDk();if(_pk.lid&&dk.plan&&dk.plan.d===today())dk.plan.done++;save()}
+  pkRender();
+}
+function pkRender(){
+  const el=document.getElementById('learnStudyView'),dk=_pk&&pkDk();if(!el||!dk)return;const P=_pk,tot=P.rev.length+P.nw.length;
+  const top=t=>`<div class="pk-top"><button class="btn btn-sec" onclick="pkQuit()">✕</button><div class="pk-cnt">${t}</div><span class="coin-pill-sm">🪙 <span class="coin-n">0</span></span></div>`;
+  if(P.phase==='seal')el.innerHTML=top('Ton paquet')+`<div class="pk-wrap"><div class="pk-pack big" id="pkPack" onclick="pkOpen()">${packSVG(dk.emoji||'📚')}</div><p class="pk-sub">Touche le paquet pour l’ouvrir</p></div>`;
+  else if(P.phase==='rev'){
+    const c=dk.cards[P.rev[P.i]];
+    el.innerHTML=top('Carte <b>'+(P.i+1)+'</b> / '+tot)+`<div class="kc-wrap" onclick="pkFlip()">${cardHTML(dk,c,{hide:!P.shown,cls:P.up?'kc-up':''})}</div>`+(!P.shown?`<button class="btn btn-primary pk-btn" onclick="pkFlip()">Voir la réponse</button>`:P.res?`<div class="pk-res">${P.res}</div><button class="btn btn-primary pk-btn" onclick="pkNext()">Suivant ›</button>`:`<div class="pk-row"><button class="btn btn-sec" onclick="pkAns(0)">✗ À revoir</button><button class="btn btn-green" onclick="pkAns(1)">✓ Je savais</button></div>`);
+  }else if(P.phase==='disc'){
+    const c=dk.cards[P.nw[P.i]],last=P.i>=P.nw.length-1;
+    el.innerHTML=top('Carte <b>'+(P.rev.length+P.i+1)+'</b> / '+tot)+`<div class="kc-wrap">${cardHTML(dk,c,{cls:'kc-new'})}</div><p class="pk-sub">Nouvelle carte : prends ton temps, aucun test.</p><button class="btn btn-primary pk-btn" onclick="pkNext()">${last?'Premier essai':'Suivant ›'}</button>`;
+  }else if(P.phase==='try'){
+    const q=P.q,c=dk.cards[q.ix];
+    el.innerHTML=top('Premier essai <b>'+(P.i+1)+'</b> / '+P.ord.length)+`<div class="ap-card">${c.emoji?`<div class="ap-em">${c.emoji}</div>`:''}<div class="ap-w">${sH(q.sw?c.back:c.front)}</div></div><p class="ap-hint">Choisis la bonne réponse. Aucune pénalité.</p><div class="ap-opts">${q.opts.map((t,i)=>`<button class="ap-opt" onclick="pkPick(${i})">${sH(t)}</button>`).join('')}</div><div id="apFb"></div>`;
+  }else{
+    const s=P.st,b=pkBuild(P.id),more=b.rev.length+b.nw.length;
+    el.innerHTML=top('Paquet terminé')+`<div class="ap-card"><div class="ap-em">🎉</div><div class="ap-w">Bravo !</div><div class="ap-tr">${s.ok+s.ko?s.ok+' bonne'+(s.ok>1?'s':'')+' réponse'+(s.ok>1?'s':'')+' · '+s.ko+' à revoir<br>':''}${s.unlock?'🃏 '+s.unlock+' carte'+(s.unlock>1?'s':'')+' débloquée'+(s.unlock>1?'s':'')+'<br>':''}${s.up-s.unlock>0?'⬆️ '+(s.up-s.unlock)+' montée'+(s.up-s.unlock>1?'s':'')+' de rang<br>':''}${s.learn?'🆕 '+s.learn+' mot'+(s.learn>1?'s appris':' appris')+' : ils reviennent demain':''}</div></div>${more?`<button class="btn btn-primary pk-btn" onclick="pkStart('${P.id}')">Ouvrir un autre paquet</button>`:''}<button class="btn btn-sec pk-btn" onclick="pkQuit()">Terminer</button>`;
+    try{cfAt(null,70,true)}catch(e){}
+  }
+  renderCoins();
+}
+
+/* --- albums et detail d'une carte --- */
+let _al=null;
+function openAlbum(id,lid){_al={id,lid};let o=document.getElementById('alOv');if(!o){o=document.createElement('div');o.id='alOv';document.body.appendChild(o)}alRender()}
+function alClose(){const o=document.getElementById('alOv');if(o)o.remove();_al=null;renderDecks()}
+function alRender(){
+  const o=document.getElementById('alOv'),dk=_al&&S.decks.find(d=>d.id===_al.id);if(!o||!dk)return;fixDeck(dk);
+  const l=dk.lists.find(x=>x.id===_al.lid)||dk.lists[0],cs=dk.cards.map((c,i)=>({c,i})).filter(x=>x.c.list===l.id),un=cs.filter(x=>x.c.rank>=1).length;
+  o.innerHTML=`<div class="dp-top"><button class="btn btn-sec" onclick="alClose()">← Retour</button><div class="dp-tt">${sH(l.name)}</div></div><p class="dp-sum">🃏 <b>${un} / ${cs.length}</b> cartes · ${cs.filter(x=>x.c.rank>=3).length} maîtrisées</p><div class="mc-g">${cs.map(({c,i})=>c.rank>=1?`<button class="mc" style="--rc:${RCOL[c.rank]}" onclick="openCard('${dk.id}',${i})"><i class="mc-b">${RK[c.rank]}</i><span class="mc-e">${c.emoji||'🃏'}</span><b>${sH(c.front)}</b><small>${sH(c.back)}</small></button>`:`<button class="mc lock" onclick="toast('🃏','Réponds juste en révision pour débloquer cette carte')"><span class="mc-e">?</span><small>${c.status==='new'?'à découvrir':'à gagner'}</small></button>`).join('')}</div>`;
+}
+function openCard(id,idx){
+  const dk=S.decks.find(d=>d.id===id),c=dk&&dk.cards[idx];if(!c)return;let o=document.getElementById('cdOv');if(!o){o=document.createElement('div');o.id='cdOv';document.body.appendChild(o)}
+  o.innerHTML=`<button class="fc-x" onclick="document.getElementById('cdOv').remove()">✕</button><div class="kc-wrap">${cardHTML(dk,c,{})}</div><p class="pk-sub">Rang ${RK[c.rank]||'—'} · ${c.rank>=6?'rang maximum':'prochaine montée selon tes révisions'}</p>`;
+  o.onclick=e=>{if(e.target===o)o.remove()};
+}
+
+/* --- phrases d'exemple : message pour une IA puis collage du resultat --- */
+function enrichPhrases(id){
+  const dk=S.decks.find(d=>d.id===id);if(!dk)return;fixDeck(dk);const lg=LNAME[dk.langF]||'la langue étudiée';
+  gcDialog(`<h3 style="margin-bottom:8px">💬 Phrases d’exemple</h3><p style="font-size:12.5px;color:var(--text2);margin-bottom:10px;text-align:left">1. Choisis l’album et copie le message. 2. Colle-le dans Claude (ou une autre IA). 3. Colle sa réponse ci-dessous.</p><select class="fi fi-sel" id="enL">${dk.lists.map(l=>`<option value="${l.id}">${sH(l.name)} (${dk.cards.filter(c=>c.list===l.id&&!c.ex).length} sans phrase)</option>`).join('')}</select><button class="btn btn-primary" style="width:100%;margin:10px 0" id="enCopy">📋 Copier le message</button><textarea class="fi fi-ta" id="enTx" style="min-height:110px;font-size:12px" placeholder="mot ; phrase ; traduction de la phrase"></textarea><div class="faction" style="justify-content:center;margin-top:12px"><button class="btn btn-sec" data-v="0">Fermer</button><button class="btn btn-primary" data-v="1">Appliquer</button></div>`,(o,done)=>{
+    const msg=()=>{const l=o.querySelector('#enL').value,ws=dk.cards.filter(c=>c.list===l&&!c.ex).map(c=>c.front+' ; '+c.back).join('\n');return`Pour chaque mot de cette liste (${lg} → français), écris une phrase d’exemple courte et simple en ${lg} qui utilise le mot, puis sa traduction en français.\nFormat EXACT, une ligne par mot : mot ; phrase ; traduction de la phrase\nN’utilise aucun point-virgule dans les phrases, n’invente aucun mot, et réponds uniquement avec la liste.\n\nMots :\n${ws}`};
+    o.querySelector('#enCopy').onclick=()=>{const t=msg();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('📋','Message copié !')).catch(()=>{o.querySelector('#enTx').value=t});else o.querySelector('#enTx').value=t};
+    o.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.v!=='1'){done(null);return}
+      const n=applyPhrases(dk,o.querySelector('#enTx').value);toast(n?'💬':'⚠️',n?n+' phrase'+(n>1?'s ajoutées':' ajoutée'):'Aucun mot reconnu');done(true);
+    });
+  }).then(()=>renderDecks());
+}
+function applyPhrases(dk,text){
+  let n=0;String(text||'').split(/\n+/).forEach(line=>{
+    const p=line.split(/;|\t/).map(x=>x.trim());if(p.length<2||!p[0]||!p[1])return;
+    const k=normA(p[0]),c=dk.cards.find(x=>normA(x.front)===k||noArt(normA(x.front))===noArt(k));
+    if(c){c.ex=p[1];c.exT=p[2]||'';n++}
+  });if(n)save();return n;
+}
+srsLine=function(dk){fixDeck(dk);return`<div class="dk-acts"><button onclick="openDeckPanel('${dk.id}','lists')">📂 Albums</button><button onclick="enrichPhrases('${dk.id}')">💬 Phrases</button><button onclick="setTarget('${dk.id}')">🎯 Date</button></div>`};
+const _rD5=renderDecks;
+renderDecks=function(){const el=document.getElementById('learnDeckList');if(!el)return;_rD5();const old=el.innerHTML;el.innerHTML=learnHome(old);renderCoins()};
+try{renderDecks()}catch(e){console.error(e)}
 
 </script>
 </body>
